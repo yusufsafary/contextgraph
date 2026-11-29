@@ -27,14 +27,8 @@ header.site {
   background: rgba(244, 239, 230, 0.86);
   -webkit-backdrop-filter: blur(12px) saturate(1.25);
   backdrop-filter: blur(12px) saturate(1.25);
-  border-bottom: 1px solid rgba(20, 22, 26, 0.22);
 }
-header.site .xchip { border: 1px solid var(--luxe-hair); border-radius: 999px; }
-header.site .xchip .xbox { border-radius: 999px; }
-header.site .xchip:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -12px rgba(20, 22, 26, 0.45); }
-
-/* announcement: quieter */
-.announce { letter-spacing: 1.6px; padding: 11px 16px; }
+/* header masthead + announcement styles live in site.css (global) */
 
 /* hero air + type refinement */
 .hero { padding: 68px 0 16px; }

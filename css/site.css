@@ -31,54 +31,105 @@ a:hover { text-decoration: underline; }
 .mono { font-family: "Space Mono", monospace; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
-/* header: plate frame bar */
+/* announcement: slim ink strip, one line, scrolls away above the sticky header */
+.announce {
+  background: var(--ink); color: var(--paper);
+  font-family: "Space Mono", monospace; font-weight: 400; font-size: 11px;
+  letter-spacing: 1.4px; text-transform: uppercase; white-space: nowrap;
+  height: 30px; padding: 0 16px;
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+}
+.announce .sq { width: 7px; height: 7px; background: var(--cobalt); flex: none; }
+@media (max-width: 560px) {
+  .announce { font-size: 9.5px; letter-spacing: 0.4px; gap: 7px; padding: 0 10px; }
+  .announce .sq { width: 6px; height: 6px; }
+}
+@media (max-width: 400px) { .announce { font-size: 9px; letter-spacing: 0.1px; } }
+
+/* header: atlas plate masthead */
 header.site {
   position: sticky; top: 0; z-index: 50;
   background: var(--paper);
-  border-bottom: 3px solid var(--line);
+  border-bottom: 1.5px solid var(--ink);
+}
+header.site .scalebar {
+  height: 10px;
+  background-image:
+    repeating-linear-gradient(90deg, var(--ink) 0, var(--ink) 1.5px, transparent 1.5px, transparent 52px),
+    repeating-linear-gradient(90deg, rgba(20, 22, 26, 0.5) 0, rgba(20, 22, 26, 0.5) 1px, transparent 1px, transparent 13px);
+  background-size: 100% 10px, 100% 5px;
+  background-repeat: repeat-x;
+  background-position: 0 0, 0 0;
 }
 header.site .bar {
-  display: flex; align-items: center; gap: 14px;
-  max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; gap: 18px;
+  max-width: 1180px; margin: 0 auto; padding: 10px 20px;
+}
+header.site a.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+header.site a.brand:hover { text-decoration: none; }
+header.site .markcell {
+  border: 1.5px solid var(--ink); padding: 4px; display: flex; flex: none;
+  background: var(--paper);
 }
 header.site img.mark { width: 42px; height: 42px; display: block; }
-header.site .word { font-family: "Archivo Black", sans-serif; font-size: 19px; letter-spacing: 0.5px; color: var(--ink); }
-header.site nav { margin-left: auto; display: flex; gap: 22px; flex-wrap: wrap; }
-header.site nav a {
-  font-family: "Space Mono", monospace; font-size: 13px; font-weight: 700;
-  color: var(--ink); text-transform: uppercase; letter-spacing: 0.5px;
+header.site .brandtxt { display: flex; flex-direction: column; min-width: 0; }
+header.site .word { font-family: "Archivo Black", sans-serif; font-size: 19px; letter-spacing: 0.5px; color: var(--ink); line-height: 1.05; white-space: nowrap; }
+header.site .microcap {
+  font-family: "Space Mono", monospace; font-size: 10px; letter-spacing: 2px;
+  color: var(--faint); text-transform: uppercase; margin-top: 3px; white-space: nowrap;
 }
+/* nav: index rail */
+header.site nav { margin-left: auto; display: flex; align-items: stretch; }
+header.site nav a {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 11px; border-left: 1px solid rgba(20, 22, 26, 0.28);
+  font-family: "Space Mono", monospace; font-size: 12.5px; font-weight: 400;
+  color: var(--ink); text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap;
+}
+header.site nav a:first-child { border-left: none; }
+header.site nav a .idx { font-size: 10px; color: var(--faint); transition: color 0.2s ease; }
 header.site nav a:hover { color: var(--cobalt); text-decoration: none; }
+header.site nav a:hover .idx { color: var(--cobalt); }
+header.site nav .hdr-chip { margin-left: 12px; }
+/* x chip: plate stamp */
 header.site .xchip {
-  margin-left: 14px; display: inline-flex; align-items: center; gap: 9px;
-  border: 2px solid var(--line); padding: 0 13px 0 6px; height: 42px;
-  font-family: "Space Mono", monospace; font-weight: 700; font-size: 13px;
-  color: var(--ink); background: var(--paper); white-space: nowrap;
-  transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  margin-left: 6px; display: inline-flex; align-items: center; gap: 9px;
+  border: 1.5px solid var(--ink); padding: 0 13px 0 6px; height: 42px;
+  font-family: "Space Mono", monospace; font-weight: 400; font-size: 13px;
+  color: var(--ink); background: var(--paper); white-space: nowrap; flex: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 header.site .xchip .xbox {
   background: var(--ink); color: var(--paper); font-family: "Archivo Black", sans-serif;
   font-size: 14px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
-  transition: background 0.15s ease;
+  transition: background 0.2s ease;
 }
-header.site .xchip:hover { text-decoration: none; border-color: var(--cobalt); color: var(--cobalt); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
+header.site .xchip:hover { text-decoration: none; background: var(--ink); color: var(--paper); }
 header.site .xchip:hover .xbox { background: var(--cobalt); }
-@media (max-width: 720px) {
+@media (max-width: 1400px) {
   header.site .bar {
     display: grid; grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center; column-gap: 10px; row-gap: 10px; padding: 10px 14px;
+    align-items: center; column-gap: 10px; row-gap: 0; padding: 10px 14px 0;
   }
-  header.site .bar > a:first-child { grid-column: 1; grid-row: 1; min-width: 0; }
-  header.site img.mark { width: 36px; height: 36px; flex: none; }
-  header.site .word { font-size: 16px; letter-spacing: 0; white-space: nowrap; }
-  header.site .xchip { grid-column: 2; grid-row: 1; margin-left: 0; font-size: 12px; height: 36px; padding: 0 11px 0 5px; }
-  header.site .xchip .xbox { width: 24px; height: 24px; font-size: 12px; }
+  header.site a.brand { grid-column: 1; grid-row: 1; }
+  header.site .xchip { grid-column: 2; grid-row: 1; margin-left: 0; }
   header.site nav {
-    grid-column: 1 / -1; grid-row: 2; width: 100%; margin-left: 0; flex-wrap: nowrap;
-    overflow-x: auto; gap: 18px; padding-bottom: 4px; scrollbar-width: none;
+    grid-column: 1 / -1; grid-row: 2; width: 100%; margin-left: 0; margin-top: 10px;
+    border-top: 1px solid rgba(20, 22, 26, 0.35);
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 4px 0 9px;
   }
   header.site nav::-webkit-scrollbar { display: none; }
-  header.site nav a { font-size: 12px; white-space: nowrap; }
+  header.site nav a:first-child { padding-left: 2px; }
+  header.site nav .hdr-chip { margin-left: 10px; }
+}
+@media (max-width: 720px) {
+  header.site .markcell { padding: 3px; }
+  header.site img.mark { width: 34px; height: 34px; }
+  header.site .word { font-size: 16px; letter-spacing: 0; }
+  header.site .microcap { font-size: 9px; letter-spacing: 1.6px; }
+  header.site .xchip { font-size: 12px; height: 36px; padding: 0 11px 0 5px; }
+  header.site .xchip .xbox { width: 24px; height: 24px; font-size: 12px; }
+  header.site nav a { font-size: 12px; }
 }
 @media (max-width: 470px) {
   header.site .word { font-size: 15px; }
@@ -190,8 +241,8 @@ footer.site { animation: pagein .6s var(--ease) .08s both; }
 .rv { transition: opacity .9s var(--ease), transform .9s var(--ease); }
 a, .btn { transition: color .3s var(--ease), background-color .3s var(--ease), border-color .3s var(--ease), transform .25s var(--ease), box-shadow .3s var(--ease); }
 .btn:active { transform: scale(.97); }
-header.site nav a { position: relative; padding-bottom: 3px; }
-header.site nav a::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--cobalt); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+header.site nav a { position: relative; }
+header.site nav a::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--cobalt); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
 header.site nav a:hover::after { transform: scaleX(1); }
 header.site .xchip { transition: border-color .3s var(--ease), color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease); }
 footer.site .cols a { transition: color .3s var(--ease), transform .3s var(--ease); }

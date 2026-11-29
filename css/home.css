@@ -153,15 +153,7 @@
 .rung.rv.in:hover { transform: translate(-2px, -2px); }
 .specimen .frame img, .thumb img { border: none; }
 
-/* announcement strip: small, proportional, above header */
-.announce {
-  background: var(--ink); color: var(--paper);
-  font-family: "Space Mono", monospace; font-weight: 700; font-size: 12.5px;
-  letter-spacing: 1.2px; text-transform: uppercase; text-align: center;
-  padding: 10px 16px; display: flex; align-items: center; justify-content: center; gap: 12px;
-}
-.announce .sq { width: 7px; height: 7px; background: var(--cobalt); flex: none; }
-@media (max-width: 480px) { .announce { font-size: 10px; letter-spacing: 0.5px; padding: 8px 10px; gap: 8px; } .announce .sq { width: 6px; height: 6px; } }
+/* announcement strip styles live in site.css (global) */
 
 /* --- upgrade 2026-11-28: hackathon plate, ledger burn cell --- */
 section#ledger .ledger { grid-template-columns: repeat(5, 1fr); }
