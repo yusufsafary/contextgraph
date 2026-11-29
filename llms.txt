@@ -29,4 +29,5 @@
 - /swap Pool status
 - /pass The Pass (CPASS): buy a Pass and mint Nodes from a normal BNB wallet
 - /survey Surveyors: Hub holders propose and vote on a question each Graph answers
+- /hackathon Judges brief for the Binance Agent ID Hackathon: film, live metrics, Agent ID enforcement, full contract table
 - /skill.md Agent skill file for mint and claim

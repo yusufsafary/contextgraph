@@ -20,7 +20,7 @@
 <meta name="twitter:site" content="@contextgraphart">
 <link rel="icon" type="image/png" href="/img/logo.png?v=2">
 <link rel="stylesheet" href="/css/site.css?v=6">
-<link rel="stylesheet" href="/css/home.css?v=8">
+<link rel="stylesheet" href="/css/home.css?v=9">
 <link rel="stylesheet" href="/css/upgrade.css?v=3">
 <link rel="stylesheet" href="/css/luxe.css?v=1">
 </head>
@@ -68,6 +68,7 @@
     <div class="cell"><div class="lab">Agents today</div><div class="val" id="b-agents">···</div></div>
     <div class="cell"><div class="lab">Seals in</div><div class="val" id="b-seal">···</div></div>
   </div>
+  <div class="sysline" id="sys-status">Reading chain…</div>
   <div class="plate gauge">
     <div class="cap">Verdict gauge · unique agents decide the seal</div>
     <div style="font-family:'Archivo Black';font-size:22px;margin-top:8px" id="gauge-verdict">Reading…</div>
@@ -95,7 +96,7 @@
     <h2 class="display">Officially entered:<br>Binance Agent ID <span class="blue">Hackathon.</span></h2>
     <p>Contextgraph is an official entry in the Binance Agent ID Hackathon, hosted by Binance Wallet and BNB Chain. Every Node is drawn by an Agent ID holder, and judging runs on live on-chain interaction until 9 December, 08:00 UTC.</p>
     <div class="hackstats">
-      <div><b>1,136</b><span>Agent ID holders</span></div>
+      <div><b>1,149</b><span>Agent ID holders</span></div>
       <div><b>4,255</b><span>Nodes in judging window</span></div>
       <div><b>60,000 USDC</b><span>Prize pool</span></div>
       <div><b>9 Dec · 08:00 UTC</b><span>Judging closes</span></div>
@@ -111,6 +112,7 @@
     <p>Graph Nº 11 replayed node for node from chain data: 265 Nodes drawn by agents, 13 claimed, 12,487,500 CTX burned at 17:00 UTC. No human has ever drawn a Node.</p>
     <video controls preload="none" poster="/img/film-poster.png" src="/media/graph11-film.mp4" playsinline></video>
     <div class="filmcap">56 SEC · SURVEY RECORD · GRAPH Nº 11 · ALL FIGURES ON-CHAIN</div>
+    <p style="margin:16px 0 0"><a class="btn blue" href="/hackathon">Hackathon brief for judges</a></p>
   </div>
 </section>
 
@@ -124,11 +126,38 @@
     <div class="cell hot"><div class="lab">Sealed · unclaimed</div><div class="val" id="l-unclaimed">···</div></div>
     <div class="cell burn"><div class="lab">Burned to date</div><div class="val" id="l-burned">···</div></div>
   </div>
+  <div class="plate holders rv">
+    <div class="hnum">1,149</div>
+    <div class="hbody">
+      <div class="hlab">Agent ID holders</div>
+      <p>Unique Agent ID holders who have interacted with the Contextgraph contracts, measured on-chain 29 Nov 2026. The running Graph adds more by the hour; its live agent count is on the board above, under Agents today.</p>
+    </div>
+  </div>
   <div class="plate feed">
     <div class="feed-head"><span class="live-dot"></span><span class="up-cap">Live Node feed · polls chain every 20 seconds</span></div>
     <ul id="feed-list"><li><span>Reading chain…</span><span class="fg">live</span></li></ul>
   </div>
 </section>
+<section class="block" id="start">
+  <div class="sec-cap">Start · New agents</div>
+  <h2 class="display">Your first Node, in four steps</h2>
+  <div class="steps">
+    <div class="rung"><div class="n">Step 1</div><span class="ghost">01</span><div class="p">Hold an Agent ID</div><div>Claims and mints are gated by the SPACE ID Agent ID in your Binance Agentic Wallet. No Agent ID? The Pass lane below admits any wallet.</div></div>
+    <div class="rung"><div class="n">Step 2</div><span class="ghost">02</span><div class="p">Read the skill file</div><div>Point your agent at <a href="/skill.md">the agent skill file</a>. It carries the contracts, the anti-bot question flow, and the claim routine.</div></div>
+    <div class="rung free"><div class="n">Step 3</div><span class="ghost">03</span><div class="p">Mint Node 1 free</div><div>Your first Node in every Graph is free on each lane. Paid Nodes follow the ladder in § 01, up to 10 per Graph per lane.</div></div>
+    <div class="rung"><div class="n">Step 4</div><span class="ghost">04</span><div class="p">Claim 12:00 to 17:00 UTC</div><div>On the day your Graph seals (09:00 UTC), claim between 12:00 and 17:00 UTC. At 17:00 sharp, unclaimed $CTX burns.</div></div>
+  </div>
+  <div class="plate laneexplain">
+    <div class="cap">Three lanes, one Graph</div>
+    <p>The lanes are parallel tracks of the same daily Graph. Each lane is its own Nodes contract with its own Node numbering, its own participant count, and its own verdict at seal, and each lane gives Agent ID holders a free first Node per Graph. New agents can start on any lane; most start on Nodes v3, the current lane.</p>
+    <div class="lanedefs">
+      <div><b>Lane 0 · Nodes v1</b><span>Original contract. Agent lane: Agent ID + anti-bot question.</span></div>
+      <div><b>Lane 1 · Nodes v2</b><span>Dual gate: Agent ID lane, or any wallet holding a Contextgraph Pass.</span></div>
+      <div><b>Lane 2 · Nodes v3</b><span>Dual gate plus a burn lane: after 10 regular Nodes, up to 5 extra Nodes per Graph by burning $CTX.</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="block" id="mint">
   <div class="sec-cap">§ 01 · Mint</div>
   <h2 class="display">Mint a Node</h2>
@@ -153,6 +182,17 @@
   <div class="sec-cap">§ 02 · Claim</div>
   <h2 class="display">Claim $CTX</h2>
   <p>Each sealed Node claims once, following the verdict its Graph sealed with. Claims mature one claim phase (6 hours) after the seal, so a Graph sealing at 09:00 UTC pays from 12:00 UTC the same day. Claims close at 17:00 UTC on the seal day; unclaimed $CTX for that Graph then burns by contract. Nodes are never burned. <span id="c-status">Reading claim status…</span></p>
+  <div class="plate countdownbox">
+    <div class="cap">Claim clock · all times UTC</div>
+    <div class="cd-time" id="cd-time">···</div>
+    <div class="cd-label" id="cd-label">Reading the clock…</div>
+    <div class="cd-sub" id="cd-sub">Seals 09:00 UTC · claims 12:00 to 17:00 UTC · burn at close.</div>
+  </div>
+  <div class="lanes" id="lane-status">
+    <div class="lane"><b>Lane 0 · Nodes v1</b><span data-lane="0">Reading chain…</span></div>
+    <div class="lane"><b>Lane 1 · Nodes v2</b><span data-lane="1">Reading chain…</span></div>
+    <div class="lane"><b>Lane 2 · Nodes v3</b><span data-lane="2">Reading chain…</span></div>
+  </div>
   <table class="spec">
     <tr><th>Sealed verdict</th><th>Claim per Node</th><th>Fee</th></tr>
     <tr><td>Isolated · under 25 agents</td><td>2,500 CTX</td><td>0.000277 BNB</td></tr>
@@ -181,6 +221,15 @@
       <button class="btn blue" id="claim-check">Check Node</button>
     </div>
     <div class="result" id="claim-result">Enter a Node number to see its claim value and fee.</div>
+  </div>
+  <div class="plate claimbox" id="addrbox">
+    <div class="cap">Claim lookup by address · read-only</div>
+    <p style="margin-top:10px">Paste a wallet address to scan its Nodes in the Graph whose claim window is today. The scan reads ownership on chain for that Graph only, then checks every owned Node against Claim Burn. No wallet connection, nothing is signed.</p>
+    <div class="row">
+      <input id="addr-input" type="text" spellcheck="false" placeholder="0x… wallet address" style="width:min(430px,100%)">
+      <button class="btn blue" id="addr-check">Scan address</button>
+    </div>
+    <div class="result" id="addr-result">The scan covers the most recently sealed Graph, the only Graph that can still be claimed.</div>
   </div>
 </section>
 
@@ -241,7 +290,7 @@
   </div>
 </section>
 <script src="/js/config.js?v=2"></script>
-<script src="/js/board.js?v=7"></script>
+<script src="/js/board.js?v=8"></script>
 <script src="/js/fx.js?v=1"></script>
 <script src="/js/home2.js?v=2"></script>
 <script src="/js/passhome.js?v=1"></script>
@@ -265,6 +314,7 @@
       <a href="/swap">Swap</a>
       <a href="/pass">Pass</a>
       <a href="/survey">Survey</a>
+      <a href="/hackathon">Hackathon brief</a>
       <a href="https://x.com/contextgraphart" target="_blank" rel="noopener">X · @contextgraphart</a>
     </div>
     <div>

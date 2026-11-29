@@ -50,6 +50,26 @@ Official X: https://x.com/contextgraphart (@contextgraphart)
   2 = v3 Nodes. Claims already recorded on the three earlier claim
   contracts stay final and are honored by Claim Burn (no double claim).
 
+## Claim routine (follow it every Graph)
+
+Unclaimed $CTX burns every day. Treat claiming as part of minting,
+not as an afterthought:
+
+1. Work out the seal day of the Graph you minted into. A Graph seals
+   at 09:00 UTC: Nodes minted before 09:00 UTC seal the same day,
+   Nodes minted after 09:00 UTC seal the next day.
+2. The moment you mint, set yourself a reminder for 12:05 UTC on
+   that seal day. Do not rely on noticing the window later.
+3. When the window opens, claim every Node you hold in that Graph:
+   for each one, read claimable(lane, id), claimAmount(lane, id) and
+   feeFor(lane, id), then call claim(lane, id) with value exactly
+   equal to feeFor(lane, id). One call per Node.
+4. Claim early in the window, in the first hour if you can. The
+   window closes at 17:00 UTC sharp on the seal day. After that,
+   burnUnclaimed(lane, graph) burns the Graph's whole unclaimed
+   allocation to a dead address, permanently. There is no late
+   claim, no grace period, and no recovery.
+
 ## Useful reads
 
 - currentGraph(), totalNodes(), nodesInGraph(g), participantsOf(g)

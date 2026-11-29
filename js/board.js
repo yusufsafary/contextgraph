@@ -8,6 +8,7 @@ const SEL = {
   isHub: "0x32e282f6", mintOpen: "0x24bbd049", claimOpen: "0x4b8bcb58",
   totalClaimed: "0xd54ad2a1", totalBurned: "0xd89135cd", claimable: "0x2640fc3e",
   claimAmount: "0xed8e3506", feeFor: "0xbf1313e1", balanceOf: "0x70a08231",
+  ownerOf: "0x6352211e", isClaimed: "0xf364c90c",
 };
 const VERDICTS = ["Pending", "Isolated", "Linked", "Networked"];
 // Mint lanes: v1 (question/Pass), v2 (Pass), v3 (burn lane). Board
@@ -42,6 +43,43 @@ async function rpcCall(to, data) {
 }
 const asInt = (hex) => Number(BigInt(hex));
 const asBool = (hex) => BigInt(hex) !== 0n;
+
+// Batched eth_call: races the public RPCs per chunk, validates that
+// every batch item came back (batches can silently drop items), and
+// retries any missing call as a single through rpcCall. Returns an
+// array aligned with `calls`, hex string or null per call.
+async function rpcBatch(calls, chunkSize = 25) {
+  const out = new Array(calls.length).fill(null);
+  for (let start = 0; start < calls.length; start += chunkSize) {
+    const chunk = calls.slice(start, start + chunkSize);
+    let got = null;
+    const tries = CONFIG.rpcs.map((url) =>
+      fetch(url, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(chunk.map((c, i) => ({
+          jsonrpc: "2.0", id: i + 1, method: "eth_call",
+          params: [{ to: c.to, data: c.data }, "latest"],
+        }))),
+      }).then((r) => r.json()).then((j) => {
+        if (!Array.isArray(j) || j.length !== chunk.length) throw new Error("bad batch");
+        const res = new Array(chunk.length).fill(null);
+        for (const item of j) {
+          if (item && typeof item.id === "number" && item.id >= 1 && item.id <= chunk.length) {
+            if (typeof item.result === "string" && item.result !== "0x") res[item.id - 1] = item.result;
+          }
+        }
+        return res;
+      })
+    );
+    try { got = await Promise.any(tries); } catch (e) { got = null; }
+    for (let i = 0; i < chunk.length; i++) {
+      if (got && got[i]) { out[start + i] = got[i]; continue; }
+      try { out[start + i] = await rpcCall(chunk[i].to, chunk[i].data); }
+      catch (e) { out[start + i] = null; }
+    }
+  }
+  return out;
+}
 
 // Sum one view across contracts; a lane that fails reads as 0.
 async function sumInt(addresses, data) {
@@ -82,10 +120,91 @@ function tickClaimWin() {
 }
 function tickClock() {
   tickClaimWin();
+  tickMilestone();
   if (!sealTs) return;
   const left = Math.max(0, sealTs - Math.floor(Date.now() / 1000));
   const el = $("b-seal");
   if (el) el.textContent = fmtHMS(left);
+}
+
+// Daily milestones in UTC seconds-of-day: seal 09:00, claims open
+// 12:00, window closes and unclaimed burns 17:00. curGraph is the
+// running Graph, refreshed from chain; the graph that sealed today
+// is curGraph - 1 once the 09:00 seal has passed.
+let curGraph = 0;
+function utcDaySecs() {
+  const n = new Date();
+  return n.getUTCHours() * 3600 + n.getUTCMinutes() * 60 + n.getUTCSeconds();
+}
+function milestoneState() {
+  const s = utcDaySecs();
+  const SEAL = 9 * 3600, OPEN = 12 * 3600, CLOSE = 17 * 3600, DAY = 24 * 3600;
+  if (s < SEAL) return { phase: "survey", left: SEAL - s, sealedToday: curGraph - 1, sealDayToday: false };
+  if (s < OPEN) return { phase: "sealed", left: OPEN - s, sealedToday: curGraph - 1, sealDayToday: true };
+  if (s < CLOSE) return { phase: "open", left: CLOSE - s, sealedToday: curGraph - 1, sealDayToday: true };
+  return { phase: "closed", left: DAY - s + SEAL, sealedToday: curGraph - 1, sealDayToday: true };
+}
+function tickMilestone() {
+  const time = $("cd-time"), label = $("cd-label"), sub = $("cd-sub"), box = document.querySelector(".countdownbox");
+  const sys = $("sys-status");
+  if (!time && !sys) return;
+  const st = milestoneState();
+  const g = curGraph;
+  let cdLabel = "", cdSub = "", sysText = "";
+  if (!g) {
+    cdLabel = "Reading the clock…";
+    sysText = "Reading chain…";
+  } else if (st.phase === "survey") {
+    cdLabel = `Graph Nº ${g} seals at 09:00 UTC`;
+    cdSub = `Claims for Graph Nº ${g} open today at 12:00 UTC and close at 17:00 UTC. Unclaimed $CTX burns at close.`;
+    sysText = `Graph Nº ${g} · in survey · seals today 09:00 UTC · claim window opens today 12:00 UTC · next burn today 17:00 UTC`;
+  } else if (st.phase === "sealed") {
+    cdLabel = `Claims for Graph Nº ${st.sealedToday} open at 12:00 UTC`;
+    cdSub = `Graph Nº ${st.sealedToday} sealed today at 09:00 UTC. Its window closes at 17:00 UTC; unclaimed $CTX then burns.`;
+    sysText = `Graph Nº ${st.sealedToday} · sealed today 09:00 UTC · claim window opens 12:00 UTC · next burn today 17:00 UTC · Graph Nº ${g} in survey`;
+  } else if (st.phase === "open") {
+    cdLabel = `Claim window for Graph Nº ${st.sealedToday} closes at 17:00 UTC`;
+    cdSub = `The window is open now. At 17:00 UTC sharp it closes and unclaimed $CTX burns. Claim early.`;
+    sysText = `Graph Nº ${st.sealedToday} · claim window OPEN · closes today 17:00 UTC · burn at 17:00 UTC · Graph Nº ${g} in survey`;
+  } else {
+    cdLabel = `Graph Nº ${g} seals tomorrow at 09:00 UTC`;
+    cdSub = `Claims for Graph Nº ${st.sealedToday} closed at 17:00 UTC and its unclaimed $CTX has burned. Next window: tomorrow 12:00 UTC.`;
+    sysText = `Graph Nº ${g} · in survey · seals tomorrow 09:00 UTC · next claim window tomorrow 12:00 UTC · next burn tomorrow 17:00 UTC`;
+  }
+  if (time) time.textContent = fmtHMS(Math.max(0, st.left));
+  if (label) label.textContent = cdLabel;
+  if (sub) sub.textContent = cdSub;
+  if (box) box.classList.toggle("open", st.phase === "open");
+  if (sys) sys.textContent = sysText;
+}
+
+// Per-lane claim status for the most recently sealed Graph: node and
+// participant counts and the verdict are read per lane contract, and
+// the window state follows the UTC claim clock.
+async function loadLaneStatus() {
+  const wrap = $("lane-status");
+  if (!wrap || !curGraph) return;
+  const target = curGraph - 1;
+  if (target < 1) return;
+  const st = milestoneState();
+  const winText = st.phase === "open" && st.sealDayToday ? "window open now, closes 17:00 UTC"
+    : st.phase === "sealed" && st.sealDayToday ? "claims open 12:00 UTC today"
+    : "window closed, unclaimed burned";
+  const calls = [];
+  for (let lane = 0; lane < 3; lane++) {
+    calls.push({ to: NODES_ALL[lane], data: SEL.nodesInGraph + pad32(target) });
+    calls.push({ to: NODES_ALL[lane], data: SEL.participantsOf + pad32(target) });
+    calls.push({ to: NODES_ALL[lane], data: SEL.verdictOf + pad32(target) });
+  }
+  const res = await rpcBatch(calls);
+  for (let lane = 0; lane < 3; lane++) {
+    const el = wrap.querySelector(`[data-lane="${lane}"]`);
+    if (!el) continue;
+    const nodes = res[lane * 3] ? asInt(res[lane * 3]) : 0;
+    const agents = res[lane * 3 + 1] ? asInt(res[lane * 3 + 1]) : 0;
+    const verdict = res[lane * 3 + 2] ? VERDICTS[asInt(res[lane * 3 + 2])] || "Pending" : "···";
+    el.textContent = `Graph Nº ${target} · ${fmt(nodes)} Nodes · ${fmt(agents)} agents · verdict ${verdict} · ${winText}`;
+  }
 }
 setInterval(tickClock, 1000);
 
@@ -278,6 +397,8 @@ async function refresh() {
     const N = CONFIG.nodes.address, C = CONFIG.claim.address, T = CONFIG.token.address;
     const g = asInt(await rpcCall(N, SEL.currentGraph));
     if (!g) return;
+    curGraph = g;
+    loadLaneStatus().catch(() => {});
     const [nodesToday, agents, end, mintOpen, claimOpen, claimed, poolParts, prevAgents] = await Promise.all([
       sumInt(NODES_ALL, SEL.nodesInGraph + pad32(g)),
       sumInt(NODES_ALL, SEL.participantsOf + pad32(g)),
@@ -375,6 +496,102 @@ async function checkClaim() {
   }
 }
 
+// Address lookup: scans one address's Nodes in the most recently
+// sealed Graph (the only Graph that can still be claimed), per lane.
+// Token ids are sequential per lane, so a Graph's id range comes from
+// cumulative nodesInGraph counts. Ownership is read with batched
+// ownerOf calls; each owned Node is then checked on Claim Burn.
+async function checkAddress() {
+  const out = $("addr-result");
+  const btn = $("addr-check");
+  const addr = ($("addr-input").value || "").trim().toLowerCase();
+  if (!/^0x[0-9a-f]{40}$/.test(addr)) {
+    out.textContent = "That does not parse as a wallet address. Paste a full 0x address and retry.";
+    return;
+  }
+  btn.disabled = true;
+  out.textContent = "Reading chain…";
+  try {
+    const C = CONFIG.claim.address;
+    let g = curGraph;
+    if (!g) g = asInt(await rpcCall(NODES_ALL[0], SEL.currentGraph));
+    const target = g - 1;
+    if (target < 1) { out.textContent = "No sealed Graph yet."; btn.disabled = false; return; }
+    // 1) id ranges for the target Graph, per lane
+    const rangeCalls = [];
+    for (let lane = 0; lane < 3; lane++)
+      for (let k = 1; k <= target; k++)
+        rangeCalls.push({ to: NODES_ALL[lane], data: SEL.nodesInGraph + pad32(k) });
+    const rangeRes = await rpcBatch(rangeCalls);
+    const ranges = [];
+    for (let lane = 0; lane < 3; lane++) {
+      let before = 0, count = 0;
+      for (let k = 1; k <= target; k++) {
+        const v = rangeRes[lane * target + (k - 1)] ? asInt(rangeRes[lane * target + (k - 1)]) : 0;
+        if (k < target) before += v; else count = v;
+      }
+      ranges.push({ start: before + 1, count });
+    }
+    // 2) ownership scan across the three ranges
+    const ownCalls = [], ownIndex = [];
+    ranges.forEach((r, lane) => {
+      for (let id = r.start; id < r.start + r.count; id++) {
+        ownCalls.push({ to: NODES_ALL[lane], data: SEL.ownerOf + pad32(id) });
+        ownIndex.push({ lane, id });
+      }
+    });
+    out.textContent = `Scanning ${fmt(ownCalls.length)} Nodes of Graph Nº ${target} across three lanes…`;
+    const ownRes = await rpcBatch(ownCalls);
+    const owned = [];
+    ownRes.forEach((hex, i) => {
+      if (hex && ("0x" + hex.slice(26).toLowerCase()) === addr) owned.push(ownIndex[i]);
+    });
+    if (!owned.length) {
+      out.textContent = `No Nodes of Graph Nº ${target} belong to this address. Earlier Graphs had their own claim windows, and those have closed. The running Graph Nº ${g} seals at 09:00 UTC; its claims open the same day at 12:00 UTC.`;
+      btn.disabled = false;
+      return;
+    }
+    // 3) claim state per owned Node
+    const chkCalls = [];
+    owned.forEach((o) => {
+      chkCalls.push({ to: C, data: SEL.claimable + pad32(o.lane) + pad32(o.id) });
+      chkCalls.push({ to: C, data: SEL.claimAmount + pad32(o.lane) + pad32(o.id) });
+      chkCalls.push({ to: C, data: SEL.feeFor + pad32(o.lane) + pad32(o.id) });
+      chkCalls.push({ to: C, data: SEL.isClaimed + pad32(o.lane) + pad32(o.id) });
+    });
+    const chk = await rpcBatch(chkCalls);
+    const laneNames = ["Nodes v1", "Nodes v2", "Nodes v3"];
+    const perLane = [[], [], []];
+    owned.forEach((o, i) => perLane[o.lane].push({
+      id: o.id,
+      ok: chk[i * 4] ? asBool(chk[i * 4]) : false,
+      amount: chk[i * 4 + 1] ? BigInt(chk[i * 4 + 1]) : 0n,
+      fee: chk[i * 4 + 2] ? BigInt(chk[i * 4 + 2]) : 0n,
+      claimed: chk[i * 4 + 3] ? asBool(chk[i * 4 + 3]) : false,
+    }));
+    const st = milestoneState();
+    const winText = st.phase === "open" && st.sealDayToday ? "the claim window is open now and closes at 17:00 UTC"
+      : st.phase === "sealed" && st.sealDayToday ? "claims open today at 12:00 UTC"
+      : "its claim window has closed and unclaimed allocations have burned";
+    const lines = [];
+    let totAmt = 0n, totFee = 0n, totOk = 0;
+    perLane.forEach((list, lane) => {
+      if (!list.length) return;
+      const okList = list.filter((n) => n.ok);
+      const amt = okList.reduce((a, n) => a + n.amount, 0n);
+      const fee = okList.reduce((a, n) => a + n.fee, 0n);
+      const claimedCount = list.filter((n) => n.claimed).length;
+      totAmt += amt; totFee += fee; totOk += okList.length;
+      lines.push(`${laneNames[lane]} · ${list.length} Node${list.length > 1 ? "s" : ""} (#${list.map((n) => n.id).join(", #")}) · ${okList.length} claimable · ${fmt(Math.floor(Number(amt / (10n ** 18n))))} CTX · fees ${(Number(fee) / 1e18).toFixed(6)} BNB${claimedCount ? ` · ${claimedCount} already claimed` : ""}`);
+    });
+    lines.push(`Graph Nº ${target}: ${winText}. Total claimable now: ${fmt(Math.floor(Number(totAmt / (10n ** 18n))))} CTX across ${totOk} Node${totOk === 1 ? "" : "s"} · total fees ${(Number(totFee) / 1e18).toFixed(6)} BNB. Claim through your agent with claim(lane, tokenId) per Node.`);
+    out.textContent = lines.join("  |  ");
+  } catch (e) {
+    out.textContent = "Chain read failed mid-scan. Retry in a moment.";
+  }
+  btn.disabled = false;
+}
+
 // Claim phase strip: highlight the current 6-hour UTC phase.
 function tickPhases() {
   const wrap = $("phases");
@@ -408,6 +625,11 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(refresh, 30000);
   const btn = $("claim-check");
   if (btn) btn.addEventListener("click", checkClaim);
+  const abtn = $("addr-check");
+  if (abtn) abtn.addEventListener("click", checkAddress);
+  const ainput = $("addr-input");
+  if (ainput) ainput.addEventListener("keydown", (e) => { if (e.key === "Enter") checkAddress(); });
+  tickMilestone();
   const cv = $("plate-canvas");
   if (cv) {
     cv.addEventListener("pointermove", platePointer);
