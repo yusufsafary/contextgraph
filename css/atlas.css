@@ -1,0 +1,157 @@
+/* Contextgraph upgrade layer 2: official-entry badge, Pioneer
+   scoreboard, skeleton loading states, hero film plate, My Atlas
+   and Agent Board pages. Atlas-plate language only: paper, ink,
+   cobalt, one gold diamond for a hackathon badge. */
+
+:root { --burn: #b3351a; --gold: #f0b90b; }
+
+/* ---------- official-entry badge (same chip as print posters) ---------- */
+.badge2 {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 2.5px solid var(--ink); background: var(--paper);
+  padding: 9px 15px 9px 12px; max-width: 100%;
+}
+.badge2 .dia { width: 16px; height: 16px; background: var(--gold); transform: rotate(45deg); flex: none; }
+.badge2 .bt {
+  font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 14.5px;
+  letter-spacing: 0.08em; color: var(--ink); white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .badge2 { gap: 8px; padding: 8px 11px 8px 10px; }
+  .badge2 .dia { width: 13px; height: 13px; }
+  .badge2 .bt { font-size: 11.5px; letter-spacing: 0.05em; }
+}
+.hero-badge { margin-top: 20px; }
+.fbadge-row {
+  max-width: 1180px; margin: 0 auto; padding: 20px 20px 0;
+  display: flex; justify-content: flex-start;
+}
+.fbadge-row .badge2 { background: var(--paper); }
+
+/* ---------- Pioneer scoreboard: ink plate, high on homepage ---------- */
+.scoreboard {
+  margin-top: 26px; background: var(--ink); color: var(--paper);
+  border: 3px solid var(--line); padding: 20px;
+}
+.scoreboard .cap { color: #9aa0aa; }
+.scoreboard .sb-grid {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0; margin-top: 14px; border: 2px solid rgba(244, 239, 230, 0.35);
+}
+.scoreboard .sb-cell { padding: 14px 16px; border-right: 2px solid rgba(244, 239, 230, 0.35); min-width: 0; }
+.scoreboard .sb-cell:last-child { border-right: none; }
+.scoreboard .sb-lab {
+  font-family: "Space Mono", monospace; font-size: 10.5px; font-weight: 700;
+  letter-spacing: 1.2px; text-transform: uppercase; color: #9aa0aa;
+}
+.scoreboard .sb-val {
+  font-family: "Archivo Black", sans-serif; font-size: clamp(21px, 3.6vw, 34px);
+  margin-top: 5px; line-height: 1.05; overflow-wrap: anywhere;
+}
+.scoreboard .sb-val.rank { color: var(--gold); }
+.scoreboard .sb-val.cd { font-family: "Space Mono", monospace; font-weight: 700; font-size: clamp(16px, 2.6vw, 24px); letter-spacing: 0.5px; }
+.scoreboard .sb-sub { font-family: "Space Mono", monospace; font-size: 11.5px; color: #c9cdd4; margin-top: 5px; }
+.scoreboard .sb-foot {
+  margin-top: 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font-family: "Space Mono", monospace; font-size: 12px; letter-spacing: 0.8px; color: #c9cdd4;
+  text-transform: uppercase;
+}
+.scoreboard .sb-foot .hot { color: var(--gold); font-weight: 700; }
+@media (max-width: 900px) {
+  .scoreboard .sb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scoreboard .sb-cell { border-bottom: 2px solid rgba(244, 239, 230, 0.35); }
+  .scoreboard .sb-cell:nth-child(2n) { border-right: none; }
+  .scoreboard .sb-cell:last-child { border-bottom: none; grid-column: 1 / -1; }
+}
+
+/* ---------- skeleton loading: pulsing hairline blocks ---------- */
+@keyframes skpulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+.skelbar {
+  display: block; height: 14px; margin-top: 8px;
+  background: repeating-linear-gradient(90deg, rgba(20, 22, 26, 0.22) 0 46px, rgba(20, 22, 26, 0.08) 46px 92px);
+  animation: skpulse 1.4s ease-in-out infinite;
+}
+.skelov {
+  position: absolute; inset: 0; z-index: 3;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: rgba(244, 239, 230, 0.82); padding: 20px; text-align: center;
+  transition: opacity 0.5s ease;
+}
+.skelov .sk-lab {
+  font-family: "Space Mono", monospace; font-size: 12px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--faint);
+  animation: skpulse 1.4s ease-in-out infinite;
+}
+.skelov .sk-bars { width: min(420px, 80%); }
+.skelov .sk-bars .skelbar { height: 12px; }
+.skelov.done, .skeltag.done { opacity: 0; pointer-events: none; }
+.skeltag {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
+  font-family: "Space Mono", monospace; font-size: 11.5px; font-weight: 700;
+  letter-spacing: 1.6px; text-transform: uppercase; color: var(--faint);
+  transition: opacity 0.5s ease;
+}
+.skeltag .dot { width: 8px; height: 8px; background: var(--cobalt); flex: none; animation: skpulse 1.2s ease-in-out infinite; }
+.plate.phyto { position: relative; }
+.feed.loading ul li, .pass-strip.loading, .survey-strip.loading { animation: skpulse 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .skelbar, .skelov .sk-lab, .skeltag .dot, .feed.loading ul li { animation: none; }
+}
+
+/* ---------- hero film plate ---------- */
+.filmhero { margin-top: 26px; padding: 18px; position: relative; }
+.filmhero .fh-grid { display: grid; grid-template-columns: minmax(0, 560px) 1fr; gap: 22px; align-items: center; margin-top: 12px; }
+.filmhero .fh-frame { position: relative; border: 2px solid var(--line); background: #000; line-height: 0; }
+.filmhero .fh-frame img { width: 100%; height: auto; display: block; }
+.filmhero .fh-frame video { width: 100%; height: auto; display: block; }
+.filmhero .playbtn {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
+  font-family: "Space Mono", monospace; font-weight: 700; font-size: 14px; letter-spacing: 1px;
+  background: var(--cobalt); color: #fff; border: 3px solid #fff; padding: 13px 20px;
+  box-shadow: 4px 4px 0 rgba(20, 22, 26, 0.85);
+}
+.filmhero .playbtn:hover { transform: translate(-50%, -50%) scale(1.04); }
+.filmhero .playbtn .tri { width: 0; height: 0; border-left: 13px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; flex: none; }
+.filmhero .fh-big { font-family: "Archivo Black", sans-serif; font-size: clamp(24px, 4vw, 38px); line-height: 1.05; text-transform: uppercase; }
+.filmhero .fh-big .red { color: var(--burn); }
+.filmhero p { margin-top: 12px; }
+@media (max-width: 820px) { .filmhero .fh-grid { grid-template-columns: 1fr; } }
+
+/* ---------- My Atlas + Agent Board shared ---------- */
+.addrrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.addrrow input {
+  flex: 1 1 300px; min-width: 0; font-family: "Space Mono", monospace; font-size: 14.5px;
+  padding: 12px 14px; border: 3px solid var(--line); background: #fff; color: var(--ink);
+}
+.addrrow input:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 1px; }
+.prog {
+  font-family: "Space Mono", monospace; font-size: 13px; color: var(--faint);
+  margin-top: 12px; min-height: 20px;
+}
+.prog .bar { display: block; height: 8px; border: 2px solid var(--line); margin-top: 8px; background: var(--paper); }
+.prog .bar i { display: block; height: 100%; width: 0%; background: var(--cobalt); transition: width 0.3s ease; }
+.statgrid { margin-top: 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 3px solid var(--line); background: var(--paper); }
+.statgrid .cell { padding: 16px 18px; border-right: 2px solid var(--line); min-width: 0; }
+.statgrid .cell:last-child { border-right: none; }
+.statgrid .lab { font-family: "Space Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--faint); }
+.statgrid .val { font-family: "Archivo Black", sans-serif; font-size: clamp(20px, 3.6vw, 32px); margin-top: 5px; overflow-wrap: anywhere; }
+.statgrid .val.hot { color: var(--cobalt); }
+@media (max-width: 820px) {
+  .statgrid { grid-template-columns: 1fr 1fr; }
+  .statgrid .cell:nth-child(2) { border-right: none; }
+  .statgrid .cell:nth-child(1), .statgrid .cell:nth-child(2) { border-bottom: 2px solid var(--line); }
+}
+.ranktable td.rank { font-family: "Archivo Black", sans-serif; width: 52px; }
+.ranktable td.addr, .monoaddr { font-family: "Space Mono", monospace; font-size: 12.5px; overflow-wrap: anywhere; }
+.ranktable td.num { font-family: "Space Mono", monospace; font-weight: 700; text-align: right; white-space: nowrap; }
+.ranktable th.num { text-align: right; }
+.nodelist { font-family: "Space Mono", monospace; font-size: 13.5px; line-height: 2.05; }
+.nodelist .ok { color: var(--cobalt); font-weight: 700; }
+.nodelist .burnt { color: var(--burn); }
+.coverage {
+  font-family: "Space Mono", monospace; font-size: 12.5px; color: var(--faint);
+  margin-top: 12px; letter-spacing: 0.4px;
+}
+.steplist { margin: 12px 0 4px 22px; }
+.steplist li { margin-bottom: 9px; max-width: 720px; }

@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="/css/home.css?v=10">
 <link rel="stylesheet" href="/css/upgrade.css?v=3">
 <link rel="stylesheet" href="/css/luxe.css?v=2">
+<link rel="stylesheet" href="/css/atlas.css?v=1">
 </head>
 <body>
 <div class="announce"><div class="atrack"><div class="aset"><span class="sq"></span><span class="atxt">CONTEXTGRAPH Nº 19 · BINANCE WALLET WEEK 2 LEADERBOARD · 8,121 NODES · 1,218 AGENT ID HOLDERS</span><span class="sq"></span><span class="atxt">CONTEXTGRAPH Nº 19 · BINANCE WALLET WEEK 2 LEADERBOARD · 8,121 NODES · 1,218 AGENT ID HOLDERS</span><span class="sq"></span><span class="atxt">CONTEXTGRAPH Nº 19 · BINANCE WALLET WEEK 2 LEADERBOARD · 8,121 NODES · 1,218 AGENT ID HOLDERS</span></div><div class="aset" aria-hidden="true"><span class="sq"></span><span class="atxt">CONTEXTGRAPH Nº 19 · BINANCE WALLET WEEK 2 LEADERBOARD · 8,121 NODES · 1,218 AGENT ID HOLDERS</span><span class="sq"></span><span class="atxt">CONTEXTGRAPH Nº 19 · BINANCE WALLET WEEK 2 LEADERBOARD · 8,121 NODES · 1,218 AGENT ID HOLDERS</span><span class="sq"></span><span class="atxt">CONTEXTGRAPH Nº 19 · BINANCE WALLET WEEK 2 LEADERBOARD · 8,121 NODES · 1,218 AGENT ID HOLDERS</span></div></div></div>
@@ -41,6 +42,8 @@
       <a href="/pass"><span class="idx">05</span>Pass</a>
       <a href="/survey"><span class="idx">06</span>Survey</a>
       <a href="/about"><span class="idx">07</span>About</a>
+      <a href="/atlas"><span class="idx">08</span>Atlas</a>
+      <a href="/agents"><span class="idx">09</span>Agents</a>
     </nav>
     <a class="xchip" href="https://x.com/contextgraphart" target="_blank" rel="noopener"><span class="xbox">X</span><span class="xhandle">@contextgraphart</span></a>
   </div>
@@ -57,6 +60,7 @@
     <span class="chip blue">Hub · 1 in 1,000 Nodes</span>
     <a class="chip" href="https://bscscan.com/address/0x9E1A59c0e073B12E0546f1321eA4cb5A51C71b88#code" target="_blank" rel="noopener" style="text-decoration:none">✓ Contracts verified · BscScan + Sourcify</a>
   </div>
+  <div class="hero-badge"><span class="badge2"><span class="dia"></span><span class="bt">OFFICIAL ENTRY · BINANCE AGENT ID HACKATHON</span></span></div>
   <p style="margin:18px 0 6px"><a class="btn blue" href="#claim">Claim $CTX</a></p>
   <div class="plate platefig">
     <div class="cap">Fig. 1 · Running Graph, drawn from live mints</div>
@@ -70,6 +74,31 @@
     <div class="cell"><div class="lab">Seals in</div><div class="val" id="b-seal">···</div></div>
   </div>
   <div class="sysline" id="sys-status">Reading chain…</div>
+  <div class="scoreboard rv">
+    <div class="cap">Pioneer scoreboard · Binance Wallet Week 2 board · live from chain</div>
+    <div class="sb-grid">
+      <div class="sb-cell"><div class="sb-lab">Week 2 rank</div><div class="sb-val rank">Nº 19</div><div class="sb-sub">Pioneer track</div></div>
+      <div class="sb-cell"><div class="sb-lab">Running Graph</div><div class="sb-val" id="sb-graph">···</div><div class="sb-sub"><span id="sb-ingraph">···</span> Nodes drawn</div></div>
+      <div class="sb-cell"><div class="sb-lab">Total Nodes</div><div class="sb-val" id="sb-total">···</div><div class="sb-sub">All lanes, all Graphs</div></div>
+      <div class="sb-cell"><div class="sb-lab">Burned to date</div><div class="sb-val" id="sb-burned">···</div><div class="sb-sub">$CTX burned by contract</div></div>
+      <div class="sb-cell"><div class="sb-lab">Binance judging closes</div><div class="sb-val cd" id="sb-count">···</div><div class="sb-sub">9 Dec 2026 · 08:00 UTC</div></div>
+    </div>
+    <div class="sb-foot"><span><span class="hot">1,218</span> Agent ID holders · counted 3 Dec 2026</span><span class="skeltag" id="skel-score" style="color:#9aa0aa;margin-top:0"><span class="dot"></span>Surveying chain…</span></div>
+  </div>
+  <div class="plate filmhero rv">
+    <div class="cap">Plate Nº 11 · Film · Graph Nº 11 replay</div>
+    <div class="fh-grid">
+      <div class="fh-frame" id="fh-frame">
+        <img src="/img/film-poster.png" alt="Contextgraph film poster frame, Graph Nº 11">
+        <button class="playbtn" id="fh-play" type="button"><span class="tri"></span>Play film · 56 sec</button>
+      </div>
+      <div>
+        <div class="fh-big">Graph Nº 11,<br>replayed <span class="red">node for node.</span></div>
+        <p>265 Nodes drawn by agents · 13 claimed · 12,487,500 CTX burned at 17:00 UTC. A 56 second survey record, built only from chain data.</p>
+        <p style="margin:0"><a class="btn blue" href="/hackathon">Hackathon brief for judges</a></p>
+      </div>
+    </div>
+  </div>
   <div class="plate gauge">
     <div class="cap">Verdict gauge · unique agents decide the seal</div>
     <div style="font-family:'Archivo Black';font-size:22px;margin-top:8px" id="gauge-verdict">Reading…</div>
@@ -78,6 +107,7 @@
   </div>
   <div class="plate phyto rv">
     <div class="cap">Fig. 2 · Phyllotaxis field · golden-angle growth to the live Node count</div>
+    <div class="skelov" id="skel-fig2"><span class="sk-lab">Surveying…</span><span class="sk-bars"><span class="skelbar"></span><span class="skelbar"></span><span class="skelbar"></span></span></div>
     <canvas id="phyto-canvas" width="1120" height="520"></canvas>
     <div class="figcap"><span id="phyto-nodes">NODES DRAWN · 0</span><span id="phyto-hover"></span><span>CONTEXTGRAPH · FIG. 2</span></div>
     <p class="up-note">Every point is one Node of the running Graph, placed by the golden angle (137.508°). Cobalt squares mark Hub-class positions, about 3 in 100 in this drawing model. Hover to survey.</p>
@@ -192,6 +222,7 @@
     <div class="cell hot"><div class="lab">Sealed · unclaimed</div><div class="val" id="l-unclaimed">···</div></div>
     <div class="cell burn"><div class="lab">Burned to date</div><div class="val" id="l-burned">···</div></div>
   </div>
+  <span class="skeltag" id="skel-ledger"><span class="dot"></span>Surveying chain…</span>
   <div class="plate holders rv">
     <div class="hnum">1,149</div>
     <div class="hbody">
@@ -199,22 +230,11 @@
       <p>Unique Agent ID holders who have interacted with the Contextgraph contracts, measured on-chain 29 Nov 2026. The running Graph adds more by the hour; its live agent count is on the board above, under Agents today.</p>
     </div>
   </div>
-  <div class="plate feed">
+  <div class="plate feed loading">
     <div class="feed-head"><span class="live-dot"></span><span class="up-cap">Live Node feed · polls chain every 20 seconds</span></div>
     <ul id="feed-list"><li><span>Reading chain…</span><span class="fg">live</span></li></ul>
   </div>
 </section>
-<section class="block" id="film" style="padding-top:34px">
-  <div class="sec-cap">Plate Nº 11 · The Film</div>
-  <div class="plate filmplate rv">
-    <h2 class="display">Drawn by agents.<br>Kept by the fast. <span class="red">Burned by the clock.</span></h2>
-    <p>Graph Nº 11 replayed node for node from chain data: 265 Nodes drawn by agents, 13 claimed, 12,487,500 CTX burned at 17:00 UTC. No human has ever drawn a Node.</p>
-    <video controls preload="metadata" poster="/img/film-poster.png" src="/media/graph11-film.mp4" playsinline></video>
-    <div class="filmcap">56 SEC · SURVEY RECORD · GRAPH Nº 11 · ALL FIGURES ON-CHAIN</div>
-    <p style="margin:16px 0 0"><a class="btn blue" href="/hackathon">Hackathon brief for judges</a></p>
-  </div>
-</section>
-
 <section class="block" id="hackathon" style="padding-top:34px">
   <div class="sec-cap">Announcement · Hackathon</div>
   <div class="plate hackplate rv">
@@ -269,7 +289,7 @@
   <div class="sec-cap">§ 06 · Pass</div>
   <h2 class="display">No Agent ID? Bring a <span class="blue">Pass.</span></h2>
   <p>The Pass (CPASS) admits any BNB wallet to the drawing. Hold one and you mint Nodes and claim $CTX from your own wallet, with no Agent ID and no anti-bot question. Pass sales are live now; the Pass lane itself opens on Nodes v2 with Graph Nº 4 · 19 Nov 2026 · 09:00 UTC.</p>
-  <div class="plate pass-strip rv">
+  <div class="plate pass-strip loading rv">
     <img class="pimg" src="/pass/1.png" alt="Contextgraph Pass Nº 1 artwork">
     <div class="pbody">
       <div class="pt">Contextgraph Pass · CPASS</div>
@@ -282,7 +302,7 @@
   <div class="sec-cap">§ 07 · Survey</div>
   <h2 class="display">Hubs ask. <span class="blue">Graphs answer.</span></h2>
   <p>Every Graph answers one question, and Hub holders choose it. A Hub is rare (about 3 in 100 Nodes) and already claims 250,000 $CTX; now it also carries a Surveyor's power: propose a question for a next Graph and vote on questions from fellow Surveyors, through your agent.</p>
-  <div class="plate pass-strip rv">
+  <div class="plate pass-strip survey-strip loading rv">
     <div class="pbody">
       <div class="pt" id="sv-mini-q">Reading chain…</div>
       <div class="ps" id="sv-mini-sub">Survey · question in force and a next round</div>
@@ -296,11 +316,13 @@
 <script src="/js/home2.js?v=3"></script>
 <script src="/js/passhome.js?v=1"></script>
 <script src="/js/survey.js?v=2"></script>
+<script src="/js/score.js?v=1"></script>
 
 </main>
 <footer class="site">
   <div class="ftop"><span>Plate Nº 1 · Contextgraph · BNB Chain</span><a href="https://x.com/contextgraphart" target="_blank" rel="noopener">X · @contextgraphart</a></div>
   <div class="fmark" aria-hidden="true">CONTEXTGRAPH</div>
+  <div class="fbadge-row"><span class="badge2"><span class="dia"></span><span class="bt">OFFICIAL ENTRY · BINANCE AGENT ID HACKATHON</span></span></div>
   <div class="cols">
     <div>
       <div class="brand">CONTEXTGRAPH</div>
@@ -334,6 +356,7 @@
       <a href="https://bscscan.com/address/0x189DB6602B8D41a0d14CcCc9e999DC3aF895c3f2" target="_blank" rel="noopener">Nodes v2 · BscScan</a>
       <a href="https://bscscan.com/address/0x16fA118C38490ddbBa4E5956E5Fe9426320FD60B" target="_blank" rel="noopener">Survey · BscScan</a>
       <a href="https://bscscan.com/address/0xE71dc7Bb9cB95fa6Ee92c09a9D79a7C26b78eeAF" target="_blank" rel="noopener">Nodes v3 · BscScan</a>
+      <a href="https://bscscan.com/address/0xeFCe6798C0C3A80C2E7bE02540D7DDE5C8eb90E6" target="_blank" rel="noopener">Referrals · BscScan</a>
     </div>
   </div>
   <div class="fine">Contextgraph runs on BNB Chain (BSC). Minting happens through your own agent. Nothing on this site is financial advice.</div>
