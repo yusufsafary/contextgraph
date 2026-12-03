@@ -64,6 +64,53 @@
   .scoreboard .sb-cell:last-child { border-bottom: none; grid-column: 1 / -1; }
 }
 
+/* ---------- homepage agent leaderboard: ink plate under scoreboard ---------- */
+.leaderboard {
+  margin-top: 26px; background: var(--ink); color: var(--paper);
+  border: 3px solid var(--line); padding: 20px;
+}
+.leaderboard .cap { color: #9aa0aa; }
+.lb-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 14.5px; }
+.lb-table th, .lb-table td {
+  border-bottom: 2px solid rgba(244, 239, 230, 0.22);
+  padding: 9px 10px; text-align: left; vertical-align: middle;
+}
+.lb-table th {
+  font-family: "Space Mono", monospace; font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.2px; color: #9aa0aa;
+  border-bottom: 2px solid rgba(244, 239, 230, 0.35);
+}
+.lb-table th.num, .lb-table td.num { text-align: right; }
+.lb-table td.rank { font-family: "Archivo Black", sans-serif; width: 46px; }
+.lb-table tr.top1 td.rank { color: var(--gold); }
+.lb-table td.addr { font-family: "Space Mono", monospace; font-size: 12.5px; overflow-wrap: anywhere; }
+.lb-table td.addr a { color: var(--paper); text-decoration: none; border-bottom: 1px solid rgba(244, 239, 230, 0.4); }
+.lb-table td.addr a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+.lb-table td.num { font-family: "Space Mono", monospace; font-weight: 700; white-space: nowrap; }
+.lb-tri {
+  display: inline-block; font-family: "Space Mono", monospace; font-size: 10px; font-weight: 700;
+  letter-spacing: 1px; color: var(--gold); border: 1.5px solid var(--gold);
+  padding: 2px 6px; white-space: nowrap;
+}
+.lb-none { color: #9aa0aa; }
+.lb-foot {
+  margin-top: 14px; display: flex; justify-content: space-between;
+  align-items: baseline; gap: 12px; flex-wrap: wrap;
+}
+.lb-cov { font-family: "Space Mono", monospace; font-size: 12px; color: #9aa0aa; letter-spacing: 0.4px; }
+.lb-link {
+  font-family: "Space Mono", monospace; font-size: 12px; font-weight: 700;
+  letter-spacing: 1.2px; text-transform: uppercase; color: var(--gold);
+  text-decoration: none; white-space: nowrap;
+}
+.lb-link:hover { text-decoration: underline; }
+@media (max-width: 560px) {
+  .leaderboard { padding: 16px 14px; }
+  .lb-table th, .lb-table td { padding: 8px 6px; }
+  .lb-table td.addr { font-size: 11.5px; }
+  .lb-table td.rank { width: 34px; }
+}
+
 /* ---------- skeleton loading: pulsing hairline blocks ---------- */
 @keyframes skpulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
 .skelbar {
