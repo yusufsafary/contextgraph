@@ -24,6 +24,7 @@
     return vals.reduce(function (x, y) { return x + y; }, 0);
   }
   var $ = function (id) { return document.getElementById(id); };
+  function skelDone(id) { var el = $(id); if (el) el.classList.add("done"); }
   var GA = Math.PI * (3 - Math.sqrt(5)); // golden angle
 
   var state = { graph: 0, nodesToday: 0, total: 0, claimed: 0, end: 0, start: 0 };
@@ -87,6 +88,7 @@
     }
     var cap = $("phyto-nodes");
     if (cap) cap.textContent = "NODES DRAWN · " + FX.fmt(phy.pts.length) + " OF " + FX.fmt(count);
+    skelDone("skel-fig2");
     if (!phy.running) { phy.running = true; requestAnimationFrame(phyLoop); }
   }
   var phyVisible = true;
@@ -183,6 +185,8 @@
       li0.innerHTML = "<span>Awaiting first Node of Graph Nº " + graph + "</span><span class='fg'>live</span>";
       ul.appendChild(li0);
     }
+    var plate = document.querySelector(".plate.feed");
+    if (plate) plate.classList.remove("loading");
   }
   async function pollFeed() {
     try {
@@ -231,6 +235,7 @@
       FX.tweenNum($("l-sealed"), sealed);
       FX.tweenNum($("l-claimed"), claimed);
       FX.tweenNum($("l-unclaimed"), Math.max(0, sealed - claimed));
+      skelDone("skel-ledger");
       var lg = $("l-graph-lab");
       if (lg) lg.textContent = "Across all Graphs · running Nº " + g;
     } catch (e) { /* keep last good render */ }

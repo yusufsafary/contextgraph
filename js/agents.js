@@ -68,10 +68,10 @@
     }));
   }
   function call(to, data) { return rpc("eth_call", [{ to: to, data: data }, "latest"]); }
-  async function batchCall(calls, onDone) {
+  async function batchCall(calls, onDone, onChunk) {
     var out = new Array(calls.length).fill(null);
     var done = 0;
-    var CH = 25;
+    var CH = 100;
     async function runChunk(start) {
       var chunk = calls.slice(start, start + CH);
       var body = JSON.stringify(chunk.map(function (c, i) {
@@ -98,6 +98,7 @@
         try { out[start + i] = await call(chunk[i].to, chunk[i].data); }
         catch (e) { out[start + i] = null; }
       }
+      if (onChunk) onChunk(start, out.slice(start, start + chunk.length));
       done += chunk.length;
       if (onDone) onDone(Math.min(done, calls.length), calls.length);
     }
@@ -107,7 +108,7 @@
     async function worker() {
       while (next < starts.length) { var st = starts[next++]; await runChunk(st); }
     }
-    await Promise.all([worker(), worker(), worker()]);
+    await Promise.all([worker(), worker(), worker(), worker()]);
     return out;
   }
 
@@ -176,29 +177,39 @@
       grand += totals[lane];
     }
     var doneBase = 0;
+    var lastPartial = 0;
     for (var l2 = 0; l2 < 3; l2++) {
       var laneAddr = LANES[l2].addr;
+      var li = l2;
       var calls = [];
       for (var id = 1; id <= totals[l2]; id++) calls.push({ to: laneAddr, data: SEL.ownerOf + pad32(id) });
       var base = doneBase;
-      var res = await batchCall(calls, function (d) {
+      await batchCall(calls, function (d) {
         scannedNodes = base + d;
         setProg("ag-prog", "Scanning owners · " + fmt(scannedNodes) + " of " + fmt(grand) + " Nodes read", scannedNodes / grand);
-      });
-      res.forEach(function (hex, i) {
-        if (!hex) return;
-        var a = "0x" + hex.slice(26).toLowerCase();
-        if (!owners[a]) owners[a] = { counts: [0, 0, 0], ids: [[], [], []] };
-        owners[a].counts[laneIdxOf(laneAddr)]++;
-        owners[a].ids[laneIdxOf(laneAddr)].push(i + 1);
+        // Progressive board: re-render Top agents from partial data at
+        // each ~1,000 newly scanned Nodes; coverage says scan runs on.
+        if (scannedNodes - lastPartial >= 1000 && scannedNodes < grand) {
+          lastPartial = scannedNodes;
+          renderTopNodes();
+          var cov = $("ag-coverage");
+          if (cov) {
+            cov.textContent = "Board built from " + fmt(scannedNodes) + " of " + fmt(grand) +
+              " Nodes scanned · " + fmt(Object.keys(owners).length) + " owners found · owner scan still running.";
+          }
+        }
+      }, function (start, hexes) {
+        hexes.forEach(function (hex, k) {
+          if (!hex) return;
+          var a = "0x" + hex.slice(26).toLowerCase();
+          if (!owners[a]) owners[a] = { counts: [0, 0, 0], ids: [[], [], []] };
+          owners[a].counts[li]++;
+          owners[a].ids[li].push(start + k + 1);
+        });
       });
       doneBase += totals[l2];
     }
     return grand;
-  }
-  function laneIdxOf(addr) {
-    for (var i = 0; i < 3; i++) if (LANES[i].addr === addr) return i;
-    return 0;
   }
 
   async function graphRanges(curGraph) {

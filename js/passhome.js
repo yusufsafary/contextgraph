@@ -23,6 +23,8 @@
       if (s) s.innerHTML = open
         ? '<span class="cob">Sales live</span> · ' + FX.fmt(minted) + " minted · supply unlimited"
         : "Sales closed · " + FX.fmt(minted) + " minted · supply unlimited";
+      var strip = s && s.closest ? s.closest(".pass-strip") : null;
+      if (strip) strip.classList.remove("loading");
     } catch (e) { /* keep fallback text */ }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load);

@@ -1,8 +1,12 @@
 // Contextgraph upgrade layer 2: Pioneer scoreboard (live reads),
-// judging countdown, skeleton dismissal for chain-fed sections,
-// and a hero film plate (single player, swapped in on demand).
+// judging countdown, skeleton hard fallback, and a hero film plate
+// (single player, swapped in on demand).
 // Chain access follows fx.js: bare CONFIG via typeof guard, raced
 // RPC endpoints, 6s AbortController timeout per attempt.
+// Skeleton tags dismiss inside each writer as values land:
+// refreshScore clears a scoreboard tag, home2.js clears Fig. 2,
+// ledger and feed, passhome.js and survey.js clear own strips.
+// A 20s sweep below clears any straggler.
 (function () {
   "use strict";
   var CFG = (typeof CONFIG !== "undefined" && CONFIG) || {
@@ -99,51 +103,6 @@
     el.textContent = d + "D " + h + ":" + m + ":" + s;
   }
 
-  /* ---------- skeleton dismissal: each section clears its own ---------- */
-  function watchText(id, skelId, initial) {
-    var target = $(id), skel = $(skelId);
-    if (!target || !skel) return;
-    var check = function () {
-      if (target.textContent && target.textContent !== initial) { skel.classList.add("done"); return true; }
-      return false;
-    };
-    if (check()) return;
-    if ("MutationObserver" in window) {
-      var mo = new MutationObserver(function () { if (check()) mo.disconnect(); });
-      mo.observe(target, { childList: true, characterData: true, subtree: true });
-      setTimeout(function () { mo.disconnect(); skel.classList.add("done"); }, 20000);
-    }
-  }
-  function watchFeed() {
-    var ul = $("feed-list"), plate = document.querySelector(".plate.feed");
-    if (!ul || !plate) return;
-    var check = function () {
-      var t = ul.textContent || "";
-      if (t.indexOf("Reading chain") === -1 && ul.children.length) { plate.classList.remove("loading"); return true; }
-      return false;
-    };
-    if (check()) return;
-    if ("MutationObserver" in window) {
-      var mo = new MutationObserver(function () { if (check()) mo.disconnect(); });
-      mo.observe(ul, { childList: true, characterData: true, subtree: true });
-      setTimeout(function () { mo.disconnect(); plate.classList.remove("loading"); }, 20000);
-    }
-  }
-  function stripDone(id, stripSel) {
-    var target = $(id), strip = document.querySelector(stripSel);
-    if (!target || !strip) return;
-    var check = function () {
-      if (target.textContent && target.textContent.indexOf("Reading chain") === -1) { strip.classList.remove("loading"); return true; }
-      return false;
-    };
-    if (check()) return;
-    if ("MutationObserver" in window) {
-      var mo = new MutationObserver(function () { if (check()) mo.disconnect(); });
-      mo.observe(target, { childList: true, characterData: true, subtree: true });
-      setTimeout(function () { mo.disconnect(); strip.classList.remove("loading"); }, 20000);
-    }
-  }
-
   /* ---------- hero film plate: one player, swapped in on click ---------- */
   function mountFilm() {
     var btn = $("fh-play"), frame = $("fh-frame");
@@ -167,11 +126,6 @@
     setInterval(refreshScore, 60000);
     tickCountdown();
     setInterval(tickCountdown, 1000);
-    watchText("phyto-nodes", "skel-fig2", "NODES DRAWN · 0");
-    watchText("l-total", "skel-ledger", "···");
-    watchFeed();
-    stripDone("hp-status", ".pass-strip");
-    stripDone("sv-mini-q", ".survey-strip");
     mountFilm();
     // Hard fallback: no skeleton may outlive 20 seconds.
     setTimeout(function () {

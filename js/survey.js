@@ -91,15 +91,22 @@
     var mini = document.getElementById("sv-mini-q");
     var full = document.getElementById("sv-q");
     if (!mini && !full) return;
+    var stripDone = function () {
+      if (!mini || !mini.closest) return;
+      var st = mini.closest(".survey-strip");
+      if (st) st.classList.remove("loading");
+    };
     var s = await load();
     if (!s) {
       if (mini) mini.textContent = "Survey contract unreachable from here. Try again shortly.";
       if (full) full.textContent = "Survey contract unreachable from here. Try again shortly.";
+      stripDone();
       return;
     }
     var lead = s.props.length && s.props[0].votes > 0 ? s.props[0] : null;
     if (mini) {
       mini.textContent = s.question ? "Graph Nº " + s.cur + " asks: " + s.question : "No question in force for Graph Nº " + s.cur + " yet";
+      stripDone();
       var sub = document.getElementById("sv-mini-sub");
       if (sub) sub.textContent = lead
         ? "Graph Nº " + s.tgt + " · leading: " + lead.theme + " (" + lead.votes + " power)"
