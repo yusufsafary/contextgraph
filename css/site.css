@@ -31,17 +31,23 @@ a:hover { text-decoration: underline; }
 .mono { font-family: "Space Mono", monospace; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
-/* announcement: slim ink strip, one line, scrolls away above the sticky header */
+/* announcement: slim ink strip, running line above the sticky header */
 .announce {
   background: var(--ink); color: var(--paper);
   font-family: "Space Mono", monospace; font-weight: 400; font-size: 11px;
   letter-spacing: 1.4px; text-transform: uppercase; white-space: nowrap;
-  height: 30px; padding: 0 16px;
-  display: flex; align-items: center; justify-content: center; gap: 9px;
+  height: 30px; overflow: hidden;
+  display: flex; align-items: center;
 }
+.announce .atrack { display: flex; width: max-content; animation: ascroll 30s linear infinite; }
+.announce:hover .atrack { animation-play-state: paused; }
+.announce .aset { display: flex; align-items: center; flex: none; }
+.announce .atxt { padding: 0 16px 0 9px; }
 .announce .sq { width: 7px; height: 7px; background: var(--cobalt); flex: none; }
+@keyframes ascroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .announce .atrack { animation: none; } }
 @media (max-width: 560px) {
-  .announce { font-size: 9.5px; letter-spacing: 0.4px; gap: 7px; padding: 0 10px; }
+  .announce { font-size: 9.5px; letter-spacing: 0.4px; }
   .announce .sq { width: 6px; height: 6px; }
 }
 @media (max-width: 400px) { .announce { font-size: 9px; letter-spacing: 0.1px; } }
