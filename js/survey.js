@@ -3,10 +3,11 @@
 // Actions (linkHub / propose / vote) run through agents; see skill.md.
 (function () {
   var SURVEY = "0x16fA118C38490ddbBa4E5956E5Fe9426320FD60B";
-  var RPCS = (window.CONFIG && CONFIG.rpcs) || [
-    "https://bsc-dataseed.binance.org",
-    "https://bsc.publicnode.com",
+  var RPCS = (typeof CONFIG !== "undefined" && CONFIG && CONFIG.rpcs) || [
+    "https://bsc-dataseed.bnbchain.org",
     "https://bsc-dataseed1.defibit.io",
+    "https://bsc-dataseed1.ninicoin.io",
+    "https://bsc.publicnode.com",
   ];
   var SEL = {
     currentGraph: "0x87f38529",
@@ -16,19 +17,35 @@
     proposalAt: "0x56eed6d5",
   };
   function word(n) { return BigInt(n).toString(16).padStart(64, "0"); }
+  function fetchRPC(url, body) {
+    return new Promise(function (resolve, reject) {
+      var ctl = ("AbortController" in window) ? new AbortController() : null;
+      var to = setTimeout(function () {
+        if (ctl) ctl.abort();
+        reject(new Error("rpc timeout"));
+      }, 6000);
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: body,
+        signal: ctl ? ctl.signal : undefined,
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          clearTimeout(to);
+          if (j && j.result && j.result !== "0x") resolve(j.result);
+          else reject(new Error("empty result"));
+        })
+        .catch(function (e) { clearTimeout(to); reject(e); });
+    });
+  }
   async function call(data) {
-    for (var i = 0; i < RPCS.length; i++) {
-      try {
-        var r = await fetch(RPCS[i], {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ jsonrpc: "2.0", method: "eth_call", params: [{ to: SURVEY, data: data }, "latest"], id: 1 }),
-        });
-        var j = await r.json();
-        if (j && j.result && j.result !== "0x") return j.result;
-      } catch (e) { /* next RPC */ }
-    }
-    return null;
+    var body = JSON.stringify({ jsonrpc: "2.0", method: "eth_call", params: [{ to: SURVEY, data: data }, "latest"], id: 1 });
+    var tries = RPCS.map(function (u) { return fetchRPC(u, body); });
+    try {
+      if (typeof Promise.any === "function") return await Promise.any(tries);
+      return await Promise.race(tries);
+    } catch (e) { return null; }
   }
   function uint(hex) { return Number(BigInt(hex)); }
   function decString(hex) {

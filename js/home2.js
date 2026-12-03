@@ -212,14 +212,19 @@
       var g = FX.asInt(await FX.call(N, SEL.currentGraph));
       if (!g) return;
       var nodesToday = await sumLanes(SEL.nodesInGraph + FX.pad32(g));
+      // Draw Fig. 2 the moment its own numbers land; the reads below
+      // must never gate the drawing (a single slow read once left the
+      // field empty at "NODES DRAWN · 0" on mobile networks).
+      phyShow(nodesToday, g);
       var total = await sumLanes(SEL.totalNodes);
-      var claimed = FX.asInt(await FX.call(C, SEL.totalClaimed)) + OLD_CLAIMED_TOTAL;
-      var end = FX.asInt(await FX.call(N, SEL.graphEnd + FX.pad32(g)));
+      var claimed = state.claimed;
+      try { claimed = FX.asInt(await FX.call(C, SEL.totalClaimed)) + OLD_CLAIMED_TOTAL; } catch (e) { /* keep last */ }
+      var end = state.end;
+      try { end = FX.asInt(await FX.call(N, SEL.graphEnd + FX.pad32(g))); } catch (e) { /* keep last */ }
       state = {
         graph: g, nodesToday: nodesToday, total: total, claimed: claimed,
         end: end, start: FX.CFG.genesisStart + (g - 1) * 86400,
       };
-      phyShow(nodesToday, g);
       tickRing();
       var sealed = Math.max(0, total - nodesToday);
       FX.tweenNum($("l-total"), total);

@@ -33,15 +33,18 @@
   }
 
   /* ---------- shared chain access (sequential single eth_calls) ---------- */
-  var CFG = window.CONFIG || {
+  // NOTE: config.js declares CONFIG with const, which never lands on
+  // window — read the bare binding (guarded for pages without config.js).
+  var CFG = (typeof CONFIG !== "undefined" && CONFIG) || {
     token: { address: "0x9E1A59c0e073B12E0546f1321eA4cb5A51C71b88" },
     nodes: { address: "0x08b1323a74530BEDd2188b458eBcC856315d8E0f" },
     claim: { address: "0x51A0d0617e76548906040c1Df7466934083980D8" },
     genesisStart: 1794819600,
     rpcs: [
-      "https://bsc-dataseed.binance.org",
-      "https://bsc.publicnode.com",
+      "https://bsc-dataseed.bnbchain.org",
       "https://bsc-dataseed1.defibit.io",
+      "https://bsc-dataseed1.ninicoin.io",
+      "https://bsc.publicnode.com",
     ],
   };
   var SEL = {
@@ -53,20 +56,46 @@
     claimAmount: "0x23b221a0", feeFor: "0xad6f49a3", balanceOf: "0x70a08231",
   };
   function pad32(n) { return BigInt(n).toString(16).padStart(64, "0"); }
-  // Sequential across RPCs: one endpoint at a time, first success wins.
-  // (Parallel racing is avoided on purpose: BSC RPCs throttle bursts.)
+  // Race every RPC in parallel, first success wins (same pattern as
+  // board.js). Each attempt carries a hard 6s timeout: one hung
+  // endpoint on a mobile network must never stall a whole section.
+  function fetchRPC(url, body) {
+    return new Promise(function (resolve, reject) {
+      var ctl = ("AbortController" in window) ? new AbortController() : null;
+      var to = setTimeout(function () {
+        if (ctl) ctl.abort();
+        reject(new Error("rpc timeout"));
+      }, 6000);
+      fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: body,
+        signal: ctl ? ctl.signal : undefined,
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          clearTimeout(to);
+          if (j && j.result && j.result !== "0x") resolve(j.result);
+          else reject(new Error("empty result"));
+        })
+        .catch(function (e) { clearTimeout(to); reject(e); });
+    });
+  }
+  function raceAll(tries) {
+    if (typeof Promise.any === "function") return Promise.any(tries);
+    return new Promise(function (resolve, reject) {
+      var left = tries.length, done = false;
+      tries.forEach(function (p) {
+        p.then(
+          function (v) { if (!done) { done = true; resolve(v); } },
+          function () { if (--left === 0 && !done) reject(new Error("rpc failed")); }
+        );
+      });
+    });
+  }
   async function call(to, data) {
     var body = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: to, data: data }, "latest"] });
-    var lastErr = null;
-    for (var i = 0; i < CFG.rpcs.length; i++) {
-      try {
-        var r = await fetch(CFG.rpcs[i], { method: "POST", headers: { "Content-Type": "application/json" }, body: body });
-        var j = await r.json();
-        if (j && j.result && j.result !== "0x") return j.result;
-        lastErr = new Error("empty result");
-      } catch (e) { lastErr = e; }
-    }
-    throw lastErr || new Error("rpc failed");
+    return raceAll(CFG.rpcs.map(function (url) { return fetchRPC(url, body); }));
   }
   function asInt(hex) { return Number(BigInt(hex)); }
   function fmt(n) { return n.toLocaleString("en-US"); }
@@ -114,7 +143,16 @@
     try {
       var g = asInt(await call(CFG.nodes.address, SEL.currentGraph));
       if (!g) return;
-      var n = asInt(await call(CFG.nodes.address, SEL.nodesInGraph + pad32(g)));
+      // Sum all three mint lanes, matching Fig. 1 / Fig. 2 / the board.
+      var lanes = [
+        CFG.nodes.address,
+        "0x189DB6602B8D41a0d14CcCc9e999DC3aF895c3f2",
+        "0xE71dc7Bb9cB95fa6Ee92c09a9D79a7C26b78eeAF",
+      ];
+      var parts = await Promise.all(lanes.map(function (a) {
+        return call(a, SEL.nodesInGraph + pad32(g)).then(asInt).catch(function () { return 0; });
+      }));
+      var n = parts.reduce(function (x, y) { return x + y; }, 0);
       txt.textContent = "GRAPH Nº " + g + " · " + fmt(n) + " NODES";
     } catch (e) { /* keep last good text */ }
   }

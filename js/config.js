@@ -8,8 +8,9 @@ const CONFIG = {
   feeLowBNB: "0.000277",
   feeHighBNB: "0.000555",
   rpcs: [
-    "https://bsc-dataseed.binance.org",
-    "https://bsc.publicnode.com",
+    "https://bsc-dataseed.bnbchain.org",
     "https://bsc-dataseed1.defibit.io",
+    "https://bsc-dataseed1.ninicoin.io",
+    "https://bsc.publicnode.com",
   ],
 };
