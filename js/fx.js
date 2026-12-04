@@ -160,4 +160,50 @@
     document.addEventListener("DOMContentLoaded", function () { mountChip(); refreshChip(); });
   } else { mountChip(); refreshChip(); }
   setInterval(refreshChip, 60000);
+
+  /* ---------- mobile page menu (<=860px) ---------- */
+  (function () {
+    var header = document.querySelector("header.site");
+    var nav = document.getElementById("site-nav");
+    var btn = document.getElementById("menu-btn");
+    if (!header || !nav || !btn) return;
+    var bar = header.querySelector(".bar");
+    var xchip = header.querySelector(".xchip");
+    var mq = window.matchMedia("(max-width: 860px)");
+    // On mobile the live chip rides in the bar as a strip row and the X
+    // stamp becomes a final row inside the panel; on wide screens both
+    // go back to their original spots.
+    function placeParts() {
+      var chip = document.getElementById("hdr-chip");
+      if (!bar) return;
+      if (mq.matches) {
+        if (chip && chip.parentNode !== bar) bar.insertBefore(chip, btn);
+        if (xchip && xchip.parentNode !== nav) nav.appendChild(xchip);
+      } else {
+        if (chip && chip.parentNode !== nav) nav.appendChild(chip);
+        if (xchip && xchip.parentNode !== bar) bar.insertBefore(xchip, btn);
+      }
+    }
+    function isOpen() { return header.classList.contains("menu-open"); }
+    function setOpen(open) {
+      header.classList.toggle("menu-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Close page menu" : "Open page menu");
+    }
+    btn.addEventListener("click", function () { setOpen(!isOpen()); });
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("click", function (e) {
+      if (isOpen() && !header.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isOpen()) { setOpen(false); btn.focus(); }
+    });
+    function onMq() { placeParts(); if (!mq.matches) setOpen(false); }
+    if (mq.addEventListener) mq.addEventListener("change", onMq);
+    else if (mq.addListener) mq.addListener(onMq);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", placeParts);
+    else placeParts();
+  })();
 })();

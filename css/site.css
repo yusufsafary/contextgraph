@@ -97,6 +97,26 @@ header.site nav a .idx { font-size: 10px; color: var(--faint); transition: color
 header.site nav a:hover { color: var(--cobalt); text-decoration: none; }
 header.site nav a:hover .idx { color: var(--cobalt); }
 header.site nav .hdr-chip { margin-left: 12px; }
+/* menu button: shown only at mobile widths (see <=860px block below) */
+header.site .menubtn {
+  display: none;
+  align-items: center; gap: 9px;
+  height: 42px; padding: 0 13px; margin-left: 6px; flex: none;
+  background: var(--paper); color: var(--ink);
+  border: 1.5px solid var(--ink); cursor: pointer;
+  font-family: "Space Mono", monospace; font-size: 12.5px; font-weight: 700;
+  letter-spacing: 1.2px; text-transform: uppercase;
+}
+header.site .menubtn .mbars { display: flex; flex-direction: column; gap: 4px; }
+header.site .menubtn .mbars i {
+  display: block; width: 17px; height: 2px; background: var(--ink);
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+header.site.menu-open .menubtn { background: var(--ink); color: var(--paper); }
+header.site.menu-open .menubtn .mbars i { background: var(--paper); }
+header.site.menu-open .menubtn .mbars i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+header.site.menu-open .menubtn .mbars i:nth-child(2) { opacity: 0; }
+header.site.menu-open .menubtn .mbars i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 /* x chip: plate stamp */
 header.site .xchip {
   margin-left: 6px; display: inline-flex; align-items: center; gap: 9px;
@@ -144,6 +164,58 @@ header.site .xchip:hover .xbox { background: var(--cobalt); }
 @media (max-width: 380px) {
   header.site .xchip { padding: 0 5px; }
   header.site .xchip .xhandle { display: none; }
+}
+
+/* mobile menu (<=860px): bar wraps to brand + X stamp + Menu button,
+   live chip drops to its own strip row, nav becomes a dropdown panel
+   of full-width tappable rows under the sticky header. */
+@media (max-width: 860px) {
+  header.site .bar {
+    display: flex; flex-wrap: wrap; align-items: center;
+    column-gap: 8px; row-gap: 8px; padding: 10px 14px;
+  }
+  header.site a.brand { grid-column: auto; grid-row: auto; gap: 10px; }
+  header.site img.mark { width: 30px; height: 30px; }
+  header.site .word { font-size: 15px; }
+  header.site .menubtn { display: inline-flex; margin-left: auto; height: 38px; padding: 0 10px; gap: 8px; }
+  /* X stamp rides as a final row inside the panel on mobile */
+  header.site nav .xchip {
+    margin: 10px 0 2px; padding: 0 6px; height: 52px;
+    justify-content: flex-start; align-self: stretch;
+  }
+  header.site nav .xchip .xhandle { display: inline; }
+  header.site .bar > .hdr-chip {
+    order: 9; flex: 1 1 100%; margin: 0; justify-content: flex-start;
+  }
+  header.site nav {
+    position: absolute; top: 100%; left: 0; right: 0;
+    grid-column: auto; grid-row: auto;
+    display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap;
+    width: auto; margin: 0; padding: 6px 14px 12px;
+    background: var(--paper);
+    border-top: 1px solid rgba(20, 22, 26, 0.35);
+    border-bottom: 1.5px solid var(--ink);
+    box-shadow: 0 18px 28px -18px rgba(20, 22, 26, 0.45);
+    overflow: visible; scrollbar-width: none;
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+  }
+  header.site.menu-open nav {
+    opacity: 1; visibility: visible; transform: translateY(0);
+  }
+  header.site nav a {
+    min-height: 52px; padding: 0 6px;
+    border-left: none; border-top: 1px solid rgba(20, 22, 26, 0.22);
+    font-size: 14px; letter-spacing: 0.8px;
+  }
+  header.site nav a:first-child { border-top: none; padding-left: 6px; }
+  header.site nav a .idx { font-size: 11px; }
+  header.site nav a::after { display: none; }
+  header.site nav .hdr-chip { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  header.site nav { transition: none; }
+  header.site .menubtn .mbars i { transition: none; }
 }
 
 /* generic plate panel */
