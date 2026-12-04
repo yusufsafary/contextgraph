@@ -16,7 +16,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: "Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   background:
     linear-gradient(var(--grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid) 1px, transparent 1px),
@@ -28,13 +28,13 @@ body {
 }
 a { color: var(--cobalt); text-decoration: none; }
 a:hover { text-decoration: underline; }
-.mono { font-family: "Space Mono", monospace; }
+.mono { font-family: "Space Mono", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", monospace; }
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
 /* announcement: slim ink strip, running line above the sticky header */
 .announce {
   background: var(--ink); color: var(--paper);
-  font-family: "Space Mono", monospace; font-weight: 400; font-size: 11px;
+  font-family: "Space Mono", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", monospace; font-weight: 400; font-size: 11px;
   letter-spacing: 1.4px; text-transform: uppercase; white-space: nowrap;
   height: 30px; overflow: hidden;
   display: flex; align-items: center;
@@ -79,9 +79,9 @@ header.site .markcell {
 }
 header.site img.mark { width: 42px; height: 42px; display: block; }
 header.site .brandtxt { display: flex; flex-direction: column; min-width: 0; }
-header.site .word { font-family: "Archivo Black", sans-serif; font-size: 19px; letter-spacing: 0.5px; color: var(--ink); line-height: 1.05; white-space: nowrap; }
+header.site .word { font-family: "Archivo Black", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 19px; letter-spacing: 0.5px; color: var(--ink); line-height: 1.05; white-space: nowrap; }
 header.site .microcap {
-  font-family: "Space Mono", monospace; font-size: 10px; letter-spacing: 2px;
+  font-family: "Space Mono", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", monospace; font-size: 10px; letter-spacing: 2px;
   color: var(--faint); text-transform: uppercase; margin-top: 3px; white-space: nowrap;
 }
 /* nav: index rail */
@@ -89,7 +89,7 @@ header.site nav { margin-left: auto; display: flex; align-items: stretch; }
 header.site nav a {
   display: flex; align-items: center; gap: 6px;
   padding: 6px 11px; border-left: 1px solid rgba(20, 22, 26, 0.28);
-  font-family: "Space Mono", monospace; font-size: 12.5px; font-weight: 400;
+  font-family: "Space Mono", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", monospace; font-size: 12.5px; font-weight: 400;
   color: var(--ink); text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap;
 }
 header.site nav a:first-child { border-left: none; }
@@ -104,7 +104,7 @@ header.site .menubtn {
   height: 42px; padding: 0 13px; margin-left: 6px; flex: none;
   background: var(--paper); color: var(--ink);
   border: 1.5px solid var(--ink); cursor: pointer;
-  font-family: "Space Mono", monospace; font-size: 12.5px; font-weight: 700;
+  font-family: "Space Mono", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", monospace; font-size: 12.5px; font-weight: 700;
   letter-spacing: 1.2px; text-transform: uppercase;
 }
 header.site .menubtn .mbars { display: flex; flex-direction: column; gap: 4px; }
@@ -121,12 +121,12 @@ header.site.menu-open .menubtn .mbars i:nth-child(3) { transform: translateY(-6p
 header.site .xchip {
   margin-left: 6px; display: inline-flex; align-items: center; gap: 9px;
   border: 1.5px solid var(--ink); padding: 0 13px 0 6px; height: 42px;
-  font-family: "Space Mono", monospace; font-weight: 400; font-size: 13px;
+  font-family: "Space Mono", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", monospace; font-weight: 400; font-size: 13px;
   color: var(--ink); background: var(--paper); white-space: nowrap; flex: none;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 header.site .xchip .xbox {
-  background: var(--ink); color: var(--paper); font-family: "Archivo Black", sans-serif;
+  background: var(--ink); color: var(--paper); font-family: "Archivo Black", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 14px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
   transition: background 0.2s ease;
 }
@@ -221,11 +221,11 @@ header.site .xchip:hover .xbox { background: var(--cobalt); }
 /* generic plate panel */
 .plate { border: 3px solid var(--line); background: var(--paper); }
 .plate .cap {
-  font-family: "Space Mono", monospace; font-size: 12px; font-weight: 700;
+  font-family: "Space Mono", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", monospace; font-size: 12px; font-weight: 700;
   letter-spacing: 1px; text-transform: uppercase; color: var(--faint);
 }
 h1.display, h2.display {
-  font-family: "Archivo Black", sans-serif; line-height: 1.02;
+  font-family: "Archivo Black", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.02;
   text-transform: uppercase; letter-spacing: 0.2px;
 }
 h1.display { font-size: clamp(40px, 8vw, 84px); }
@@ -235,11 +235,11 @@ section.block { padding: 56px 0 8px; }
 section.block p { max-width: 720px; margin-bottom: 12px; font-size: 17px; }
 table.spec { width: 100%; border-collapse: collapse; margin: 18px 0 8px; font-size: 15px; }
 table.spec th, table.spec td { border: 2px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
-table.spec th { font-family: "Space Mono", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; background: var(--paper2); }
+table.spec th { font-family: "Space Mono", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; background: var(--paper2); }
 ul.rules { margin: 10px 0 10px 22px; }
 ul.rules li { margin-bottom: 8px; max-width: 720px; }
 .btn {
-  display: inline-block; font-family: "Space Mono", monospace; font-weight: 700;
+  display: inline-block; font-family: "Space Mono", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", monospace; font-weight: 700;
   font-size: 14px; letter-spacing: 0.5px; padding: 12px 22px;
   border: 3px solid var(--line); color: var(--ink); background: var(--paper);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -248,7 +248,7 @@ ul.rules li { margin-bottom: 8px; max-width: 720px; }
 .btn.blue { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
 .btn:hover { text-decoration: none; transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--ink); }
 .chip {
-  display: inline-block; font-family: "Space Mono", monospace; font-size: 12px; font-weight: 700;
+  display: inline-block; font-family: "Space Mono", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", monospace; font-size: 12px; font-weight: 700;
   border: 2px solid var(--line); padding: 5px 12px; letter-spacing: 0.5px; text-transform: uppercase;
 }
 .chip.blue { border-color: var(--cobalt); color: var(--cobalt); }
@@ -258,13 +258,13 @@ footer.site { margin-top: 72px; background: var(--ink); color: var(--paper); ove
 footer.site .ftop {
   max-width: 1180px; margin: 0 auto; padding: 24px 20px 0;
   display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
-  font-family: "Space Mono", monospace; font-size: 12px; letter-spacing: 1px;
+  font-family: "Space Mono", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", monospace; font-size: 12px; letter-spacing: 1px;
   text-transform: uppercase; color: #9aa0aa;
 }
 footer.site .ftop a { color: var(--paper); font-weight: 700; border: 2px solid rgba(244, 239, 230, 0.5); padding: 6px 12px; }
 footer.site .ftop a:hover { color: #aab4ff; border-color: #aab4ff; text-decoration: none; }
 footer.site .fmark {
-  font-family: "Archivo Black", sans-serif; line-height: 0.95; white-space: nowrap;
+  font-family: "Archivo Black", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 0.95; white-space: nowrap;
   font-size: 13.2vw; color: transparent; -webkit-text-stroke: 2px rgba(244, 239, 230, 0.32);
   max-width: 1180px; margin: 8px auto 0; padding: 0 20px; user-select: none;
 }
@@ -274,7 +274,7 @@ footer.site .cols {
   border-top: 1px dashed rgba(244, 239, 230, 0.3);
   display: grid; grid-template-columns: 1fr; gap: 30px;
 }
-footer.site h4 { font-family: "Space Mono", monospace; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #9aa0aa; margin-bottom: 6px; }
+footer.site h4 { font-family: "Space Mono", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", monospace; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #9aa0aa; margin-bottom: 6px; }
 footer.site .cols a {
   color: var(--paper); display: flex; align-items: center; gap: 10px;
   padding: 10px 0; font-size: 16px; border-bottom: 1px solid rgba(244, 239, 230, 0.13);
@@ -282,8 +282,8 @@ footer.site .cols a {
 footer.site .cols a::before { content: ""; width: 7px; height: 7px; flex: none; background: rgba(244, 239, 230, 0.4); transition: background 0.15s ease; }
 footer.site .cols a:hover { color: #aab4ff; text-decoration: none; }
 footer.site .cols a:hover::before { background: var(--cobalt); }
-footer.site .brand { font-family: "Archivo Black", sans-serif; font-size: 22px; margin-bottom: 10px; }
-footer.site .fine { max-width: 1180px; margin: 0 auto; padding: 4px 20px 30px; font-family: "Space Mono", monospace; font-size: 12px; color: #9aa0aa; line-height: 1.7; }
+footer.site .brand { font-family: "Archivo Black", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 22px; margin-bottom: 10px; }
+footer.site .fine { max-width: 1180px; margin: 0 auto; padding: 4px 20px 30px; font-family: "Space Mono", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", monospace; font-size: 12px; color: #9aa0aa; line-height: 1.7; }
 @media (min-width: 821px) {
   footer.site .cols { grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 28px; }
   footer.site .cols a { padding: 6px 0; font-size: 15px; border-bottom: none; }
@@ -335,3 +335,7 @@ img { transition: opacity .4s var(--ease); }
   main.wrap, header.site, footer.site { animation: none; }
   header.site nav a::after { transition: none; }
 }
+
+/* language switcher (nav rail) */
+header.site nav a.langsw { color: var(--cobalt); letter-spacing: 1px; text-transform: none; }
+header.site nav a.langsw:hover { color: var(--ink); }
