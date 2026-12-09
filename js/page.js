@@ -7,9 +7,10 @@
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     });
   }, { threshold: 0.08 });
+  var DELAYS = [0, 55, 95, 125];
   els.forEach(function (el, i) {
     el.classList.add("rv");
-    el.style.transitionDelay = Math.min((i % 4) * 60, 180) + "ms";
+    el.style.transitionDelay = DELAYS[i % 4] + "ms";
     io.observe(el);
   });
 })();

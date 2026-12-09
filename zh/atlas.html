@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f4efe6">
 <title>我的图谱 · Contextgraph</title>
 <meta name="description" content="按地址只读勘测：每条 lane 与每幅 Graph 的 Node、持有的 Hub、当前可领取的 $CTX，以及来自 Referrals 的向导记录。">
 <meta property="og:type" content="website">
@@ -19,9 +20,9 @@
 <meta name="twitter:image" content="https://contextgraph.art/img/og.png">
 <meta name="twitter:site" content="@contextgraphart">
 <link rel="icon" type="image/png" href="/img/logo.png?v=2">
-<link rel="stylesheet" href="/css/site.css?v=10">
-<link rel="stylesheet" href="/css/upgrade.css?v=3">
-<link rel="stylesheet" href="/css/atlas.css?v=2">
+<link rel="stylesheet" href="/css/site.css?v=11">
+<link rel="stylesheet" href="/css/upgrade.css?v=4">
+<link rel="stylesheet" href="/css/atlas.css?v=3">
 <link rel="stylesheet" href="/css/bnb-accents.css?v=1">
 </head>
 <body>
@@ -57,7 +58,7 @@
   <div class="plate" style="margin-top:22px;padding:22px">
     <div class="cap">地址勘测 · 只读</div>
     <div class="addrrow">
-      <input id="at-input" type="text" spellcheck="false" placeholder="0x… 钱包地址">
+      <input id="at-input" type="text" spellcheck="false" autocapitalize="none" autocorrect="off" placeholder="0x… 钱包地址">
       <button class="btn blue" id="at-go">扫描地址</button>
     </div>
     <div class="prog" id="at-prog">扫描会逐条 lane 读取链上所有权。首次扫描覆盖曾经绘制的每一个 Node，在公共端点上可能需要一些时间；结果会缓存在本标签页中。</div>
@@ -111,8 +112,8 @@
   <div class="fine">Contextgraph 运行于 BNB Chain (BSC)。铸造通过您自己的智能体进行。本站内容不构成财务建议。</div>
 </footer>
 <script src="/js/config.js?v=3"></script>
-<script src="/js/fx.js?v=3"></script>
+<script src="/js/fx.js?v=4"></script>
 <script src="/js/atlas.js?v=1"></script>
-<script src="/js/page.js?v=1" defer></script>
+<script src="/js/page.js?v=2" defer></script>
 </body>
 </html>

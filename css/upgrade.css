@@ -12,7 +12,7 @@
 .rv { opacity: 1; transform: none; }
 html.fx-on .rv {
   opacity: 0; transform: translateY(18px);
-  transition: opacity .9s cubic-bezier(.22, 1, .36, 1), transform .9s cubic-bezier(.22, 1, .36, 1);
+  transition: opacity .8s var(--ease-out), transform .8s var(--ease-out);
 }
 html.fx-on .rv.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
@@ -20,7 +20,14 @@ html.fx-on .rv.in { opacity: 1; transform: none; }
 }
 
 /* ---- shared bits ---- */
-:root { --uease: cubic-bezier(.22, 1, .36, 1); }
+:root { --uease: var(--ease-out); }
+
+/* live figures keep fixed-width digits so counts never shift rows */
+.board .val, .ledger .val, .statgrid .val, .scoreboard .sb-val,
+.hackstats b, .holders .hnum, .swap-count, .swap-ring-center .sr-big,
+.pool-live .pl-val, .hdr-chip, .lb-table td.num, .ranktable td.num {
+  font-variant-numeric: tabular-nums;
+}
 .up-cap {
   font-family: "Space Mono", monospace; font-size: 12px; font-weight: 700;
   letter-spacing: 1px; text-transform: uppercase; color: var(--faint);

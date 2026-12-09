@@ -122,7 +122,7 @@
   position: absolute; inset: 0; z-index: 3;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
   background: rgba(244, 239, 230, 0.82); padding: 20px; text-align: center;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.35s var(--ease-out);
 }
 .skelov .sk-lab {
   font-family: "Space Mono", monospace; font-size: 12px; font-weight: 700;
@@ -136,7 +136,7 @@
   display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
   font-family: "Space Mono", monospace; font-size: 11.5px; font-weight: 700;
   letter-spacing: 1.6px; text-transform: uppercase; color: var(--faint);
-  transition: opacity 0.5s ease;
+  transition: opacity 0.35s var(--ease-out);
 }
 .skeltag .dot { width: 8px; height: 8px; background: var(--cobalt); flex: none; animation: skpulse 1.2s ease-in-out infinite; }
 .plate.phyto { position: relative; }
@@ -157,8 +157,13 @@
   font-family: "Space Mono", monospace; font-weight: 700; font-size: 14px; letter-spacing: 1px;
   background: var(--cobalt); color: #fff; border: 3px solid #fff; padding: 13px 20px;
   box-shadow: 4px 4px 0 rgba(20, 22, 26, 0.85);
+  transition: transform 0.2s var(--ease-out);
+  -webkit-user-select: none; user-select: none;
 }
-.filmhero .playbtn:hover { transform: translate(-50%, -50%) scale(1.04); }
+@media (hover: hover) and (pointer: fine) {
+  .filmhero .playbtn:hover { transform: translate(-50%, -50%) scale(1.04); }
+}
+.filmhero .playbtn:active { transform: translate(-50%, -50%) scale(.97); }
 .filmhero .playbtn .tri { width: 0; height: 0; border-left: 13px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; flex: none; }
 .filmhero .fh-big { font-family: "Archivo Black", sans-serif; font-size: clamp(24px, 4vw, 38px); line-height: 1.05; text-transform: uppercase; }
 .filmhero .fh-big .red { color: var(--burn); }
@@ -177,7 +182,7 @@
   margin-top: 12px; min-height: 20px;
 }
 .prog .bar { display: block; height: 8px; border: 2px solid var(--line); margin-top: 8px; background: var(--paper); }
-.prog .bar i { display: block; height: 100%; width: 0%; background: var(--cobalt); transition: width 0.3s ease; }
+.prog .bar i { display: block; height: 100%; width: 0%; background: var(--cobalt); transition: width 0.3s var(--ease-out); }
 .statgrid { margin-top: 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 3px solid var(--line); background: var(--paper); }
 .statgrid .cell { padding: 16px 18px; border-right: 2px solid var(--line); min-width: 0; }
 .statgrid .cell:last-child { border-right: none; }

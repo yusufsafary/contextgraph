@@ -9,13 +9,31 @@
   var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- safe reveal: own observer + hard fallback ---------- */
+  /* Once an entrance settles, reveal classes and any inline delay come
+     off again. A lingering reveal transition would otherwise stay in
+     charge of hover transforms on cards and rows forever, and an inline
+     delay would make every later hover feel late. */
+  function cleanRv(el) {
+    if (!el || !el.classList) return;
+    el.classList.remove("in");
+    el.classList.remove("rv");
+    if (el.style) el.style.transitionDelay = "";
+  }
+  function scheduleClean(el) { setTimeout(function () { cleanRv(el); }, 1200); }
+  document.addEventListener("transitionend", function (e) {
+    var el = e.target;
+    if (el && el.classList && el.classList.contains("rv") && el.classList.contains("in") &&
+        (e.propertyName === "opacity" || e.propertyName === "transform")) {
+      setTimeout(function () { cleanRv(el); }, 60);
+    }
+  });
   function revealAll() {
-    document.querySelectorAll(".rv:not(.in)").forEach(function (el) { el.classList.add("in"); });
+    document.querySelectorAll(".rv:not(.in)").forEach(function (el) { el.classList.add("in"); scheduleClean(el); });
   }
   if ("IntersectionObserver" in window && !REDUCED) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        if (e.isIntersecting) { e.target.classList.add("in"); scheduleClean(e.target); io.unobserve(e.target); }
       });
     }, { threshold: 0.08 });
     var watch = function () {
