@@ -1,0 +1,39 @@
+/* BNB gold accents, added 2026-12-09: an upgrade layer, not a rebrand.
+   Atlas paper, ink and cobalt stay primary. Gold #f0b90b appears only at
+   touchpoints: announcement squares, header and footer rules, hackathon
+   plate corners and figures, seal progress ring, link underlines, hovers. */
+
+:root {
+  --gold: #f0b90b;
+  --gold-deep: #b98a06;
+}
+
+::selection { background: var(--gold); color: var(--ink); }
+
+/* announcement strip: gold squares on ink */
+.announce .sq { background: var(--gold); }
+
+/* header: gold rule seated under ink border */
+header.site { box-shadow: inset 0 -3px 0 var(--gold); }
+
+/* footer: gold rule at top of ink plate, gold hover on plate links */
+footer.site { box-shadow: inset 0 3px 0 var(--gold); }
+footer.site .ftop a:hover { color: var(--gold); border-color: var(--gold); }
+
+/* links: gold underline on hover, cobalt text stays */
+a:hover {
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* buttons: gold edge on hover, fills unchanged */
+.btn:hover { border-color: var(--gold-deep); }
+
+/* hackathon plate: gold corner marks and gold figures on ink */
+section#hackathon .hackplate::before,
+section#hackathon .hackplate::after { border-color: var(--gold); }
+.hackstats b { color: var(--gold); }
+
+/* seal progress ring: gold progress over faint track */
+.seal-ring .ring-fg { stroke: var(--gold); }
