@@ -25,8 +25,11 @@
 <link rel="stylesheet" href="/css/bnb-accents.css?v=1">
 
 <link rel="stylesheet" href="/css/atlas-v2.css?v=1">
+<link rel="stylesheet" href="/css/announce.css?v=1">
+<link rel="stylesheet" href="/css/swap.css?v=1">
 </head>
 <body>
+<div class="announce" role="note"><div class="atrack"><div class="aset"><span class="sq gold"></span><span class="atxt"><span class="hl">OFFICIAL $CTX POOL NOT LAUNCHED YET</span> · VERIFY CONTRACT BEFORE ANY TRADE · POOL STATUS LIVE ON SWAP PAGE</span><span class="sq gold"></span><span class="atxt"><span class="hl">OFFICIAL $CTX POOL NOT LAUNCHED YET</span> · VERIFY CONTRACT BEFORE ANY TRADE · POOL STATUS LIVE ON SWAP PAGE</span><span class="sq gold"></span><span class="atxt"><span class="hl">OFFICIAL $CTX POOL NOT LAUNCHED YET</span> · VERIFY CONTRACT BEFORE ANY TRADE · POOL STATUS LIVE ON SWAP PAGE</span></div><div class="aset" aria-hidden="true"><span class="sq gold"></span><span class="atxt"><span class="hl">OFFICIAL $CTX POOL NOT LAUNCHED YET</span> · VERIFY CONTRACT BEFORE ANY TRADE · POOL STATUS LIVE ON SWAP PAGE</span><span class="sq gold"></span><span class="atxt"><span class="hl">OFFICIAL $CTX POOL NOT LAUNCHED YET</span> · VERIFY CONTRACT BEFORE ANY TRADE · POOL STATUS LIVE ON SWAP PAGE</span><span class="sq gold"></span><span class="atxt"><span class="hl">OFFICIAL $CTX POOL NOT LAUNCHED YET</span> · VERIFY CONTRACT BEFORE ANY TRADE · POOL STATUS LIVE ON SWAP PAGE</span></div></div></div>
 <header class="site">
   <div class="scalebar" aria-hidden="true"></div>
   <div class="bar">
@@ -53,25 +56,97 @@
 <main class="wrap">
 
 <section class="block">
-  <h1 class="display" style="font-size:clamp(34px,6vw,58px)">Swap</h1>
-  <p><span class="chip blue">Pool soon</span></p>
-  <div class="plate swap-ring-wrap rv">
-    <div class="swap-ring-box">
-      <svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
-        <circle class="ring-bg" cx="100" cy="100" r="88"></circle>
-        <circle class="ring-fg" id="sr-fg" cx="100" cy="100" r="88"></circle>
-      </svg>
-      <div class="swap-ring-center"><div class="sr-big" id="sr-big">···</div><div class="sr-lab">to pool listing</div></div>
+  <p class="kicker mono">Plate · Swap · Uniswap V2 · BNB Chain</p>
+  <h1 class="display" style="font-size:clamp(38px,7vw,64px)">Swap <span style="color:var(--cobalt)">$CTX</span></h1>
+  <p class="swap-lede">One pair, read live from chain: BNB against $CTX on Uniswap V2. Pool status below comes from a factory read on every visit, never from a cached banner.</p>
+  <div class="swap-status">
+    <span class="chip pool-soon" id="pool-chip">Reading chain state…</span>
+    <span class="st-note" id="read-block">···</span>
+  </div>
+
+  <div class="swap-grid">
+    <div class="plate swap-plate">
+      <div class="swap-head">
+        <span class="cap">Swap plate</span>
+        <span class="route">BNB <b>⇄</b> $CTX</span>
+      </div>
+
+      <div class="tok-panel">
+        <div class="tok-top">
+          <span class="tok-lab">You pay</span>
+          <span class="tok-bal" id="bal-in"></span>
+        </div>
+        <div class="tok-row">
+          <input class="tok-amt" id="amt-in" type="text" inputmode="decimal" autocomplete="off" placeholder="0.0" aria-label="Amount you pay">
+          <button class="tok-max" id="max-btn" type="button" style="display:none">MAX</button>
+          <span class="tok-chip">
+            <img id="img-in" src="/img/bnbchain.png?v=1" alt="BNB logo" width="30" height="30">
+            <span><span class="sym" id="sym-in">BNB</span><span class="sub" id="sub-in" style="display:block">BNB Chain</span></span>
+          </span>
+        </div>
+      </div>
+
+      <div class="flip-row">
+        <button class="flip-btn" id="flip-btn" type="button" aria-label="Flip swap direction">⇅</button>
+      </div>
+
+      <div class="tok-panel">
+        <div class="tok-top">
+          <span class="tok-lab">You receive</span>
+          <span class="tok-bal" id="bal-out"></span>
+        </div>
+        <div class="tok-row">
+          <input class="tok-amt" id="amt-out" type="text" inputmode="decimal" autocomplete="off" placeholder="0.0" readonly aria-label="Amount you receive">
+          <span class="tok-chip">
+            <img id="img-out" src="/img/logo.png?v=2" alt="$CTX logo" width="30" height="30">
+            <span><span class="sym" id="sym-out">$CTX</span><span class="sub" id="sub-out" style="display:block">Contextgraph</span></span>
+          </span>
+        </div>
+      </div>
+
+      <div class="slip-row" role="group" aria-label="Slippage tolerance">
+        <span class="slip-lab">Slippage</span>
+        <button class="slip-btn" type="button" data-bps="10">0.1%</button>
+        <button class="slip-btn on" type="button" data-bps="50">0.5%</button>
+        <button class="slip-btn" type="button" data-bps="100">1%</button>
+        <span class="slip-custom"><input id="slip-custom" type="text" inputmode="decimal" placeholder="Custom" aria-label="Custom slippage percent"><span>%</span></span>
+      </div>
+
+      <div class="swap-meta">
+        <div class="mrow"><span class="mk">Rate</span><span class="mv" id="meta-rate">···</span></div>
+        <div class="mrow"><span class="mk">Minimum received</span><span class="mv" id="meta-min">···</span></div>
+        <div class="mrow"><span class="mk">Route</span><span class="mv" id="meta-route">BNB → $CTX · Uniswap V2</span></div>
+      </div>
+
+      <button class="swap-cta" id="swap-btn" type="button" disabled>Pool soon</button>
+      <p class="swap-note" id="pool-note"></p>
+      <p class="swap-msg" id="swap-msg" role="status"></p>
     </div>
-    <div>
-      <div class="swap-count" id="swap-count">···</div>
-      <div class="swap-count-lab">$CTX pool lists 1 December 2026 · 00:00 UTC · Uniswap</div>
-      <p style="margin-top:12px;max-width:520px">Announced by the project on 17 November 2026. Seed size is still to be decided; this page updates first when the pair exists.</p>
+
+    <div class="swap-side">
+      <div class="plate ledger-plate">
+        <h2>Pool reading</h2>
+        <p>Live factory check, Uniswap V2 on BNB Chain. Pair and reserves decide whether swap opens. No pair, no trade, plain and simple.</p>
+        <div class="pool-read">
+          <div class="prow"><span class="pk">Pair</span><span class="pv" id="read-pair">···</span></div>
+          <div class="prow"><span class="pk">Reserves</span><span class="pv" id="read-reserves">···</span></div>
+          <div class="prow"><span class="pk">Factory</span><span class="pv"><a href="https://bscscan.com/address/0x8909Dc15e40173Ff4699343b6eB8132c65e18eC6" target="_blank" rel="noopener">0x8909…8eC6</a></span></div>
+          <div class="prow"><span class="pk">Router</span><span class="pv"><a href="https://bscscan.com/address/0x4752ba5DBc23f44D87826276BF6Fd6b1C372aD24" target="_blank" rel="noopener">0x4752…aD24</a></span></div>
+        </div>
+      </div>
+
+      <div class="plate ledger-plate">
+        <h2>Official $CTX contract</h2>
+        <p>Verify before any trade. Any pool or token using a Contextgraph name with a different address is unofficial.</p>
+        <div class="addr-box">0x9E1A59c0e073B12E0546f1321eA4cb5A51C71b88</div>
+        <div class="addr-actions">
+          <button class="btn" id="copy-ctx" type="button">Copy address</button>
+          <a class="btn" href="https://bscscan.com/token/0x9E1A59c0e073B12E0546f1321eA4cb5A51C71b88" target="_blank" rel="noopener">Verify on BscScan</a>
+        </div>
+        <p class="warn-strip">Seed size remains undecided. Pool opening gets announced on this page first, with pair address and venue.</p>
+      </div>
     </div>
   </div>
-  <p style="margin-top:14px">No official $CTX liquidity pool exists yet. When a pool opens, its venue and pair address will be announced on this page first. Until then, any pool or token using the Contextgraph name should be treated as unofficial.</p>
-  <p>Official $CTX contract, verify before any trade: <span class="mono">0x9E1A59c0e073B12E0546f1321eA4cb5A51C71b88</span></p>
-  <p><a class="btn" href="https://bscscan.com/token/0x9E1A59c0e073B12E0546f1321eA4cb5A51C71b88" target="_blank" rel="noopener">Verify on BscScan</a></p>
 </section>
 
 </main>
@@ -116,7 +191,7 @@
   <div class="fine">Contextgraph runs on BNB Chain (BSC). Minting happens through your own agent. Nothing on this site is financial advice.</div>
 </footer>
 <script src="/js/fx.js?v=5"></script>
-<script src="/js/swap2.js?v=1"></script>
+<script src="/js/swap.js?v=1"></script>
 <script src="/js/page.js?v=2" defer></script>
 <script src="/js/atlas-v2.js?v=1" defer></script>
 </body>
