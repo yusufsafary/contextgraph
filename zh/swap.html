@@ -25,8 +25,11 @@
 <link rel="stylesheet" href="/css/bnb-accents.css?v=1">
 
 <link rel="stylesheet" href="/css/atlas-v2.css?v=1">
+<link rel="stylesheet" href="/css/announce.css?v=1">
+<link rel="stylesheet" href="/css/swap.css?v=1">
 </head>
 <body>
+<div class="announce" role="note"><div class="atrack"><div class="aset"><span class="sq gold"></span><span class="atxt"><span class="hl">官方 $CTX 流动性池尚未上线</span> · 交易前请核验合约 · 兑换页实时显示流动性池状态</span><span class="sq gold"></span><span class="atxt"><span class="hl">官方 $CTX 流动性池尚未上线</span> · 交易前请核验合约 · 兑换页实时显示流动性池状态</span><span class="sq gold"></span><span class="atxt"><span class="hl">官方 $CTX 流动性池尚未上线</span> · 交易前请核验合约 · 兑换页实时显示流动性池状态</span></div><div class="aset" aria-hidden="true"><span class="sq gold"></span><span class="atxt"><span class="hl">官方 $CTX 流动性池尚未上线</span> · 交易前请核验合约 · 兑换页实时显示流动性池状态</span><span class="sq gold"></span><span class="atxt"><span class="hl">官方 $CTX 流动性池尚未上线</span> · 交易前请核验合约 · 兑换页实时显示流动性池状态</span><span class="sq gold"></span><span class="atxt"><span class="hl">官方 $CTX 流动性池尚未上线</span> · 交易前请核验合约 · 兑换页实时显示流动性池状态</span></div></div></div>
 <header class="site">
   <div class="scalebar" aria-hidden="true"></div>
   <div class="bar">
@@ -53,25 +56,97 @@
 <main class="wrap">
 
 <section class="block">
-  <h1 class="display" style="font-size:clamp(34px,6vw,58px)">兑换</h1>
-  <p><span class="chip blue">流动性池即将推出</span></p>
-  <div class="plate swap-ring-wrap rv">
-    <div class="swap-ring-box">
-      <svg width="200" height="200" viewBox="0 0 200 200" aria-hidden="true">
-        <circle class="ring-bg" cx="100" cy="100" r="88"></circle>
-        <circle class="ring-fg" id="sr-fg" cx="100" cy="100" r="88"></circle>
-      </svg>
-      <div class="swap-ring-center"><div class="sr-big" id="sr-big">···</div><div class="sr-lab">距流动性池上线</div></div>
+  <p class="kicker mono">图版 · 兑换 · Uniswap V2 · BNB Chain</p>
+  <h1 class="display" style="font-size:clamp(38px,7vw,64px)">兑换 <span style="color:var(--cobalt)">$CTX</span></h1>
+  <p class="swap-lede">一个交易对，链上实时读取：Uniswap V2 上 BNB 对 $CTX。下方流动性池状态来自每次访问时的工厂合约读取，绝非缓存横幅。</p>
+  <div class="swap-status">
+    <span class="chip pool-soon" id="pool-chip">正在读取链上状态…</span>
+    <span class="st-note" id="read-block">···</span>
+  </div>
+
+  <div class="swap-grid">
+    <div class="plate swap-plate">
+      <div class="swap-head">
+        <span class="cap">兑换图版</span>
+        <span class="route">BNB <b>⇄</b> $CTX</span>
+      </div>
+
+      <div class="tok-panel">
+        <div class="tok-top">
+          <span class="tok-lab">您支付</span>
+          <span class="tok-bal" id="bal-in"></span>
+        </div>
+        <div class="tok-row">
+          <input class="tok-amt" id="amt-in" type="text" inputmode="decimal" autocomplete="off" placeholder="0.0" aria-label="支付数量">
+          <button class="tok-max" id="max-btn" type="button" style="display:none">MAX</button>
+          <span class="tok-chip">
+            <img id="img-in" src="/img/bnbchain.png?v=1" alt="BNB 标志" width="30" height="30">
+            <span><span class="sym" id="sym-in">BNB</span><span class="sub" id="sub-in" style="display:block">BNB Chain</span></span>
+          </span>
+        </div>
+      </div>
+
+      <div class="flip-row">
+        <button class="flip-btn" id="flip-btn" type="button" aria-label="切换兑换方向">⇅</button>
+      </div>
+
+      <div class="tok-panel">
+        <div class="tok-top">
+          <span class="tok-lab">您收到</span>
+          <span class="tok-bal" id="bal-out"></span>
+        </div>
+        <div class="tok-row">
+          <input class="tok-amt" id="amt-out" type="text" inputmode="decimal" autocomplete="off" placeholder="0.0" readonly aria-label="收到数量">
+          <span class="tok-chip">
+            <img id="img-out" src="/img/logo.png?v=2" alt="$CTX 标志" width="30" height="30">
+            <span><span class="sym" id="sym-out">$CTX</span><span class="sub" id="sub-out" style="display:block">Contextgraph</span></span>
+          </span>
+        </div>
+      </div>
+
+      <div class="slip-row" role="group" aria-label="滑点容忍度">
+        <span class="slip-lab">滑点</span>
+        <button class="slip-btn" type="button" data-bps="10">0.1%</button>
+        <button class="slip-btn on" type="button" data-bps="50">0.5%</button>
+        <button class="slip-btn" type="button" data-bps="100">1%</button>
+        <span class="slip-custom"><input id="slip-custom" type="text" inputmode="decimal" placeholder="自定义" aria-label="自定义滑点百分比"><span>%</span></span>
+      </div>
+
+      <div class="swap-meta">
+        <div class="mrow"><span class="mk">汇率</span><span class="mv" id="meta-rate">···</span></div>
+        <div class="mrow"><span class="mk">最少收到</span><span class="mv" id="meta-min">···</span></div>
+        <div class="mrow"><span class="mk">路径</span><span class="mv" id="meta-route">BNB → $CTX · Uniswap V2</span></div>
+      </div>
+
+      <button class="swap-cta" id="swap-btn" type="button" disabled>流动性池即将推出</button>
+      <p class="swap-note" id="pool-note"></p>
+      <p class="swap-msg" id="swap-msg" role="status"></p>
     </div>
-    <div>
-      <div class="swap-count" id="swap-count">···</div>
-      <div class="swap-count-lab">$CTX 流动性池于 2026 年 12 月 1 日 · 00:00 UTC · Uniswap 上线</div>
-      <p style="margin-top:12px;max-width:520px">由项目方于 2026 年 11 月 17 日宣布。种子规模尚待决定；交易对出现后，本页将第一时间更新。</p>
+
+    <div class="swap-side">
+      <div class="plate ledger-plate">
+        <h2>流动性池读取</h2>
+        <p>BNB Chain 上 Uniswap V2 工厂合约实时核查。交易对与储备决定兑换是否开放。没有交易对，就没有交易。</p>
+        <div class="pool-read">
+          <div class="prow"><span class="pk">交易对</span><span class="pv" id="read-pair">···</span></div>
+          <div class="prow"><span class="pk">储备</span><span class="pv" id="read-reserves">···</span></div>
+          <div class="prow"><span class="pk">工厂</span><span class="pv"><a href="https://bscscan.com/address/0x8909Dc15e40173Ff4699343b6eB8132c65e18eC6" target="_blank" rel="noopener">0x8909…8eC6</a></span></div>
+          <div class="prow"><span class="pk">路由</span><span class="pv"><a href="https://bscscan.com/address/0x4752ba5DBc23f44D87826276BF6Fd6b1C372aD24" target="_blank" rel="noopener">0x4752…aD24</a></span></div>
+        </div>
+      </div>
+
+      <div class="plate ledger-plate">
+        <h2>官方 $CTX 合约</h2>
+        <p>交易前请先核验。任何使用 Contextgraph 名称但地址不同的流动性池或代币均为非官方。</p>
+        <div class="addr-box">0x9E1A59c0e073B12E0546f1321eA4cb5A51C71b88</div>
+        <div class="addr-actions">
+          <button class="btn" id="copy-ctx" type="button">复制地址</button>
+          <a class="btn" href="https://bscscan.com/token/0x9E1A59c0e073B12E0546f1321eA4cb5A51C71b88" target="_blank" rel="noopener">在 BscScan 上核验</a>
+        </div>
+        <p class="warn-strip">种子规模尚待决定。流动性池开放将首先在本页公布，并附交易对地址与平台。</p>
+      </div>
     </div>
   </div>
-  <p style="margin-top:14px">目前尚不存在官方 $CTX 流动性池。流动性池开放时，其平台与交易对地址将首先在本页公布。在此之前，任何使用 Contextgraph 名称的流动性池或代币都应视为非官方。</p>
-  <p>官方 $CTX 合约，交易前请先核验：<span class="mono">0x9E1A59c0e073B12E0546f1321eA4cb5A51C71b88</span></p>
-  <p><a class="btn" href="https://bscscan.com/token/0x9E1A59c0e073B12E0546f1321eA4cb5A51C71b88" target="_blank" rel="noopener">在 BscScan 上核验</a></p>
 </section>
 
 </main>
@@ -116,7 +191,7 @@
   <div class="fine">Contextgraph 运行于 BNB Chain (BSC)。铸造通过您自己的智能体进行。本站内容不构成财务建议。</div>
 </footer>
 <script src="/js/fx.js?v=5"></script>
-<script src="/js/swap2.js?v=1"></script>
+<script src="/js/swap.js?v=1"></script>
 <script src="/js/page.js?v=2" defer></script>
 <script src="/js/atlas-v2.js?v=1" defer></script>
 </body>
