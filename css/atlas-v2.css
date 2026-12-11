@@ -1,0 +1,121 @@
+/* Contextgraph atlas v2 · survey layer, 11 Dec 2026.
+   Identity kept: pale atlas paper, square nodes, hairlines, cobalt.
+   Motion: transform + opacity only, strong ease-out, hover gated. */
+:root{
+  --v2-ink:#14161a; --v2-paper:#f4efe6; --v2-cobalt:#2438ff;
+  --v2-red:#d43d1a; --v2-gold:#f0b90b;
+  --v2-ease:cubic-bezier(.23,1,.32,1);
+}
+
+/* survey progress hairline, pinned above header */
+.v2-progress{position:fixed;inset:0 auto auto 0;height:3px;width:100%;z-index:200;pointer-events:none;background:transparent}
+.v2-progress i{display:block;height:100%;width:100%;background:var(--v2-cobalt);transform-origin:0 50%;transform:scaleX(0)}
+.v2-progress b{position:absolute;top:-2px;left:0;width:7px;height:7px;background:var(--v2-cobalt);transform:translateX(-4px) rotate(45deg)}
+
+/* plate registration marks + offset shadow */
+.plate,.panel{position:relative}
+.plate::before,.plate::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none;opacity:.55;transition:opacity .3s var(--v2-ease)}
+.plate::before{top:6px;left:6px;border-top:1.5px solid var(--v2-ink);border-left:1.5px solid var(--v2-ink)}
+.plate::after{bottom:6px;right:6px;border-bottom:1.5px solid var(--v2-ink);border-right:1.5px solid var(--v2-ink)}
+@media (hover:hover) and (pointer:fine){
+  .plate{transition:transform .35s var(--v2-ease),box-shadow .35s var(--v2-ease)}
+  .plate:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 rgba(20,22,26,.9)}
+  .plate:hover::before,.plate:hover::after{opacity:1}
+}
+
+/* headings: tighter, cobalt square before section captions */
+h1.display,h2.display{letter-spacing:-.01em;text-wrap:balance}
+.sec-cap{display:flex;align-items:center;gap:10px}
+.sec-cap::before{content:"";width:9px;height:9px;flex:none;background:var(--v2-cobalt)}
+.sec-cap::after{content:"";height:1px;flex:1;background:rgba(20,22,26,.28)}
+.kicker{display:flex;align-items:center;gap:12px}
+.kicker::after{content:"";height:1px;flex:0 1 120px;background:rgba(20,22,26,.4)}
+
+/* board + ledger cells: cobalt tick, tabular figures, pop on change */
+.board .cell,.ledger .cell,.sb-cell{position:relative}
+.board .cell::before,.ledger .cell::before,.sb-cell::before{content:"";position:absolute;top:0;left:0;width:22px;height:4px;background:var(--v2-cobalt)}
+.board .val,.ledger .val,.sb-val{font-variant-numeric:tabular-nums}
+@keyframes v2pop{0%{transform:translateY(4px);opacity:.25}100%{transform:none;opacity:1}}
+.v2-pop{animation:v2pop .45s var(--v2-ease) both}
+
+/* chips: live square pulse */
+.chip{border-radius:999px}
+#b-status::before,.live-dot{content:""}
+#b-status{position:relative;padding-left:26px}
+#b-status::before{position:absolute;left:11px;top:50%;width:8px;height:8px;margin-top:-4px;background:var(--v2-cobalt);animation:v2pulse 1.8s var(--v2-ease) infinite}
+@keyframes v2pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.72)}}
+
+/* buttons + inputs: press feedback, tap size */
+.btn{border-radius:12px}
+.btn:active{transform:scale(.97)}
+input,select,textarea{border-radius:10px}
+@media (max-width:640px){
+  .btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+  input,select{min-height:48px;font-size:16px}
+}
+
+/* tables: scroll-safe wrapper, figures never split mid-number */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0 8px;border:2px solid var(--v2-ink);background:var(--v2-paper)}
+.tblwrap table.spec{margin:0;border:0;min-width:520px}
+.tblwrap table.spec th,.tblwrap table.spec td{border-width:1px;overflow-wrap:normal;word-break:normal}
+.tblwrap table.spec td:nth-child(n+2){white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.tblwrap table.spec{min-width:430px;font-size:13.5px}}
+
+/* active nav square */
+header.site nav a.on{color:var(--v2-cobalt)}
+header.site nav a.on .idx{color:var(--v2-cobalt)}
+header.site nav a.on::before{content:"";width:7px;height:7px;background:var(--v2-cobalt);flex:none}
+
+/* interactive node field canvas inside hero / first block */
+.v2-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+section.hero,main.wrap>section.block:first-of-type{position:relative}
+section.hero>*:not(.v2-field),main.wrap>section.block:first-of-type>*:not(.v2-field){position:relative;z-index:1}
+
+/* live survey dock: UTC clock, seal + claim countdown */
+.v2-dock{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:190;
+  background:var(--v2-ink);color:var(--v2-paper);border:1.5px solid var(--v2-ink);
+  box-shadow:5px 5px 0 rgba(36,56,255,.85);padding:10px 12px 9px;max-width:min(320px,calc(100vw - 28px));
+  font-family:"Space Mono",monospace;transform:translateY(14px);opacity:0;transition:transform .5s var(--v2-ease),opacity .5s var(--v2-ease)}
+.v2-dock.in{transform:none;opacity:1}
+.v2-dock .d-top{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#9aa0aa}
+.v2-dock .d-sq{width:8px;height:8px;background:var(--v2-cobalt);flex:none;animation:v2pulse 1.8s var(--v2-ease) infinite}
+.v2-dock .d-clock{font-size:21px;font-weight:700;letter-spacing:.5px;line-height:1.15;font-variant-numeric:tabular-nums}
+.v2-dock .d-line{font-size:11.5px;line-height:1.55;color:#d8d2c4;font-variant-numeric:tabular-nums}
+.v2-dock .d-line b{color:#fff}
+.v2-dock .d-line .open{color:#8ea0ff;font-weight:700}
+.v2-dock .d-close{position:absolute;top:2px;right:4px;background:none;border:0;color:#9aa0aa;font-size:15px;cursor:pointer;padding:6px;line-height:1}
+.v2-dock .d-close:active{transform:scale(.9)}
+@media (max-width:640px){
+  .v2-dock{right:10px;left:10px;max-width:none;padding:7px 12px 6px}
+  .v2-dock .d-clock{font-size:15px;display:inline;margin-right:10px}
+  .v2-dock .d-line{display:inline;font-size:11px}
+}
+
+/* back to survey top */
+.v2-top{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:190;
+  width:46px;height:46px;border:2px solid var(--v2-ink);background:var(--v2-paper);color:var(--v2-ink);
+  font-family:"Space Mono",monospace;font-size:17px;cursor:pointer;box-shadow:4px 4px 0 rgba(20,22,26,.9);
+  opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .4s var(--v2-ease),transform .4s var(--v2-ease)}
+.v2-top.in{opacity:1;transform:none;pointer-events:auto}
+.v2-top:active{transform:scale(.94)}
+@media (max-width:640px){.v2-top{left:auto;right:10px;bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
+
+/* footer mark: cobalt sweep on view */
+footer.site .fmark{background:linear-gradient(100deg,transparent 0,rgba(36,56,255,.16) 45%,transparent 70%);background-size:220% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text;transition:background-position 1.6s var(--v2-ease)}
+footer.site.v2-seen .fmark{background-position:-60% 0}
+
+/* specimen thumbs + rungs micro-motion */
+.thumb{transition:transform .3s var(--v2-ease),box-shadow .3s var(--v2-ease)}
+.thumb:active{transform:scale(.95)}
+@media (hover:hover) and (pointer:fine){
+  .thumb:hover{transform:translateY(-3px)}
+  .rung{transition:transform .35s var(--v2-ease),box-shadow .35s var(--v2-ease)}
+  .rung:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 rgba(20,22,26,.9)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .v2-progress,.v2-field{display:none}
+  #b-status::before,.v2-dock .d-sq{animation:none}
+  .v2-dock,.v2-top,.plate,.thumb,.rung{transition:none}
+  .v2-pop{animation:none}
+}
