@@ -111,9 +111,15 @@
       });
     });
   }
+  var rpcStart = 0;
   async function call(to, data) {
     var body = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: to, data: data }, "latest"] });
-    return raceAll(CFG.rpcs.map(function (url) { return fetchRPC(url, body); }));
+    var start = rpcStart++ % CFG.rpcs.length, lastErr = null;
+    for (var k = 0; k < CFG.rpcs.length; k++) {
+      try { return await fetchRPC(CFG.rpcs[(start + k) % CFG.rpcs.length], body); }
+      catch (e) { lastErr = e; }
+    }
+    throw lastErr || new Error("rpc failed");
   }
   function asInt(hex) { return Number(BigInt(hex)); }
   function fmt(n) { return n.toLocaleString("en-US"); }
