@@ -53,9 +53,15 @@
       });
     });
   }
-  function call(to, data) {
+  var rpcStart = 0;
+  async function call(to, data) {
     var body = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to: to, data: data }, "latest"] });
-    return raceAll(CFG.rpcs.map(function (url) { return fetchRPC(url, body); }));
+    var start = rpcStart++ % CFG.rpcs.length, lastErr = null;
+    for (var k = 0; k < CFG.rpcs.length; k++) {
+      try { return await fetchRPC(CFG.rpcs[(start + k) % CFG.rpcs.length], body); }
+      catch (e) { lastErr = e; }
+    }
+    throw lastErr || new Error("rpc failed");
   }
   function asInt(hex) { return Number(BigInt(hex)); }
   function fmt(n) { return n.toLocaleString("en-US"); }
@@ -89,13 +95,13 @@
     } catch (e) { /* keep last good render */ }
   }
 
-  /* ---------- judging countdown: 9 Dec 2026, 08:00 UTC ---------- */
-  var CLOSE = Date.UTC(2026, 11, 9, 8, 0, 0);
+  /* ---------- results countdown: 20 Dec 2026, 08:00 UTC ---------- */
+  var CLOSE = Date.UTC(2026, 11, 20, 8, 0, 0);
   function tickCountdown() {
     var el = $("sb-count");
     if (!el) return;
     var left = Math.floor((CLOSE - Date.now()) / 1000);
-    if (left <= 0) { el.textContent = "CLOSED"; return; }
+    if (left <= 0) { el.textContent = "DUE"; return; }
     var d = Math.floor(left / 86400);
     var h = String(Math.floor((left % 86400) / 3600)).padStart(2, "0");
     var m = String(Math.floor((left % 3600) / 60)).padStart(2, "0");
