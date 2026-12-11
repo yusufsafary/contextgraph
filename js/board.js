@@ -29,17 +29,31 @@ const $ = (id) => document.getElementById(id);
 const pad32 = (n) => BigInt(n).toString(16).padStart(64, "0");
 const fmt = (n) => n.toLocaleString("en-US");
 
+/* One endpoint at a time, rotating start, hard timeout per attempt.
+   Racing every RPC per call fired dozens of requests per refresh and
+   public endpoints answered 429, leaving board placeholders stuck. */
+let rpcStart = 0;
+async function fetchOne(url, body) {
+  const ctl = ("AbortController" in window) ? new AbortController() : null;
+  const to = setTimeout(() => { if (ctl) ctl.abort(); }, 5000);
+  try {
+    const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body, signal: ctl ? ctl.signal : undefined });
+    if (!r.ok) throw new Error("http " + r.status);
+    return await r.json();
+  } finally { clearTimeout(to); }
+}
 async function rpcCall(to, data) {
   const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to, data }, "latest"] });
-  const tries = CONFIG.rpcs.map((url) =>
-    fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body })
-      .then((r) => r.json())
-      .then((j) => {
-        if (!j.result || j.result === "0x") throw new Error("empty");
-        return j.result;
-      })
-  );
-  return Promise.any(tries);
+  const start = rpcStart++ % CONFIG.rpcs.length;
+  let lastErr = null;
+  for (let k = 0; k < CONFIG.rpcs.length; k++) {
+    try {
+      const j = await fetchOne(CONFIG.rpcs[(start + k) % CONFIG.rpcs.length], body);
+      if (!j.result || j.result === "0x") throw new Error("empty");
+      return j.result;
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error("rpc failed");
 }
 const asInt = (hex) => Number(BigInt(hex));
 const asBool = (hex) => BigInt(hex) !== 0n;
@@ -53,14 +67,13 @@ async function rpcBatch(calls, chunkSize = 25) {
   for (let start = 0; start < calls.length; start += chunkSize) {
     const chunk = calls.slice(start, start + chunkSize);
     let got = null;
-    const tries = CONFIG.rpcs.map((url) =>
-      fetch(url, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(chunk.map((c, i) => ({
-          jsonrpc: "2.0", id: i + 1, method: "eth_call",
-          params: [{ to: c.to, data: c.data }, "latest"],
-        }))),
-      }).then((r) => r.json()).then((j) => {
+    const batchBody = JSON.stringify(chunk.map((c, i) => ({
+      jsonrpc: "2.0", id: i + 1, method: "eth_call",
+      params: [{ to: c.to, data: c.data }, "latest"],
+    })));
+    for (let k = 0; k < CONFIG.rpcs.length && !got; k++) {
+      try {
+        const j = await fetchOne(CONFIG.rpcs[(rpcStart + k) % CONFIG.rpcs.length], batchBody);
         if (!Array.isArray(j) || j.length !== chunk.length) throw new Error("bad batch");
         const res = new Array(chunk.length).fill(null);
         for (const item of j) {
@@ -68,10 +81,9 @@ async function rpcBatch(calls, chunkSize = 25) {
             if (typeof item.result === "string" && item.result !== "0x") res[item.id - 1] = item.result;
           }
         }
-        return res;
-      })
-    );
-    try { got = await Promise.any(tries); } catch (e) { got = null; }
+        got = res;
+      } catch (e) { got = null; }
+    }
     for (let i = 0; i < chunk.length; i++) {
       if (got && got[i]) { out[start + i] = got[i]; continue; }
       try { out[start + i] = await rpcCall(chunk[i].to, chunk[i].data); }
