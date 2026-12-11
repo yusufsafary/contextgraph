@@ -17,17 +17,24 @@ const hpad = (n) => BigInt(n).toString(16).padStart(64, "0");
 const hfmt = (n) => n.toLocaleString("en-US");
 const hint = (hex) => Number(BigInt(hex));
 
+let hStart = 0;
 async function hCall(to, data) {
   const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call", params: [{ to, data }, "latest"] });
-  const tries = CONFIG.rpcs.map((url) =>
-    fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body })
-      .then((r) => r.json())
-      .then((j) => {
-        if (!j.result || j.result === "0x") throw new Error("empty");
-        return j.result;
-      })
-  );
-  return Promise.any(tries);
+  const start = hStart++ % CONFIG.rpcs.length;
+  let lastErr = null;
+  for (let k = 0; k < CONFIG.rpcs.length; k++) {
+    const ctl = ("AbortController" in window) ? new AbortController() : null;
+    const to2 = setTimeout(() => { if (ctl) ctl.abort(); }, 5000);
+    try {
+      const r = await fetch(CONFIG.rpcs[(start + k) % CONFIG.rpcs.length],
+        { method: "POST", headers: { "Content-Type": "application/json" }, body, signal: ctl ? ctl.signal : undefined });
+      if (!r.ok) throw new Error("http " + r.status);
+      const j = await r.json();
+      if (!j.result || j.result === "0x") throw new Error("empty");
+      return j.result;
+    } catch (e) { lastErr = e; } finally { clearTimeout(to2); }
+  }
+  throw lastErr || new Error("rpc failed");
 }
 async function hSum(addrs, data) {
   const vals = await Promise.all(addrs.map((a) => hCall(a, data).then(hint).catch(() => 0)));
