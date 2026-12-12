@@ -40,10 +40,11 @@
     if(!/^0x[0-9a-f]{40}$/.test(addr)){show('Address not read',false,'Enter a full BNB Chain wallet address, 0x plus 40 hex characters.',null);return;}
     sha256hex(addr).then(function(h){
       var code=S.map[h.slice(0,20)];
-      if(code==='N')show('Eligible · Node seat',true,'Snapshot records a Node holding for this wallet. One free allowlist mint, 1 per wallet, on OpenSea, BNB Chain.',addr);
-      else if(code==='C')show('Eligible · Chainworks seat',true,'Snapshot records a Chainworks holding for this wallet. One free allowlist mint, 1 per wallet, on OpenSea, BNB Chain.',addr);
-      else if(code==='NB')show('Eligible · Node seat',true,'Snapshot records Node and Chainworks holdings for this wallet. One seat per wallet, assigned from Node holders. One free allowlist mint on OpenSea, BNB Chain.',addr);
-      else if(code==='CB')show('Eligible · Chainworks seat',true,'Snapshot records Node and Chainworks holdings for this wallet. One seat per wallet, assigned from Chainworks holders. One free allowlist mint on OpenSea, BNB Chain.',addr);
+      if(code==='N')show('Eligible · Node seat',true,'Snapshot records a Node holding for this wallet. One free allowlist mint, 1 per wallet, first come first served within 2,222 seats, on OpenSea, BNB Chain.',addr);
+      else if(code==='C')show('Eligible · Chainworks seat',true,'Snapshot records a Chainworks holding for this wallet. One free allowlist mint, 1 per wallet, first come first served within 2,222 seats, on OpenSea, BNB Chain.',addr);
+      else if(code==='NB')show('Eligible · Node seat',true,'Snapshot records Node and Chainworks holdings for this wallet. One seat per wallet, assigned from Node holders. One free allowlist mint, first come first served within 2,222 seats, on OpenSea, BNB Chain.',addr);
+      else if(code==='CB')show('Eligible · Chainworks seat',true,'Snapshot records Node and Chainworks holdings for this wallet. One seat per wallet, assigned from Chainworks holders. One free allowlist mint, first come first served within 2,222 seats, on OpenSea, BNB Chain.',addr);
+      else if(code==='A')show('Eligible · Chainworks activity seat',true,'Allowlist records this wallet from Chainworks activity. One free allowlist mint, 1 per wallet, first come first served within 2,222 seats, on OpenSea, BNB Chain.',addr);
       else if(code==='n'||code==='c'||code==='b')show('Holder · no seat',false,'Snapshot records a qualifying holding, yet 1,111 seats per source filled earlier in holding order. Public mint remains open at $1.50 on OpenSea, BNB Chain.',addr);
       else show('Not eligible',false,'Snapshot records no Node or Chainworks holding for this wallet. Public mint remains open at $1.50 on OpenSea, BNB Chain.',addr);
     }).catch(function(){show('Checker unavailable',false,'Browser could not run a local hash. Refresh and try again.',null);});
