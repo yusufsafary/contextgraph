@@ -1,0 +1,52 @@
+/* Surveyors · animated collection preview · mobile first */
+.sv-hero{display:grid;gap:26px;margin:34px 0 8px}
+.sv-kicker{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--cobalt);display:flex;align-items:center;gap:10px}
+.sv-kicker::before{content:"";width:9px;height:9px;background:var(--cobalt);flex:none}
+.sv-title{font-family:"Archivo Black",sans-serif;font-size:clamp(44px,13vw,104px);line-height:.94;letter-spacing:-.5px;margin:14px 0 16px;text-transform:uppercase}
+.sv-title .blue{color:var(--cobalt)}
+.sv-lede{font-size:clamp(16px,4.4vw,20px);line-height:1.55;max-width:560px;margin:0 0 20px}
+.sv-fig{margin:0}
+.sv-fig video,.sv-card video{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#10131c}
+.sv-cap{display:flex;justify-content:space-between;gap:12px;padding:10px 2px 0;font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase}
+.sv-cap b{color:var(--cobalt)}
+.sv-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1.5px solid var(--ink);margin:30px 0 6px}
+.sv-stat{padding:16px 14px 14px 0;border-bottom:1px solid rgba(20,22,26,.22);min-width:0}
+.sv-stat .v{font-family:"Archivo Black",sans-serif;font-size:clamp(24px,7vw,40px);line-height:1;white-space:nowrap}
+.sv-stat .v.blue{color:var(--cobalt)}
+.sv-stat .l{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;margin-top:8px;line-height:1.5}
+.sv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px;margin:26px 0 8px}
+.sv-card{min-width:0}
+.sv-card .nm{font-family:"Archivo Black",sans-serif;font-size:clamp(17px,5vw,24px);text-transform:uppercase;margin-top:12px}
+.sv-card .meta{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:5px;line-height:1.6}
+.sv-card .meta b{color:var(--cobalt)}
+.sv-ledger{border-top:1.5px solid var(--ink);margin:24px 0 8px}
+.sv-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;padding:18px 0;border-bottom:1px solid rgba(20,22,26,.22);align-items:baseline}
+.sv-row .t{font-family:"Archivo Black",sans-serif;font-size:clamp(18px,5.4vw,28px);text-transform:uppercase;line-height:1.1}
+.sv-row .d{grid-column:1/-1;font-size:15.5px;line-height:1.55;max-width:640px}
+.sv-row .n{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:1.6px;color:var(--cobalt);white-space:nowrap}
+.sv-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:26px 0 10px}
+.sv-soon{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;background:var(--ink);color:var(--paper);font-family:"Space Mono",monospace;font-size:12.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+.sv-soon i{width:9px;height:9px;background:var(--gold,#f0b90b);transform:rotate(45deg);flex:none}
+.sv-note{font-size:14.5px;line-height:1.6;max-width:620px}
+.sv-band{background:var(--ink);color:var(--paper);margin:44px -20px 0;padding:34px 20px 30px}
+.sv-band .sv-kicker{color:#8fa2ff}
+.sv-band .sv-kicker::before{background:#8fa2ff}
+.sv-band h2{font-family:"Archivo Black",sans-serif;font-size:clamp(30px,9vw,58px);line-height:1;text-transform:uppercase;margin:14px 0 14px}
+.sv-band h2 .blue{color:#8fa2ff}
+.sv-band p{font-size:16px;line-height:1.6;max-width:600px;margin:0 0 8px}
+.sv-band .sv-grid{margin-top:24px}
+.sv-band .sv-cap{color:var(--paper)}
+.sv-band .sv-cap b{color:#8fa2ff}
+.sv-band .btn{border-color:var(--paper);color:var(--paper)}
+.sv-band .btn.blue{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+@media(min-width:760px){
+  .sv-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:44px}
+  .sv-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sv-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}
+  .sv-band{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:max(20px,calc(50vw - 570px));padding-right:max(20px,calc(50vw - 570px))}
+}
+@media(hover:hover){
+  .sv-card video{transition:transform .5s cubic-bezier(.22,1,.36,1)}
+  .sv-card:hover video{transform:scale(1.015)}
+}
+@media(prefers-reduced-motion:reduce){.sv-card video{transition:none}}
