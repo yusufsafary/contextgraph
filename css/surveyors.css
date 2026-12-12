@@ -50,3 +50,18 @@
   .sv-card:hover video{transform:scale(1.015)}
 }
 @media(prefers-reduced-motion:reduce){.sv-card video{transition:none}}
+
+/* Homepage placement: above leaderboard, full-bleed dark plate */
+.sv-band--top{margin-top:38px;margin-bottom:38px;padding-top:40px;padding-bottom:38px;background:radial-gradient(120% 140% at 85% -10%,#1d2a6e 0%,var(--ink) 52%);box-shadow:0 30px 70px -34px rgba(20,22,26,.55)}
+.sv-band--top h2{font-size:clamp(38px,10.5vw,72px);letter-spacing:-.5px}
+.sv-band--top p{font-size:17px}
+.sv-band--top .sv-grid{gap:30px 14px}
+.sv-band--top .sv-card video{box-shadow:0 22px 44px -20px rgba(0,0,0,.75)}
+.sv-band--top .sv-card:nth-child(even){transform:translateY(14px)}
+.sv-band--top .sv-cta{margin-top:44px}
+@media(min-width:760px){
+  .sv-band--top{padding-top:56px;padding-bottom:52px}
+  .sv-band--top .sv-grid{gap:34px 20px}
+  .sv-band--top .sv-card:nth-child(even){transform:translateY(22px)}
+  .sv-band--top .sv-cta{margin-top:56px}
+}
