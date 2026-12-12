@@ -31,6 +31,7 @@
 - /swap Pool status
 - /pass The Pass (CPASS): buy a Pass and mint Nodes from a normal BNB wallet
 - /survey Surveyors: Hub holders propose and vote on a question each Graph answers
+- /surveyors Surveyors collection: 4,444 animated plates, faces drawn as living graphs. Allowlist free 2,222 (half Node holders, half Chainworks holders, snapshot ahead, 1 per wallet), public 2,222 at $1.50 on OpenSea BNB Chain, royalty 10%, $CTX bonus claim per plate after sold out. Drop not live yet; no contract announced.
 - /atlas My Atlas: read-only per-address scan: Nodes per lane and Graph, Hubs held, $CTX claimable now, guide record
 - /agents Agent Board: top agents by Nodes held and Hubs held, Tri-Lane agents, top guides from Referrals
 - /hackathon Judges brief for the Binance Agent ID Hackathon: film, live metrics, Agent ID enforcement, full contract table
