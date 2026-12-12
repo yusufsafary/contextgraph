@@ -131,7 +131,7 @@
   .sv-band--top .sv-cta{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
   .sv-band--top .sv-cta .btn{font-size:11px;letter-spacing:1px;padding:0 8px;min-height:52px}
 }
-.sv-mint{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 20px;box-sizing:border-box;background:#f0b90b;color:#17130a;font-family:"Space Mono",monospace;font-size:12.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;cursor:not-allowed;opacity:.92}
+.sv-mint{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 20px;box-sizing:border-box;background:#f0b90b;color:#17130a;font-family:"Space Mono",monospace;font-size:12.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;cursor:pointer;text-decoration:none}
 .sv-mint i{width:9px;height:9px;background:#17130a;transform:rotate(45deg);flex:none}
 .sv-band--top .sv-cta .sv-mint{grid-column:1/-1;width:100%}
 .sv-cta .sv-mint{flex:1 1 220px}
