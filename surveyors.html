@@ -92,8 +92,8 @@
   <div class="sec-cap">Allowlist · Snapshot recorded</div>
   <h2 class="display">Half Node holders.<br>Half Chainworks holders.</h2>
   <div class="sv-ledger">
-    <div class="sv-row"><div class="t">Node holders</div><div class="n">1,111 FREE</div><div class="d">Snapshot recorded 2,637 wallets holding Contextgraph Nodes across three lanes. Earliest 1,111 in holding order earn one free allowlist seat each.</div></div>
-    <div class="sv-row"><div class="t">Chainworks holders</div><div class="n">1,111 FREE</div><div class="d">Snapshot recorded 1,151 wallets holding Chainworks. Earliest 1,111 in holding order earn one free allowlist seat each. Holding both collections still earns one seat per wallet; snapshot found zero overlap.</div></div>
+    <div class="sv-row"><div class="t">Node holders</div><div class="n">1,111 FREE</div><div class="d">Node holders recorded in snapshot earn one free allowlist seat each, first come first served.</div></div>
+    <div class="sv-row"><div class="t">Chainworks holders</div><div class="n">1,111 FREE</div><div class="d">Chainworks holders recorded in snapshot earn one free allowlist seat each, first come first served. Holding both collections still earns one seat per wallet.</div></div>
     <div class="sv-row"><div class="t">Public mint</div><div class="n">2,222 · $1.50</div><div class="d">Remaining plates mint on OpenSea, BNB Chain, at $1.50 each after allowlist phase closes.</div></div>
     <div class="sv-row"><div class="t">$CTX bonus</div><div class="n">AFTER SOLD OUT</div><div class="d">Every Surveyor carries one $CTX bonus claim, weighted by class. Claims open only after sold out, announced here and on X.</div></div>
   </div>
@@ -104,18 +104,12 @@
 <section class="block" id="checker">
   <div class="sec-cap">Eligibility · Snapshot record</div>
   <h2 class="display">Check a wallet<br>against snapshot</h2>
-  <p>Allowlist records 18,435 eligible wallets. Free mint runs 12 Dec 15:29 UTC to 13 Dec 03:29 UTC, cap 2,222 FCFS, 1 per wallet. Public mint starts 13 Dec 03:29 UTC.</p>
-  <div class="sv-snap">
-    <div class="cell"><div class="v" id="sv-snap-node">2,637</div><div class="l">Node holders recorded</div></div>
-    <div class="cell"><div class="v" id="sv-snap-chainworks">1,151</div><div class="l">Chainworks holders recorded</div></div>
-    <div class="cell"><div class="v">0</div><div class="l">Overlap between collections</div></div>
-    <div class="cell"><div class="v blue" id="sv-snap-eligible">18,435</div><div class="l">Eligible wallets · cap 2,222 FCFS</div></div>
-  </div>
+  <p>Free mint runs 12 Dec 15:29 UTC to 13 Dec 03:29 UTC, cap 2,222 FCFS, 1 per wallet. Public mint starts 13 Dec 03:29 UTC.</p>
   <p class="sv-note" id="sv-snap-block">Allowlist window 2026-12-12 15:29 UTC to 2026-12-13 03:29 UTC · cap 2,222 FCFS · public mint from 2026-12-13 03:29 UTC</p>
   <div class="sv-check">
     <div class="cap">Eligibility checker</div>
     <h3>One wallet, one seat</h3>
-    <p>Enter a BNB Chain wallet address. Result records eligibility among 18,435 allowlist wallets, or records no seat. Address stays in browser; checker reads hashed records only.</p>
+    <p>Enter a BNB Chain wallet address. Result records an allowlist seat, or records no seat. Address stays in browser; checker reads hashed records only.</p>
     <form class="sv-form" id="sv-check-form">
       <input id="sv-check-input" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="0x…" aria-label="Wallet address">
       <button type="submit">Check wallet</button>
@@ -168,8 +162,8 @@
 </footer>
 <script src="/js/fx.js?v=5"></script>
 <script src="/js/page.js?v=2" defer></script>
-<script src="/js/surveyors-checker-data.js?v=3" defer></script>
-<script src="/js/surveyors.js?v=4" defer></script>
+<script src="/js/surveyors-checker-data.js?v=4" defer></script>
+<script src="/js/surveyors.js?v=5" defer></script>
 <script src="/js/atlas-v2.js?v=1" defer></script>
 </body>
 </html>
