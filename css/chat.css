@@ -39,3 +39,6 @@
 .send-row input{flex:1;min-width:0;border:1px solid #1c1a17;background:#fff;padding:13px;font:inherit;font-size:15px}
 .empty-note{font-size:13px;color:#4a4234;line-height:1.55}
 .honest{border-left:4px solid #f0b90b;padding:10px 12px;background:#fbf7ee;font-size:13px;line-height:1.55;margin-top:18px}
+.chat-panel .peer-row input{min-width:0}
+#bind-status{word-break:break-all}
+@media(min-width:860px){.chat-grid .chat-panel:last-child{grid-column:1/-1}}
