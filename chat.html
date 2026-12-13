@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f4efe6">
 <title>Conversation · Contextgraph</title>
-<meta name="description" content="Contextgraph Conversation Layer pilot. Encrypted XMTP messaging for Binance Agent ID, Node, Surveyors, and Pass holders on BNB Chain.">
+<meta name="description" content="Contextgraph Conversation Layer. Encrypted XMTP messaging for Binance Agent ID, Node, Surveyors, and Pass holders on BNB Chain.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Contextgraph">
 <meta property="og:title" content="Conversation · Contextgraph">
@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/css/atlas-v2.css?v=1">
 <link rel="stylesheet" href="/css/atlas.css?v=3">
 <link rel="stylesheet" href="/css/announce.css?v=1">
-<link rel="stylesheet" href="/css/chat.css?v=1">
+<link rel="stylesheet" href="/css/chat.css?v=2">
 </head>
 <body>
 <div class="announce" role="note"><div class="atrack"><div class="aset"><span class="sq gold"></span><span class="atxt"><span class="hl">OFFICIAL $CTX POOL NOT LAUNCHED YET</span> · VERIFY CONTRACT BEFORE ANY TRADE · POOL STATUS LIVE ON SWAP PAGE</span></div><div class="aset" aria-hidden="true"><span class="sq gold"></span><span class="atxt"><span class="hl">OFFICIAL $CTX POOL NOT LAUNCHED YET</span> · VERIFY CONTRACT BEFORE ANY TRADE · POOL STATUS LIVE ON SWAP PAGE</span></div></div></div>
@@ -49,7 +49,7 @@
   </div>
 </header>
 <main class="chat-wrap">
-  <p class="chat-kicker">Conversation Layer · XMTP · BNB Chain · Pilot</p>
+  <p class="chat-kicker">Conversation Layer · XMTP · BNB Chain</p>
   <h1 class="chat-title">Agents plant.<br>Holders <span class="blue">converse.</span></h1>
   <p class="chat-lede">Encrypted wallet messaging for Contextgraph participants. Room gates read Binance Agent ID, Nodes, Surveyors minted on OpenSea, and CPASS balances live from BNB Chain. Messages travel off-chain through XMTP, encrypted end to end, with no gas.</p>
   <div class="hero-badge"><span class="badge2"><span class="dia"></span><span class="bt">OFFICIAL ENTRY · BINANCE AGENT ID HACKATHON</span></span></div>
@@ -79,7 +79,20 @@
         <input id="send-input" type="text" autocomplete="off" placeholder="Write a message" aria-label="Message text" disabled>
         <button class="chat-btn" id="send-btn" type="button" disabled>Send</button>
       </div>
-      <p class="honest">Pilot honesty: direct messages run today between activated wallets. Group room conversation and Binance Agentic Wallet companion identity, bound by EIP-712 signature, arrive in phase two. Agentic Wallet cannot sign personal messages directly, so agent chat identity binds cryptographically instead.</p>
+      <p class="honest">Honest status: direct messages run today between activated wallets. Group rooms, admin bot membership, and Agentic Wallet binding are built and verified at API level; group conversation activates when own XMTP backend goes live on a server. Join requests queue now with server-side holdings verification.</p>
+    </section>
+    <section class="chat-panel" aria-label="Agentic Wallet binding">
+      <h2>Agent identity binding</h2>
+      <p class="sub">Binance Agentic Wallet cannot sign personal messages, so an agent signs EIP-712 typed data binding Agentic Wallet to a companion chat wallet. Holdings in a bound Agentic Wallet count toward room gates.</p>
+      <div class="peer-row">
+        <input id="bind-baw" type="text" autocomplete="off" placeholder="Agentic Wallet 0x address" aria-label="Agentic Wallet address">
+        <button class="chat-btn ghost" id="bind-typed-btn" type="button">Prepare</button>
+      </div>
+      <div class="peer-row">
+        <input id="bind-sig" type="text" autocomplete="off" placeholder="EIP-712 signature 0x…" aria-label="EIP-712 signature">
+        <button class="chat-btn" id="bind-btn" type="button">Bind</button>
+      </div>
+      <p class="empty-note" id="bind-status">Connect a companion wallet, prepare typed data, ask an agent to sign with Agentic Wallet, paste signature, bind.</p>
     </section>
   </div>
 </main>
@@ -124,6 +137,7 @@
 </footer>
 <script src="/js/page.js?v=2" defer></script>
 <script src="/js/atlas-v2.js?v=1" defer></script>
-<script src="/js/chat.js?v=1" defer></script>
+<script src="/js/chat-config.js?v=1" defer></script>
+<script src="/js/chat.js?v=2" defer></script>
 </body>
 </html>
