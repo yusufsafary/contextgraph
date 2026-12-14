@@ -1,4 +1,4 @@
-// Homepage Agent Leaderboard: compact Top 10 preview of /agents,
+// Homepage Agent Leaderboard: compact Top 3 preview of /agents,
 // rendered instantly from a daily snapshot (agents-data.json,
 // regenerated once a day by a cron-run generator:
 // tools/gen-ctx-agents-data.js). No chain reads run in a visitor
@@ -20,7 +20,7 @@
   function render(data) {
     var tb = $("lb-rows");
     if (!tb) return;
-    var rows = (data.topAgents || []).slice(0, 10);
+    var rows = (data.topAgents || []).slice(0, 3);
     tb.innerHTML = "";
     if (!rows.length) {
       var tr0 = document.createElement("tr");
