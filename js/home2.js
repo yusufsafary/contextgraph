@@ -106,7 +106,7 @@
     for (var i = 1; i < pts.length; i++) {
       var a = Math.min(ageOf(pts[i], now), ageOf(pts[i - 1], now));
       if (a <= 0) continue;
-      ctx.strokeStyle = "rgba(36,56,255," + (0.13 * a).toFixed(3) + ")";
+      ctx.strokeStyle = "rgba(185,138,6," + (0.13 * a).toFixed(3) + ")";
       ctx.beginPath(); ctx.moveTo(pts[i - 1].x, pts[i - 1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke();
     }
     for (var j = 0; j < pts.length; j++) {
@@ -117,7 +117,7 @@
       var r = (p.hub ? 5.2 : 3.1) * ease + (p.hub ? breathe * ease : 0);
       if (r <= 0.4) continue;
       if (p.hub) {
-        ctx.fillStyle = "rgba(36,56,255,0.18)";
+        ctx.fillStyle = "rgba(185,138,6,0.18)";
         ctx.beginPath(); ctx.arc(p.x, p.y, r + 5, 0, 6.2832); ctx.fill();
         ctx.fillStyle = "#2438ff";
         ctx.fillRect(p.x - r, p.y - r, r * 2, r * 2);
@@ -132,7 +132,7 @@
     }
     if (phy.hover >= 0 && pts[phy.hover]) {
       var hp = pts[phy.hover];
-      ctx.strokeStyle = "#2438ff"; ctx.lineWidth = 2.4;
+      ctx.strokeStyle = "#b98a06"; ctx.lineWidth = 2.4;
       ctx.beginPath(); ctx.rect(hp.x - 9, hp.y - 9, 18, 18); ctx.stroke();
       if (phy.hover > 0) {
         ctx.beginPath(); ctx.moveTo(pts[phy.hover - 1].x, pts[phy.hover - 1].y); ctx.lineTo(hp.x, hp.y); ctx.stroke();
@@ -271,11 +271,11 @@
     ctx.lineWidth = 1;
     for (var i = 1; i < XN; i++) {
       var hot = xHover >= 0 && (i === xHover || i - 1 === xHover || xPts[xHover].near === i || xPts[xHover].near === i - 1);
-      ctx.strokeStyle = hot ? "rgba(36,56,255,0.85)" : "rgba(20,22,26,0.20)";
+      ctx.strokeStyle = hot ? "rgba(185,138,6,0.85)" : "rgba(20,22,26,0.20)";
       ctx.beginPath(); ctx.moveTo(xPts[i - 1].x, xPts[i - 1].y); ctx.lineTo(xPts[i].x, xPts[i].y); ctx.stroke();
     }
     if (xHover >= 0 && xPts[xHover].near >= 0) {
-      ctx.strokeStyle = "rgba(36,56,255,0.85)"; ctx.lineWidth = 1.6;
+      ctx.strokeStyle = "rgba(185,138,6,0.85)"; ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.moveTo(xPts[xHover].x, xPts[xHover].y);
       ctx.lineTo(xPts[xPts[xHover].near].x, xPts[xPts[xHover].near].y); ctx.stroke();
     }
@@ -288,12 +288,12 @@
         ctx.fillRect(p.x - r, p.y - r, r * 2, r * 2);
         ctx.fillStyle = "#f4efe6"; ctx.fillRect(p.x - 1.5, p.y - 1.5, 3, 3);
       } else {
-        ctx.fillStyle = isHov ? "#2438ff" : "#f4efe6";
-        ctx.strokeStyle = isHov ? "#2438ff" : "#14161a"; ctx.lineWidth = 1.5;
+        ctx.fillStyle = isHov ? "#f0b90b" : "#f4efe6";
+        ctx.strokeStyle = isHov ? "#b98a06" : "#14161a"; ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.rect(p.x - r, p.y - r, r * 2, r * 2); ctx.fill(); ctx.stroke();
       }
       if (isHov) {
-        ctx.strokeStyle = "#2438ff"; ctx.lineWidth = 2.2;
+        ctx.strokeStyle = "#b98a06"; ctx.lineWidth = 2.2;
         ctx.beginPath(); ctx.rect(p.x - r - 5, p.y - r - 5, (r + 5) * 2, (r + 5) * 2); ctx.stroke();
       }
     });
@@ -304,7 +304,7 @@
     var out = $("x-readout");
     if (!out) return;
     if (i < 0) {
-      out.innerHTML = '<span class="big">Survey the field</span><br>Hover or tap any point. Its spiral neighbours light up in cobalt.<br><br>Kind odds per Node: <span class="cob">Root 1 in 3 · Bridge 1 in 3 · Leaf 1 in 3</span><br>Hub chance: <span class="cob">30 in 1,000</span> (seed % 1000 ≥ 970)';
+      out.innerHTML = '<span class="big">Survey the field</span><br>Hover or tap any point. Its spiral neighbours light up in BNB gold.<br><br>Kind odds per Node: <span class="cob">Root 1 in 3 · Bridge 1 in 3 · Leaf 1 in 3</span><br>Hub chance: <span class="cob">30 in 1,000</span> (seed % 1000 ≥ 970)';
       return;
     }
     var p = xPts[i];

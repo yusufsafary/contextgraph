@@ -16,8 +16,8 @@
 body {
   background:
     radial-gradient(1100px 520px at 50% -120px, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 70%),
-    linear-gradient(rgba(36, 56, 255, 0.038) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(36, 56, 255, 0.038) 1px, transparent 1px),
+    linear-gradient(rgba(185, 138, 6, 0.038) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(185, 138, 6, 0.038) 1px, transparent 1px),
     var(--paper);
   background-size: auto, 56px 56px, 56px 56px, auto;
 }
@@ -49,12 +49,13 @@ section.block { padding: 76px 0 10px; }
 }
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgba(20, 22, 26, 0.45); }
-  .btn.blue:hover { box-shadow: 0 20px 36px -12px rgba(36, 56, 255, 0.6); }
+  .btn.blue:hover { box-shadow: 0 20px 36px -12px rgba(185, 138, 6, 0.6); }
 }
 .btn.blue {
-  background: linear-gradient(180deg, #2f47ff, #1e30e8);
-  border-color: #1e30e8;
-  box-shadow: 0 14px 28px -12px rgba(36, 56, 255, 0.55);
+  color: var(--ink);
+  background: linear-gradient(180deg, #f7c948, #f0b90b);
+  border-color: #b98a06;
+  box-shadow: 0 14px 28px -12px rgba(185, 138, 6, 0.55);
 }
 
 /* plates: hairline frame, lifted paper, soft shadow, mat inset */
@@ -66,7 +67,7 @@ section.block { padding: 76px 0 10px; }
 @media (hover: hover) and (pointer: fine) {
   .platefig:hover { box-shadow: var(--luxe-shadow-lift), inset 0 0 0 1px rgba(255, 255, 255, 0.55); transform: translateY(-3px); }
 }
-.platefig::after { width: 150px; background: linear-gradient(90deg, transparent, rgba(36, 56, 255, 0.05), transparent); animation-duration: 15s; }
+.platefig::after { width: 150px; background: linear-gradient(90deg, transparent, rgba(185, 138, 6, 0.05), transparent); animation-duration: 15s; }
 .plate .cap { letter-spacing: 1.6px; }
 .platefig .figcap, .phyto .figcap { margin-top: 12px; }
 
@@ -86,7 +87,7 @@ section.block { padding: 76px 0 10px; }
 /* gauge: slim pill track, solid cobalt */
 .gauge { padding: 24px; }
 .gauge .track { height: 12px; border: 1px solid var(--luxe-hair); border-radius: 999px; background: rgba(20, 22, 26, 0.05); overflow: hidden; margin-top: 16px; }
-.gauge .fill { background: linear-gradient(90deg, #1e30e8, #4155ff); animation: none; transition: width 1.15s var(--luxe-ease); border-radius: 999px; }
+.gauge .fill { background: linear-gradient(90deg, #b98a06, #f0b90b); animation: none; transition: width 1.15s var(--luxe-ease); border-radius: 999px; }
 .gauge .marks { margin-top: 10px; }
 
 /* ladder: calm cards, no moving dashes */
@@ -100,7 +101,7 @@ section.block { padding: 76px 0 10px; }
   .rung:hover { transform: translateY(-3px); box-shadow: var(--luxe-shadow-lift); }
 }
 .rung::before { height: 3px; background: var(--ink); opacity: 0.85; animation: none; border-radius: 3px; }
-.rung.free::before { background: var(--cobalt); }
+.rung.free::before { background: var(--bnb-deep); }
 .rung .ghost { -webkit-text-stroke-width: 1.5px; }
 
 /* marquee: slower, softer */
@@ -128,7 +129,7 @@ table.spec tr:last-child td { border-bottom: none; }
 /* claim checker */
 .claimbox { padding: 26px; }
 .claimbox input { border: 1px solid var(--luxe-hair); border-radius: 12px; background: #fff; padding: 13px 16px; transition: box-shadow 0.25s var(--luxe-ease), border-color 0.25s var(--luxe-ease); }
-.claimbox input:focus { outline: none; border-color: var(--cobalt); box-shadow: 0 0 0 4px rgba(36, 56, 255, 0.14); }
+.claimbox input:focus { outline: none; border-color: var(--bnb-deep); box-shadow: 0 0 0 4px rgba(185, 138, 6, 0.14); }
 .stamp { border-width: 2px; border-radius: 8px; }
 
 /* specimen + explorer frames */
@@ -142,7 +143,7 @@ table.spec tr:last-child td { border-bottom: none; }
 @media (hover: hover) and (pointer: fine) {
   .thumb:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgba(20, 22, 26, 0.4); }
 }
-.thumb.on { border-color: var(--cobalt); box-shadow: 0 0 0 1px var(--cobalt), 0 12px 24px -12px rgba(36, 56, 255, 0.45); }
+.thumb.on { border-color: var(--bnb-deep); box-shadow: 0 0 0 1px var(--bnb-deep), 0 12px 24px -12px rgba(185, 138, 6, 0.45); }
 .explorer .xread { border: 1px solid var(--luxe-hair); border-radius: 18px; background: var(--luxe-paper); box-shadow: var(--luxe-shadow); padding: 22px; }
 .specimen img { border: none; }
 

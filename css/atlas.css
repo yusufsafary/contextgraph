@@ -155,7 +155,7 @@
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
   font-family: "Space Mono", monospace; font-weight: 700; font-size: 14px; letter-spacing: 1px;
-  background: var(--cobalt); color: #fff; border: 3px solid #fff; padding: 13px 20px;
+  background: var(--bnb); color: var(--ink); border: 3px solid var(--ink); padding: 13px 20px;
   box-shadow: 4px 4px 0 rgba(20, 22, 26, 0.85);
   transition: transform 0.2s var(--ease-out);
   -webkit-user-select: none; user-select: none;
@@ -176,19 +176,19 @@
   flex: 1 1 300px; min-width: 0; font-family: "Space Mono", monospace; font-size: 14.5px;
   padding: 12px 14px; border: 3px solid var(--line); background: #fff; color: var(--ink);
 }
-.addrrow input:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 1px; }
+.addrrow input:focus-visible { outline: 3px solid var(--bnb-deep); outline-offset: 1px; }
 .prog {
   font-family: "Space Mono", monospace; font-size: 13px; color: var(--faint);
   margin-top: 12px; min-height: 20px;
 }
 .prog .bar { display: block; height: 8px; border: 2px solid var(--line); margin-top: 8px; background: var(--paper); }
-.prog .bar i { display: block; height: 100%; width: 0%; background: var(--cobalt); transition: width 0.3s var(--ease-out); }
+.prog .bar i { display: block; height: 100%; width: 0%; background: var(--bnb-deep); transition: width 0.3s var(--ease-out); }
 .statgrid { margin-top: 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 3px solid var(--line); background: var(--paper); }
 .statgrid .cell { padding: 16px 18px; border-right: 2px solid var(--line); min-width: 0; }
 .statgrid .cell:last-child { border-right: none; }
 .statgrid .lab { font-family: "Space Mono", monospace; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--faint); }
 .statgrid .val { font-family: "Archivo Black", sans-serif; font-size: clamp(20px, 3.6vw, 32px); margin-top: 5px; overflow-wrap: anywhere; }
-.statgrid .val.hot { color: var(--cobalt); }
+.statgrid .val.hot { color: var(--bnb-deep); }
 @media (max-width: 820px) {
   .statgrid { grid-template-columns: 1fr 1fr; }
   .statgrid .cell:nth-child(2) { border-right: none; }
@@ -199,7 +199,7 @@
 .ranktable td.num { font-family: "Space Mono", monospace; font-weight: 700; text-align: right; white-space: nowrap; }
 .ranktable th.num { text-align: right; }
 .nodelist { font-family: "Space Mono", monospace; font-size: 13.5px; line-height: 2.05; }
-.nodelist .ok { color: var(--cobalt); font-weight: 700; }
+.nodelist .ok { color: var(--bnb-deep); font-weight: 700; }
 .nodelist .burnt { color: var(--burn); }
 .coverage {
   font-family: "Space Mono", monospace; font-size: 12.5px; color: var(--faint);

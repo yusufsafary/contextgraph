@@ -171,7 +171,7 @@
       if (a.y < 0 || a.y > H) a.vy *= -1;
       var dx = a.x - px, dy = a.y - py, d2 = dx * dx + dy * dy;
       if (d2 < 19600) {
-        ctx.strokeStyle = "rgba(36,56,255," + (0.5 * (1 - Math.sqrt(d2) / 140)).toFixed(3) + ")";
+        ctx.strokeStyle = "rgba(185,138,6," + (0.5 * (1 - Math.sqrt(d2) / 140)).toFixed(3) + ")";
         ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(a.x, a.y); ctx.stroke();
       }

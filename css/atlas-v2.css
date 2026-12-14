@@ -1,8 +1,8 @@
 /* Contextgraph atlas v2 · survey layer, 11 Dec 2026.
-   Identity kept: pale atlas paper, square nodes, hairlines, cobalt.
+   Identity kept: pale atlas paper, square nodes, hairlines, BNB gold primary, cobalt accent.
    Motion: transform + opacity only, strong ease-out, hover gated. */
 :root{
-  --v2-ink:#14161a; --v2-paper:#f4efe6; --v2-cobalt:#2438ff;
+  --v2-ink:#14161a; --v2-paper:#f4efe6; --v2-cobalt:#8a6d00;
   --v2-red:#d43d1a; --v2-gold:#f0b90b;
   --v2-ease:cubic-bezier(.23,1,.32,1);
 }
@@ -26,7 +26,7 @@
 /* headings: tighter, cobalt square before section captions */
 h1.display,h2.display{letter-spacing:-.01em;text-wrap:balance}
 .sec-cap{display:flex;align-items:center;gap:10px}
-.sec-cap::before{content:"";width:9px;height:9px;flex:none;background:var(--v2-cobalt)}
+.sec-cap::before{content:"";width:9px;height:9px;flex:none;background:#f0b90b;box-shadow:inset 0 0 0 1px rgba(20,22,26,.35)}
 .sec-cap::after{content:"";height:1px;flex:1;background:rgba(20,22,26,.28)}
 .kicker{display:flex;align-items:center;gap:12px}
 .kicker::after{content:"";height:1px;flex:0 1 120px;background:rgba(20,22,26,.4)}
@@ -74,15 +74,15 @@ section.hero>*:not(.v2-field),main.wrap>section.block:first-of-type>*:not(.v2-fi
 /* live survey dock: UTC clock, seal + claim countdown */
 .v2-dock{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:190;
   background:var(--v2-ink);color:var(--v2-paper);border:1.5px solid var(--v2-ink);
-  box-shadow:5px 5px 0 rgba(36,56,255,.85);padding:10px 12px 9px;max-width:min(320px,calc(100vw - 28px));
+  box-shadow:5px 5px 0 rgba(185,138,6,.85);padding:10px 12px 9px;max-width:min(320px,calc(100vw - 28px));
   font-family:"Space Mono",monospace;transform:translateY(14px);opacity:0;transition:transform .5s var(--v2-ease),opacity .5s var(--v2-ease)}
 .v2-dock.in{transform:none;opacity:1}
 .v2-dock .d-top{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#9aa0aa}
-.v2-dock .d-sq{width:8px;height:8px;background:var(--v2-cobalt);flex:none;animation:v2pulse 1.8s var(--v2-ease) infinite}
+.v2-dock .d-sq{width:8px;height:8px;background:#2438ff;flex:none;animation:v2pulse 1.8s var(--v2-ease) infinite}
 .v2-dock .d-clock{font-size:21px;font-weight:700;letter-spacing:.5px;line-height:1.15;font-variant-numeric:tabular-nums}
 .v2-dock .d-line{font-size:11.5px;line-height:1.55;color:#d8d2c4;font-variant-numeric:tabular-nums}
 .v2-dock .d-line b{color:#fff}
-.v2-dock .d-line .open{color:#8ea0ff;font-weight:700}
+.v2-dock .d-line .open{color:#f0b90b;font-weight:700}
 .v2-dock .d-close{position:absolute;top:2px;right:4px;background:none;border:0;color:#9aa0aa;font-size:15px;cursor:pointer;padding:6px;line-height:1}
 .v2-dock .d-close:active{transform:scale(.9)}
 @media (max-width:640px){
@@ -101,7 +101,7 @@ section.hero>*:not(.v2-field),main.wrap>section.block:first-of-type>*:not(.v2-fi
 @media (max-width:640px){.v2-top{left:auto;right:10px;bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
 
 /* footer mark: cobalt sweep on view */
-footer.site .fmark{background:linear-gradient(100deg,transparent 0,rgba(36,56,255,.16) 45%,transparent 70%);background-size:220% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text;transition:background-position 1.6s var(--v2-ease)}
+footer.site .fmark{background:linear-gradient(100deg,transparent 0,rgba(185,138,6,.16) 45%,transparent 70%);background-size:220% 100%;background-position:120% 0;-webkit-background-clip:text;background-clip:text;transition:background-position 1.6s var(--v2-ease)}
 footer.site.v2-seen .fmark{background-position:-60% 0}
 
 /* specimen thumbs + rungs micro-motion */

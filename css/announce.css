@@ -1,15 +1,15 @@
 /* Contextgraph announcement strip · pool warning, 11 Dec 2026.
-   Ink atlas band, cobalt square nodes, gold warning segment.
+   Ink atlas band, BNB gold square nodes, cobalt kept small.
    Motion is transform + opacity only, smooth linear marquee,
    paused on hover, still under prefers-reduced-motion. */
 .announce{
   position:relative;height:34px;background:var(--ink);color:var(--paper);
-  border-bottom:2px solid var(--cobalt);
+  border-bottom:2px solid var(--bnb);
   font-size:11.5px;letter-spacing:1.6px;
 }
 .announce::after{
   content:"";position:absolute;top:0;bottom:0;left:0;width:180px;pointer-events:none;
-  background:linear-gradient(100deg,transparent,rgba(36,56,255,.34),transparent);
+  background:linear-gradient(100deg,transparent,rgba(185,138,6,.34),transparent);
   transform:translateX(-200px);
   animation:asheen 7s cubic-bezier(.4,0,.2,1) infinite;
 }
@@ -18,7 +18,7 @@
 .announce:hover .atrack,.announce:hover::after{animation-play-state:paused}
 .announce .atxt{padding:0 18px 0 10px}
 .announce .atxt .hl{color:#f0b90b;font-weight:700}
-.announce .sq{width:8px;height:8px;background:var(--cobalt);animation:asq 1.8s cubic-bezier(.23,1,.32,1) infinite}
+.announce .sq{width:8px;height:8px;background:var(--bnb);animation:asq 1.8s cubic-bezier(.23,1,.32,1) infinite}
 .announce .sq.gold{background:#f0b90b}
 @keyframes asq{0%,100%{opacity:1;transform:scale(1) rotate(0deg)}50%{opacity:.45;transform:scale(.7) rotate(45deg)}}
 @media(max-width:560px){

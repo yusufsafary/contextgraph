@@ -345,7 +345,7 @@ function plateLoop(ts) {
         const x = pts[seg - 1].x + (pts[seg].x - pts[seg - 1].x) * f;
         const y = pts[seg - 1].y + (pts[seg].y - pts[seg - 1].y) * f;
         const r = 5.5 * (1 - k / 18);
-        ctx.fillStyle = `rgba(36,56,255,${0.95 * (1 - k / 16)})`;
+        ctx.fillStyle = `rgba(185,138,6,${0.95 * (1 - k / 16)})`;
         ctx.fillRect(x - r, y - r, r * 2, r * 2);
         if (k === 0) { ctx.fillStyle = "#f4efe6"; ctx.fillRect(x - 2, y - 2, 4, 4); }
       }
@@ -368,7 +368,7 @@ function plateLoop(ts) {
   // hover highlight
   if (plateHover >= 0 && pts[plateHover]) {
     const p = pts[plateHover];
-    ctx.strokeStyle = "#2438ff";
+    ctx.strokeStyle = "#b98a06";
     ctx.lineWidth = 2.6;
     if (plateHover > 0) { ctx.beginPath(); ctx.moveTo(pts[plateHover - 1].x, pts[plateHover - 1].y); ctx.lineTo(p.x, p.y); ctx.stroke(); }
     if (p.near >= 0) { ctx.beginPath(); ctx.moveTo(pts[p.near].x, pts[p.near].y); ctx.lineTo(p.x, p.y); ctx.stroke(); }
