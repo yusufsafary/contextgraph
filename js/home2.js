@@ -168,13 +168,13 @@
     if (cls) li.className = cls;
     li.innerHTML = html;
     ul.insertBefore(li, ul.firstChild);
-    while (ul.children.length > 8) ul.removeChild(ul.lastChild);
+    while (ul.children.length > 5) ul.removeChild(ul.lastChild);
   }
   function seedFeed(total, graph) {
     var ul = $("feed-list");
     if (!ul) return;
     ul.innerHTML = "";
-    var from = Math.max(1, total - 5);
+    var from = Math.max(1, total - 4);
     for (var id = total; id >= from; id--) {
       var li = document.createElement("li");
       li.innerHTML = "<span>Node #" + FX.fmt(id) + " joined Graph Nº " + graph + "</span><span class='fg'>on chain</span>";
