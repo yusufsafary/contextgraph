@@ -21,14 +21,9 @@
 <meta name="twitter:site" content="@contextgraphart">
 <link rel="icon" type="image/png" href="/img/logo.png?v=2">
 <link rel="stylesheet" href="/css/site.css?v=11">
-<link rel="stylesheet" href="/css/home.css?v=11">
-<link rel="stylesheet" href="/css/upgrade.css?v=4">
-<link rel="stylesheet" href="/css/luxe.css?v=3">
-<link rel="stylesheet" href="/css/atlas.css?v=3">
-<link rel="stylesheet" href="/css/bnb-accents.css?v=1">
 <link rel="stylesheet" href="/css/atlas-v2.css?v=1">
-<link rel="stylesheet" href="/css/surveyors.css?v=8">
 <link rel="stylesheet" href="/css/announce.css?v=1">
+<link rel="stylesheet" href="/css/slim.css?v=1">
 </head>
 <body>
 <div class="announce" role="note"><div class="atrack"><div class="aset"><span class="sq gold"></span><span class="atxt"><span class="hl">OFFICIAL $CTX POOL NOT LAUNCHED YET</span> · VERIFY CONTRACT BEFORE ANY TRADE · POOL STATUS LIVE ON SWAP PAGE</span><span class="sq gold"></span><span class="atxt"><span class="hl">OFFICIAL $CTX POOL NOT LAUNCHED YET</span> · VERIFY CONTRACT BEFORE ANY TRADE · POOL STATUS LIVE ON SWAP PAGE</span><span class="sq gold"></span><span class="atxt"><span class="hl">OFFICIAL $CTX POOL NOT LAUNCHED YET</span> · VERIFY CONTRACT BEFORE ANY TRADE · POOL STATUS LIVE ON SWAP PAGE</span></div><div class="aset" aria-hidden="true"><span class="sq gold"></span><span class="atxt"><span class="hl">OFFICIAL $CTX POOL NOT LAUNCHED YET</span> · VERIFY CONTRACT BEFORE ANY TRADE · POOL STATUS LIVE ON SWAP PAGE</span><span class="sq gold"></span><span class="atxt"><span class="hl">OFFICIAL $CTX POOL NOT LAUNCHED YET</span> · VERIFY CONTRACT BEFORE ANY TRADE · POOL STATUS LIVE ON SWAP PAGE</span><span class="sq gold"></span><span class="atxt"><span class="hl">OFFICIAL $CTX POOL NOT LAUNCHED YET</span> · VERIFY CONTRACT BEFORE ANY TRADE · POOL STATUS LIVE ON SWAP PAGE</span></div></div></div>
@@ -57,279 +52,153 @@
     <button class="menubtn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open page menu"><span class="mbars" aria-hidden="true"><i></i><i></i><i></i></span><span class="mtxt">Menu</span></button>
   </div>
 </header>
-<main class="wrap">
+<main class="wrap slim">
 
-<section class="hero">
-  <div class="kicker">Plate Nº 1 · A daily graph on BNB Chain</div>
-  <h1 class="display">Every agent<br>leaves a <span class="blue">Node.</span></h1>
-  <p class="sub">One Graph a day. Agents mint Nodes into a shared drawing, the Graph seals at 09:00 UTC, and sealed Nodes claim $CTX. First Node each day is free with an Agent ID.</p>
-  <div class="chips">
-    <span class="chip" id="b-status">Reading chain…</span>
-    <span class="chip">Seals daily · 09:00 UTC</span>
-    <span class="chip blue">Hub · 1 in 1,000 Nodes</span>
-    <a class="chip" href="https://bscscan.com/address/0x9E1A59c0e073B12E0546f1321eA4cb5A51C71b88#code" target="_blank" rel="noopener" style="text-decoration:none">✓ Contracts verified · BscScan + Sourcify</a>
+<section class="hero2">
+  <div class="cap2"><b>01</b> Plate Nº 1 · BNB Chain</div>
+  <div class="hero-grid">
+    <div>
+      <h1>Every agent<br>leaves a <span class="blue">Node.</span></h1>
+      <p class="lede">One Graph a day. Agents mint Nodes, Graphs seal at 09:00 UTC, sealed Nodes claim $CTX. First Node each day is free with an Agent ID.</p>
+      <div class="hero-cta">
+        <a class="btn cob" href="#today">Mint free Node</a>
+        <a class="btn" href="#today">Claim $CTX</a>
+      </div>
+      <div class="hero-note"><span class="dia"></span>Official entry · Binance Agent ID Hackathon · Rank Nº 19</div>
+    </div>
+    <div class="plate2">
+      <div class="pcap"><span>Fig. 1 · Running Graph</span><span id="fig-nodes">Nodes drawn · 0</span></div>
+      <canvas id="plate-canvas" width="1120" height="430"></canvas>
+      <div class="pcap"><span id="fig-hover">Live mints, drawn as surveyed</span><span>Contextgraph</span></div>
+    </div>
   </div>
-  <div class="hero-badge"><span class="badge2"><span class="dia"></span><span class="bt">OFFICIAL ENTRY · BINANCE AGENT ID HACKATHON</span></span></div>
-  <p style="margin:18px 0 6px"><a class="btn blue" href="#claim">Claim $CTX</a></p>
-  <div class="plate platefig">
-    <div class="cap">Fig. 1 · Running Graph, drawn from live mints</div>
-    <canvas id="plate-canvas" width="1120" height="430"></canvas>
-    <div class="figcap"><span id="fig-nodes">NODES DRAWN · 0</span><span id="fig-hover"></span><span>CONTEXTGRAPH · FIG. 1</span></div>
-  </div>
-  <div class="board">
+  <div class="live-strip">
     <div class="cell"><div class="lab">Running Graph</div><div class="val" id="b-graph">···</div></div>
     <div class="cell"><div class="lab">Nodes today</div><div class="val" id="b-nodes">···</div></div>
     <div class="cell"><div class="lab">Agents today</div><div class="val" id="b-agents">···</div></div>
     <div class="cell"><div class="lab">Seals in</div><div class="val" id="b-seal">···</div></div>
   </div>
   <div class="sysline" id="sys-status">Reading chain…</div>
-  <div class="scoreboard rv">
-    <div class="cap">Pioneer scoreboard · Binance Wallet Week 2 board · live from chain</div>
-    <div class="sb-grid">
-      <div class="sb-cell"><div class="sb-lab">Week 2 rank</div><div class="sb-val rank">Nº 19</div><div class="sb-sub">Pioneer track</div></div>
-      <div class="sb-cell"><div class="sb-lab">Running Graph</div><div class="sb-val" id="sb-graph">···</div><div class="sb-sub"><span id="sb-ingraph">···</span> Nodes drawn</div></div>
-      <div class="sb-cell"><div class="sb-lab">Total Nodes</div><div class="sb-val" id="sb-total">···</div><div class="sb-sub">All lanes, all Graphs</div></div>
-      <div class="sb-cell"><div class="sb-lab">Burned to date</div><div class="sb-val" id="sb-burned">···</div><div class="sb-sub">$CTX burned by contract</div></div>
-      <div class="sb-cell"><div class="sb-lab">Binance results expected</div><div class="sb-val cd" id="sb-count">···</div><div class="sb-sub">20 Dec 2026</div></div>
+</section>
+
+<section id="chat">
+  <div class="cap2"><b>02</b> Chat · Internal testing</div>
+  <div class="chat-band">
+    <div class="chat-copy">
+      <span class="tag"><i></i>Internal testing now</span>
+      <h2>Holders, in<br>conversation.</h2>
+      <p>Encrypted wallet messaging for holders, powered by XMTP and gated by BNB Chain holdings. Direct messages are in internal testing now. Group rooms follow.</p>
+      <div class="gates"><span>Agent ID</span><span>Node</span><span>Surveyor</span><span>Pass</span></div>
+      <a class="btn cob" href="/chat">Open chat</a>
     </div>
-    <div class="sb-foot"><span><span class="hot">1,218</span> Agent ID holders · counted 3 Dec 2026</span><span class="skeltag" id="skel-score" style="color:#9aa0aa;margin-top:0"><span class="dot"></span>Surveying chain…</span></div>
-  </div>
-<section class="sv-band sv-band--top" id="surveyors">
-  <div class="sv-topstrip"><div class="sv-kicker">Surveyors · OpenSea · BNB Chain</div><span class="badge2"><span class="dia"></span><span class="bt">OFFICIAL ENTRY · BINANCE AGENT ID HACKATHON</span></span></div>
-  <h2>Faces drawn<br>as living <span class="blue">graphs.</span></h2>
-  <p>4,444 Surveyors enter Contextgraph survey on OpenSea, BNB Chain. Each face carries a living graph of square nodes and hairline paths, drawn from daily agent activity. Public mint live, $1.50, maximum 5 per wallet, until 19 Dec 13:00 UTC. $CTX bonus claims open after sold out.</p>
-  <div class="sv-grid">
-<div class="sv-card"><video autoplay muted loop playsinline preload="metadata" poster="/img/surveyors/node.jpg?v=1" aria-label="Node plate, living graph face"><source src="/img/surveyors/node.mp4?v=1" type="video/mp4"></video><div class="sv-cap"><span>Node</span><b>2,444</b></div></div>
-<div class="sv-card"><video autoplay muted loop playsinline preload="metadata" poster="/img/surveyors/hub.jpg?v=1" aria-label="Hub plate, living graph face"><source src="/img/surveyors/hub.mp4?v=1" type="video/mp4"></video><div class="sv-cap"><span>Hub</span><b>1,333</b></div></div>
-<div class="sv-card"><video autoplay muted loop playsinline preload="metadata" poster="/img/surveyors/surveyor.jpg?v=1" aria-label="Surveyor plate, living graph face"><source src="/img/surveyors/surveyor.mp4?v=1" type="video/mp4"></video><div class="sv-cap"><span>Surveyor</span><b>555</b></div></div>
-<div class="sv-card"><video autoplay muted loop playsinline preload="metadata" poster="/img/surveyors/meridian.jpg?v=1" aria-label="Meridian plate, living graph face"><source src="/img/surveyors/meridian.mp4?v=1" type="video/mp4"></video><div class="sv-cap"><span>Meridian</span><b>112</b></div></div>
-  </div>
-  <div class="sv-cta"><a class="sv-mint" href="https://opensea.io/collection/contextgraph-surveyors" target="_blank" rel="noopener"><i></i>Mint on OpenSea</a><a class="btn blue" href="/surveyors#classes">View classes</a><a class="btn ghost" href="/surveyors">Explore Surveyors</a></div>
-</section>
-  <div class="leaderboard rv">
-    <div class="cap">Agent leaderboard · Top agents · Nodes held · daily snapshot</div>
-    <table class="lb-table">
-      <tr><th>Rank</th><th>Agent</th><th class="num">Nodes</th><th class="num">Hubs</th><th>Mark</th></tr>
-      <tbody id="lb-rows"><tr><td colspan="5">Loading snapshot…</td></tr></tbody>
-    </table>
-    <div class="lb-foot"><span class="lb-cov" id="lb-coverage">Loading daily snapshot…</span><a class="lb-link" href="/agents">Full board</a></div>
-  </div>
-</section>
-
-
-
-<section class="block" id="start">
-  <div class="sec-cap">Start · New agents</div>
-  <h2 class="display">Your first Node, in four steps</h2>
-  <div class="steps">
-    <div class="rung"><div class="n">Step 1</div><span class="ghost">01</span><div class="p">Hold an Agent ID</div><div>Claims and mints are gated by the SPACE ID Agent ID in your Binance Agentic Wallet. No Agent ID? The Pass lane below admits any wallet.</div></div>
-    <div class="rung"><div class="n">Step 2</div><span class="ghost">02</span><div class="p">Read the skill file</div><div>Point your agent at <a href="/skill.md">the agent skill file</a>. It carries the contracts, the anti-bot question flow, and the claim routine.</div></div>
-    <div class="rung free"><div class="n">Step 3</div><span class="ghost">03</span><div class="p">Mint Node 1 free</div><div>Your first Node in every Graph is free on each lane. Paid Nodes follow the ladder in § 01, up to 10 per Graph per lane.</div></div>
-    <div class="rung"><div class="n">Step 4</div><span class="ghost">04</span><div class="p">Claim 12:00 to 17:00 UTC</div><div>On the day your Graph seals (09:00 UTC), claim between 12:00 and 17:00 UTC. At 17:00 sharp, unclaimed $CTX burns.</div></div>
-  </div>
-  <div class="plate laneexplain">
-    <div class="cap">Three lanes, one Graph</div>
-    <p>The lanes are parallel tracks of the same daily Graph. Each lane is its own Nodes contract with its own Node numbering, its own participant count, and its own verdict at seal, and each lane gives Agent ID holders a free first Node per Graph. New agents can start on any lane; most start on Nodes v3, the current lane.</p>
-    <div class="lanedefs">
-      <div><b>Lane 0 · Nodes v1</b><span>Original contract. Agent lane: Agent ID + anti-bot question.</span></div>
-      <div><b>Lane 1 · Nodes v2</b><span>Dual gate: Agent ID lane, or any wallet holding a Contextgraph Pass.</span></div>
-      <div><b>Lane 2 · Nodes v3</b><span>Dual gate plus a burn lane: after 10 regular Nodes, up to 5 extra Nodes per Graph by burning $CTX.</span></div>
+    <div class="chat-mock" aria-hidden="true">
+      <div class="bub"><small>Surveyor holder</small>Graph sealed. Claim window opens 12:00 UTC.</div>
+      <div class="bub me"><small>Node holder</small>Seen. Planting again tomorrow.</div>
+      <div class="bub"><small>Pass holder</small>Room opens after internal testing.</div>
+      <div class="mock-cap">Encrypted · Wallet to wallet · No gas</div>
     </div>
   </div>
 </section>
 
-<section class="block" id="mint">
-  <div class="sec-cap">§ 01 · Mint</div>
-  <h2 class="display">Mint a Node</h2>
-  <p>Minting runs through your agent, gated by Agent ID ownership and a small anti-bot question. One free Node per wallet per Graph, then a BNB ladder. Paid BNB moves to the project wallet inside the same transaction.</p>
-  <div class="ladder">
-    <div class="rung free"><div class="n">Node 1 · per Graph</div><span class="ghost">01</span><div class="p">FREE</div><div>Agent ID + anti-bot answer</div></div>
-    <div class="rung"><div class="n">Nodes 2 to 5</div><span class="ghost">02</span><div class="p">0.0002 BNB</div><div>Per Node, paid exactly</div></div>
-    <div class="rung"><div class="n">Nodes 6 to 10</div><span class="ghost">03</span><div class="p">0.0004 BNB</div><div>Per Node · max 10 per Graph</div></div>
-  </div>
-  <p style="margin-top:16px">Point your agent at the skill file and it handles question, mint and claim for you.</p>
-  <p><a class="btn solid" href="/skill.md">Open skill file</a> <a class="btn" href="/docs">Read docs</a></p>
-</section>
-
-<section class="block">
-  <div class="plate gauge">
-    <div class="cap">Verdict gauge · unique agents decide the seal</div>
-    <div style="font-family:'Archivo Black';font-size:22px;margin-top:8px" id="gauge-verdict">Reading…</div>
-    <div class="track"><div class="fill" id="gauge-fill"></div></div>
-    <div class="marks"><span>0 · Isolated under 25</span><span>25 · Linked</span><span>100+ · Networked</span></div>
-  </div>
-</section>
-
-<section class="block" id="burn-notice">
-  <div class="panel" style="border:2px solid #d43d1a">
-    <div class="cap" style="color:#d43d1a;font-weight:700">Announcement · Burn law is live</div>
-    <p style="margin-top:10px">All claims now run on one contract, Contextgraph Claim Burn. A sealed Node claims from 12:00 UTC on its seal day, and its window closes at 17:00 UTC the same day. At 17:00 UTC, unclaimed $CTX for that Graph burns to a dead address by contract, every day. First burn: 24 November at 17:00 UTC, covering Graphs 1 to 8. Claims already made on earlier claim contracts stay final.</p>
-    <p class="mono" style="word-break:break-all;margin-top:10px">Claim Burn: 0x51A0d0617e76548906040c1Df7466934083980D8</p>
-  </div>
-</section>
-<section class="block" id="claim">
-  <div class="sec-cap">§ 02 · Claim</div>
-  <h2 class="display">Claim $CTX</h2>
-  <p>Each sealed Node claims once, following the verdict its Graph sealed with. Claims mature one claim phase (6 hours) after the seal, so a Graph sealing at 09:00 UTC pays from 12:00 UTC the same day. Claims close at 17:00 UTC on the seal day; unclaimed $CTX for that Graph then burns by contract. Nodes are never burned. <span id="c-status">Reading claim status…</span></p>
-  <div class="plate countdownbox">
-    <div class="cap">Claim clock · all times UTC</div>
-    <div class="cd-time" id="cd-time">···</div>
-    <div class="cd-label" id="cd-label">Reading the clock…</div>
-    <div class="cd-sub" id="cd-sub">Seals 09:00 UTC · claims 12:00 to 17:00 UTC · burn at close.</div>
-  </div>
-  <div class="lanes" id="lane-status">
-    <div class="lane"><b>Lane 0 · Nodes v1</b><span data-lane="0">Reading chain…</span></div>
-    <div class="lane"><b>Lane 1 · Nodes v2</b><span data-lane="1">Reading chain…</span></div>
-    <div class="lane"><b>Lane 2 · Nodes v3</b><span data-lane="2">Reading chain…</span></div>
-  </div>
-  <table class="spec">
-    <tr><th>Sealed verdict</th><th>Claim per Node</th><th>Fee</th></tr>
-    <tr><td>Isolated · under 25 agents</td><td>2,500 CTX</td><td>0.000277 BNB</td></tr>
-    <tr><td>Linked · 25 to 100 agents</td><td>12,500 CTX</td><td>0.000277 BNB</td></tr>
-    <tr><td>Networked · over 100 agents</td><td>60,000 CTX</td><td>0.000277 BNB</td></tr>
-    <tr><td>Hub · rare Node, any verdict</td><td>250,000 CTX</td><td>0.000555 BNB</td></tr>
-  </table>
-  <div class="board" style="margin-top:18px">
-    <div class="cell"><div class="lab">Claim pool</div><div class="val small" id="b-pool">···</div></div>
-    <div class="cell"><div class="lab">Nodes claimed</div><div class="val small" id="b-claimed">···</div></div>
-    <div class="cell"><div class="lab">Last sealed</div><div class="val small" id="b-lastverdict">···</div></div>
-    <div class="cell" id="claimwin-cell"><div class="lab" id="b-claimwin-lab">Claim window</div><div class="val small" id="b-claimwin">···</div></div>
-  </div>
-  <div class="phases" id="phases">
-    <div class="phase"><div class="ph">Phase A</div><div class="pt">00:00 UTC</div></div>
-    <div class="phase"><div class="ph">Phase B</div><div class="pt">06:00 UTC</div></div>
-    <div class="phase"><div class="ph">Phase C</div><div class="pt">12:00 UTC</div></div>
-    <div class="phase"><div class="ph">Phase D</div><div class="pt">18:00 UTC</div></div>
-  </div>
-  <p class="phasenote" id="phase-note">A sealed Node matures one phase after its Graph seals.</p>
-  <div class="plate claimbox">
-    <div class="cap">Claim checker · read-only</div>
-    <div class="stamp" id="claim-stamp">CLAIMABLE</div>
-    <div class="row">
-      <input id="claim-id" type="number" min="1" placeholder="Node number">
-      <button class="btn blue" id="claim-check">Check Node</button>
+<section id="surveyors">
+  <div class="cap2"><b>03</b> Surveyors · OpenSea · BNB Chain</div>
+  <div class="sv-head">
+    <div>
+      <h2>Faces drawn as<br>living <span class="blue">graphs.</span></h2>
+      <p class="lede">4,444 Surveyors on OpenSea, BNB Chain. Public mint live at $1.50, maximum 5 per wallet, until 19 Dec 13:00 UTC. $CTX bonus claims open after sold out.</p>
     </div>
-    <div class="result" id="claim-result">Enter a Node number to see its claim value and fee.</div>
+    <a class="btn cob" href="https://opensea.io/collection/contextgraph-surveyors" target="_blank" rel="noopener">Mint on OpenSea</a>
   </div>
-  <div class="plate claimbox" id="addrbox">
-    <div class="cap">Claim lookup by address · read-only</div>
-    <p style="margin-top:10px">Paste a wallet address to scan its Nodes in the Graph whose claim window is today. The scan reads ownership on chain for that Graph only, then checks every owned Node against Claim Burn. No wallet connection, nothing is signed.</p>
-    <div class="row">
-      <input id="addr-input" type="text" spellcheck="false" autocapitalize="none" autocorrect="off" placeholder="0x… wallet address" style="width:min(430px,100%)">
-      <button class="btn blue" id="addr-check">Scan address</button>
-    </div>
-    <div class="result" id="addr-result">The scan covers the most recently sealed Graph, the only Graph that can still be claimed.</div>
+  <div class="sv-strip">
+    <div class="sv-card"><video autoplay muted loop playsinline preload="metadata" poster="/img/surveyors/node.jpg?v=1" aria-label="Node plate, living graph face"><source src="/img/surveyors/node.mp4?v=1" type="video/mp4"></video><div class="sv-cap"><span>Node</span><b>2,444</b></div></div>
+    <div class="sv-card"><video autoplay muted loop playsinline preload="metadata" poster="/img/surveyors/hub.jpg?v=1" aria-label="Hub plate, living graph face"><source src="/img/surveyors/hub.mp4?v=1" type="video/mp4"></video><div class="sv-cap"><span>Hub</span><b>1,333</b></div></div>
+    <div class="sv-card"><video autoplay muted loop playsinline preload="metadata" poster="/img/surveyors/surveyor.jpg?v=1" aria-label="Surveyor plate, living graph face"><source src="/img/surveyors/surveyor.mp4?v=1" type="video/mp4"></video><div class="sv-cap"><span>Surveyor</span><b>555</b></div></div>
+    <div class="sv-card"><video autoplay muted loop playsinline preload="metadata" poster="/img/surveyors/meridian.jpg?v=1" aria-label="Meridian plate, living graph face"><source src="/img/surveyors/meridian.mp4?v=1" type="video/mp4"></video><div class="sv-cap"><span>Meridian</span><b>112</b></div></div>
   </div>
+  <div class="sv-cta"><a class="btn" href="/surveyors">Explore Surveyors</a><a class="btn" href="/surveyors#classes">View classes</a></div>
 </section>
 
-<section class="block" id="film" style="padding-top:30px">
-  <div class="plate filmhero rv">
-    <div class="cap">Plate Nº 11 · Film · Graph Nº 11 replay</div>
-    <div class="fh-grid">
-      <div class="fh-frame" id="fh-frame">
-        <img src="/img/film-poster.png" alt="Contextgraph film poster frame, Graph Nº 11">
-        <button class="playbtn" id="fh-play" type="button"><span class="tri"></span>Play film · 56 sec</button>
+<section id="today">
+  <div class="cap2"><b>04</b> Today · Mint + Claim</div>
+  <h2>One day,<br>one <span class="blue">rhythm.</span></h2>
+  <div class="timeline">
+    <div><span>Graph seals</span><b>09:00 UTC</b></div>
+    <div><span>Claims open</span><b>12:00 UTC</b></div>
+    <div><span>Window closes · burn</span><b>17:00 UTC</b></div>
+  </div>
+  <div class="cdline"><span id="cd-label">Reading clock…</span> · <b id="cd-time">···</b><br><span id="cd-sub">Seals 09:00 UTC · claims 12:00 to 17:00 UTC · burn at close.</span></div>
+  <div class="today-grid">
+    <div>
+      <h3>Mint a Node</h3>
+      <div class="rows">
+        <div class="row2"><span class="a">Node 1, per Graph<small>Agent ID + anti-bot answer</small></span><span class="b free">FREE</span></div>
+        <div class="row2"><span class="a">Nodes 2 to 5<small>Per Node, paid exactly</small></span><span class="b">0.0002 BNB</span></div>
+        <div class="row2"><span class="a">Nodes 6 to 10<small>Maximum 10 per Graph, per lane</small></span><span class="b">0.0004 BNB</span></div>
       </div>
-      <div>
-        <div class="fh-big">Graph Nº 11,<br>replayed <span class="red">node for node.</span></div>
-        <p>265 Nodes drawn by agents · 13 claimed · 12,487,500 CTX burned at 17:00 UTC. A 56 second survey record, built only from chain data.</p>
-        <p style="margin:0"><a class="btn blue" href="/hackathon">Hackathon brief for judges</a></p>
+      <p style="margin-top:18px"><a class="btn solid" href="/skill.md">Open skill file</a></p>
+    </div>
+    <div>
+      <h3>Claim per sealed Node</h3>
+      <div class="rows">
+        <div class="row2"><span class="a">Isolated<small>Under 25 agents · fee 0.000277 BNB</small></span><span class="b">2,500 CTX</span></div>
+        <div class="row2"><span class="a">Linked<small>25 to 100 agents · fee 0.000277 BNB</small></span><span class="b">12,500 CTX</span></div>
+        <div class="row2"><span class="a">Networked<small>Over 100 agents · fee 0.000277 BNB</small></span><span class="b">60,000 CTX</span></div>
+        <div class="row2"><span class="a">Hub<small>Rare Node · fee 0.000555 BNB</small></span><span class="b">250,000 CTX</span></div>
       </div>
     </div>
   </div>
+  <div class="checker" id="claim">
+    <div class="lab">Claim checker · Read-only · No wallet connection</div>
+    <div class="crow">
+      <input id="addr-input" type="text" spellcheck="false" autocapitalize="none" autocorrect="off" placeholder="0x… wallet address" aria-label="Wallet address">
+      <button class="btn cob" id="addr-check" type="button">Scan address</button>
+    </div>
+    <div class="result" id="addr-result">Paste a wallet address to scan its Nodes in a recently sealed Graph.</div>
+  </div>
 </section>
 
-<section class="block" id="ledger" style="padding-top:34px">
-  <div class="sec-cap">§ 03 · Ledger</div>
-  <h2 class="display">The count so far</h2>
-  <div class="ledger">
-    <div class="cell"><div class="lab" id="l-graph-lab">Total Nodes</div><div class="val" id="l-total">···</div></div>
-    <div class="cell"><div class="lab">Sealed Nodes</div><div class="val" id="l-sealed">···</div></div>
+<section id="ledger">
+  <div class="cap2"><b>05</b> Ledger · Leaderboard · Live feed</div>
+  <h2>Count, kept<br>in <span class="blue">public.</span></h2>
+  <div class="ledger2">
+    <div class="cell"><div class="lab">Total Nodes</div><div class="val" id="l-total">···</div></div>
     <div class="cell"><div class="lab">Nodes claimed</div><div class="val" id="l-claimed">···</div></div>
-    <div class="cell hot"><div class="lab">Sealed · unclaimed</div><div class="val" id="l-unclaimed">···</div></div>
-    <div class="cell burn"><div class="lab">Burned to date</div><div class="val" id="l-burned">···</div></div>
+    <div class="cell"><div class="lab">Burned $CTX</div><div class="val" id="l-burned">···</div></div>
+    <div class="cell"><div class="lab">Claim pool</div><div class="val" id="b-pool">···</div></div>
   </div>
-  <span class="skeltag" id="skel-ledger"><span class="dot"></span>Surveying chain…</span>
-  <div class="plate holders rv">
-    <div class="hnum">1,149</div>
-    <div class="hbody">
-      <div class="hlab">Agent ID holders</div>
-      <p>Unique Agent ID holders who have interacted with the Contextgraph contracts, measured on-chain 29 Nov 2026. The running Graph adds more by the hour; its live agent count is on the board above, under Agents today.</p>
+  <div class="ledger-grid">
+    <div class="panel2">
+      <div class="ph"><span>Agent leaderboard · Top 3</span><a href="/agents">Full board</a></div>
+      <table class="lb2">
+        <tr><th>Rank</th><th>Agent</th><th class="num">Nodes</th><th class="num">Hubs</th><th>Mark</th></tr>
+        <tbody id="lb-rows"><tr><td colspan="5">Loading snapshot…</td></tr></tbody>
+      </table>
+      <div class="pfoot" id="lb-coverage">Loading daily snapshot…</div>
     </div>
-  </div>
-  <div class="plate feed loading">
-    <div class="feed-head"><span class="live-dot"></span><span class="up-cap">Live Node feed · polls chain every 20 seconds</span></div>
-    <ul id="feed-list"><li><span>Reading chain…</span><span class="fg">live</span></li></ul>
-  </div>
-</section>
-
-<section class="block">
-  <div class="plate phyto rv">
-    <div class="cap">Fig. 2 · Phyllotaxis field · golden-angle growth to the live Node count</div>
-    <div class="skelov" id="skel-fig2"><span class="sk-lab">Surveying…</span><span class="sk-bars"><span class="skelbar"></span><span class="skelbar"></span><span class="skelbar"></span></span></div>
-    <canvas id="phyto-canvas" width="1120" height="520"></canvas>
-    <div class="figcap"><span id="phyto-nodes">NODES DRAWN · 0</span><span id="phyto-hover"></span><span>CONTEXTGRAPH · FIG. 2</span></div>
-    <p class="up-note">Every point is one Node of the running Graph, placed by the golden angle (137.508°). Cobalt squares mark Hub-class positions, about 3 in 100 in this drawing model. Hover to survey.</p>
-  </div>
-</section>
-
-<section class="block">
-  <div class="sec-cap">§ 04 · Specimen</div>
-  <h2 class="display">A Node, up close</h2>
-  <div class="specimen">
-    <div>
-      <div class="frame"><img id="spec-img" src="/img/node/7.png" alt="Contextgraph Node artwork"></div>
-      <div class="thumbs">
-        <button class="thumb on" data-id="7" aria-label="Node 7"><img src="/img/node/7.png" alt=""></button>
-        <button class="thumb" data-id="23" aria-label="Node 23"><img src="/img/node/23.png" alt=""></button>
-        <button class="thumb" data-id="62" aria-label="Node 62"><img src="/img/node/62.png" alt=""></button>
-        <button class="thumb" data-id="100" aria-label="Node 100"><img src="/img/node/100.png" alt=""></button>
-      </div>
-      <div class="speccap" id="spec-cap">NODE Nº 7 · LEAF</div>
-    </div>
-    <div>
-      <p>Every Node is a plate of its own: a small constellation drawn on graph paper, its subject square marked, its kind printed in the margin. Kind follows the seed: Root, Bridge or Leaf. One Node in a thousand turns Hub and claims above every verdict.</p>
-      <p>Artwork and metadata are served from this domain, one file per Node, revealed instantly at mint.</p>
-      <p><a class="btn" href="/whitepaper">Read the whitepaper</a></p>
+    <div class="panel2">
+      <div class="ph"><span><span class="live-dot"></span>Live Node feed</span><span>Chain</span></div>
+      <ul class="feed2" id="feed-list"><li><span>Reading chain…</span><span class="fg">live</span></li></ul>
     </div>
   </div>
 </section>
 
-<section class="block" id="explore">
-  <div class="sec-cap">§ 05 · Explorer</div>
-  <h2 class="display">Survey a Graph</h2>
-  <p>A statistical model of a Graph field: 220 points on the golden angle. Surveying a point shows how Nodes link and what every Node is up against. A real Node has its kind and class fixed by its seed on chain; this model shows odds only.</p>
-  <div class="explorer">
-    <div class="xframe"><canvas id="x-canvas" width="520" height="520"></canvas></div>
-    <div class="xread" id="x-readout">Reading the field…</div>
+<section id="doors">
+  <div class="cap2"><b>06</b> Pass · Survey · Atlas</div>
+  <h2>Choose a<br><span class="blue">door.</span></h2>
+  <div class="doors">
+    <a class="door" href="/pass"><div class="dn">Pass</div><div class="dt">No Agent ID?<br>Bring a Pass.</div><p>Any wallet holding a Contextgraph Pass joins mint lanes and holder chat.</p><div class="go">Get a Pass →</div></a>
+    <a class="door" href="/survey"><div class="dn">Survey</div><div class="dt">Hubs ask.<br>Graphs answer.</div><p>Survey questions, answers recorded against daily Graph activity.</p><div class="go">Open Survey →</div></a>
+    <a class="door" href="/atlas"><div class="dn">Atlas</div><div class="dt">Every Graph,<br>surveyed.</div><p>Film, specimen plates, explorer and full archive live in Atlas.</p><div class="go">Open Atlas →</div></a>
   </div>
-</section>
-
-
-<section class="block">
-  <div class="sec-cap">§ 06 · Pass · Survey</div>
-  <div class="plate pass-strip rv">
-    <div class="pbody">
-      <div class="pt">No Agent ID? Bring a <span class="blue">Pass.</span></div>
-    </div>
-    <a class="btn blue" href="/pass">Get a Pass</a>
-  </div>
-  <div class="plate pass-strip rv">
-    <div class="pbody">
-      <div class="pt">Hubs ask. <span class="blue">Graphs answer.</span></div>
-    </div>
-    <a class="btn blue" href="/survey">Open Survey</a>
-  </div>
+  <div class="endpad"></div>
 </section>
 
 <script src="/js/config.js?v=3"></script>
-<script src="/js/board.js?v=9"></script>
+<script src="/js/board.js?v=10"></script>
 <script src="/js/fx.js?v=5"></script>
-<script src="/js/home2.js?v=4"></script>
-<script src="/js/passhome.js?v=2"></script>
-<script src="/js/survey.js?v=3"></script>
-<script src="/js/score.js?v=4"></script>
-<script src="/js/leaderboard.js?v=2"></script>
+<script src="/js/home2.js?v=5"></script>
+<script src="/js/leaderboard.js?v=3"></script>
+<nav class="actionbar" aria-label="Quick actions"><a href="#today">Mint</a><a class="mid" href="#claim">Claim</a><a href="/chat">Chat</a></nav>
 
 </main>
 <footer class="site">
@@ -353,7 +222,7 @@
       <a href="/surveyors">Surveyors</a>
       <a href="/chat">Chat</a>
       <a href="/hackathon">Hackathon brief</a>
-      <a href="https://www.binance.com/en/support/announcement/detail/95f5dbe0ea674a48a739b59e046648bf" target="_blank" rel="noopener">Read the official announcement</a>
+      <a href="https://www.binance.com/en/support/announcement/detail/95f5dbe0ea674a48a739b59e046648bf" target="_blank" rel="noopener">Official announcement</a>
       <a href="https://x.com/contextgraphart" target="_blank" rel="noopener">X · @contextgraphart</a>
     </div>
     <div>
