@@ -1,29 +1,29 @@
 {
- "generatedAt": 1797466686,
- "totalNodes": 9724,
- "totalOwners": 2647,
+ "generatedAt": 1797553761,
+ "totalNodes": 9805,
+ "totalOwners": 2648,
  "topAgents": [
   {
    "address": "0x31fe678ea6a7404eacc0b3ea663b29fdd52bab77",
-   "nodes": 70,
+   "nodes": 73,
    "hubs": 2,
    "triLane": true
   },
   {
    "address": "0x6b18c654d9ec9343f1a38e2a6680baaf1e42bde6",
-   "nodes": 70,
+   "nodes": 73,
    "hubs": 2,
    "triLane": true
   },
   {
    "address": "0x78f5093745aaa4f71b30e4d87a16e63e51a25ef4",
-   "nodes": 70,
+   "nodes": 73,
    "hubs": 3,
    "triLane": true
   },
   {
    "address": "0x82ba364ec532b69d83033e78763b1c57d8ba7071",
-   "nodes": 54,
+   "nodes": 56,
    "hubs": 1,
    "triLane": false
   },
@@ -32,6 +32,12 @@
    "nodes": 52,
    "hubs": 2,
    "triLane": false
+  },
+  {
+   "address": "0x0635c3252c229541cb7fb5101fa53ab4e39bf597",
+   "nodes": 47,
+   "hubs": 2,
+   "triLane": true
   },
   {
    "address": "0xa68af832cc44579d7446ee21f4ab1b1690257cf7",
@@ -46,20 +52,14 @@
    "triLane": false
   },
   {
-   "address": "0x0635c3252c229541cb7fb5101fa53ab4e39bf597",
-   "nodes": 44,
-   "hubs": 2,
-   "triLane": true
-  },
-  {
    "address": "0x6e5786f958126835b8ffd6c5b1d69d82d2cf127d",
-   "nodes": 42,
+   "nodes": 45,
    "hubs": 0,
    "triLane": true
   },
   {
    "address": "0x43eaaa3f1d0f6b4c9ea6dc4ba93d0d95341c5806",
-   "nodes": 41,
+   "nodes": 43,
    "hubs": 1,
    "triLane": false
   },
@@ -101,44 +101,44 @@
   },
   {
    "address": "0x4db2c2288812de1992d6bc983d51549d6e91ef76",
-   "nodes": 31,
+   "nodes": 32,
    "hubs": 0,
    "triLane": false
   },
   {
    "address": "0x4ffdb6dfe02e86c0e97e36e2104717abd46d56b7",
-   "nodes": 31,
+   "nodes": 32,
    "hubs": 1,
    "triLane": false
   },
   {
-   "address": "0x7cfaa8d55fdc852713c4e5080500582083c4f8e1",
-   "nodes": 31,
-   "hubs": 0,
+   "address": "0x88e6370782c7839f9d7599aa91ce45266c79cd9d",
+   "nodes": 32,
+   "hubs": 2,
    "triLane": false
   },
   {
-   "address": "0x7ef43e61dba1e36349786b32e4bf199cc5b191c8",
+   "address": "0x08e1309b0a4ad2dc5b9717168ceaccdc97192527",
    "nodes": 31,
-   "hubs": 0,
+   "hubs": 1,
    "triLane": false
   }
  ],
  "triLane": [
   {
    "address": "0x31fe678ea6a7404eacc0b3ea663b29fdd52bab77",
-   "graphs": 20,
-   "nodes": 70
+   "graphs": 21,
+   "nodes": 73
   },
   {
    "address": "0x6b18c654d9ec9343f1a38e2a6680baaf1e42bde6",
-   "graphs": 20,
-   "nodes": 70
+   "graphs": 21,
+   "nodes": 73
   },
   {
    "address": "0x78f5093745aaa4f71b30e4d87a16e63e51a25ef4",
-   "graphs": 20,
-   "nodes": 70
+   "graphs": 21,
+   "nodes": 73
   },
   {
    "address": "0x90a55b663170557b73fafab572a46d7e0230df18",
@@ -171,6 +171,11 @@
    "nodes": 21
   },
   {
+   "address": "0x0635c3252c229541cb7fb5101fa53ab4e39bf597",
+   "graphs": 6,
+   "nodes": 47
+  },
+  {
    "address": "0xe91db726be71d62a44a8d300bfdef55dc5104c43",
    "graphs": 6,
    "nodes": 27
@@ -196,19 +201,14 @@
    "nodes": 18
   },
   {
-   "address": "0x0635c3252c229541cb7fb5101fa53ab4e39bf597",
+   "address": "0x6e5786f958126835b8ffd6c5b1d69d82d2cf127d",
    "graphs": 5,
-   "nodes": 44
+   "nodes": 45
   },
   {
    "address": "0x9cb87807c0eb07ae2f2376e8bb4a2d92cdb366b9",
    "graphs": 5,
    "nodes": 35
-  },
-  {
-   "address": "0x6e5786f958126835b8ffd6c5b1d69d82d2cf127d",
-   "graphs": 4,
-   "nodes": 42
   },
   {
    "address": "0x22cf64eeca070727a29f40e18e4b62bd2c7afb8f",
@@ -381,6 +381,11 @@
    "nodes": 3
   },
   {
+   "address": "0x60a3f90d83db209ec97688bdb2fb95f924d305e4",
+   "graphs": 1,
+   "nodes": 3
+  },
+  {
    "address": "0x719d249bc493af107e90c33f3cb8150c39f22c4a",
    "graphs": 1,
    "nodes": 3
@@ -425,7 +430,7 @@
   {
    "address": "0x78f5093745aaa4f71b30e4d87a16e63e51a25ef4",
    "hubs": 3,
-   "nodes": 70
+   "nodes": 73
   },
   {
    "address": "0x75b576320816522a0728f7a962becf5ab5dcda26",
@@ -435,7 +440,7 @@
   {
    "address": "0x90727b028430c7c31bbf1d19efe17f2f586f308b",
    "hubs": 3,
-   "nodes": 28
+   "nodes": 29
   },
   {
    "address": "0x30430f4c51d84d064f7d03ce074b156aec720a66",
@@ -470,12 +475,12 @@
   {
    "address": "0x31fe678ea6a7404eacc0b3ea663b29fdd52bab77",
    "hubs": 2,
-   "nodes": 70
+   "nodes": 73
   },
   {
    "address": "0x6b18c654d9ec9343f1a38e2a6680baaf1e42bde6",
    "hubs": 2,
-   "nodes": 70
+   "nodes": 73
   },
   {
    "address": "0x11583defb8ddaa9d58624a470890b450ebc59ad3",
@@ -483,14 +488,14 @@
    "nodes": 52
   },
   {
+   "address": "0x0635c3252c229541cb7fb5101fa53ab4e39bf597",
+   "hubs": 2,
+   "nodes": 47
+  },
+  {
    "address": "0xa68af832cc44579d7446ee21f4ab1b1690257cf7",
    "hubs": 2,
    "nodes": 46
-  },
-  {
-   "address": "0x0635c3252c229541cb7fb5101fa53ab4e39bf597",
-   "hubs": 2,
-   "nodes": 44
   },
   {
    "address": "0x90a55b663170557b73fafab572a46d7e0230df18",
@@ -500,12 +505,12 @@
   {
    "address": "0x88e6370782c7839f9d7599aa91ce45266c79cd9d",
    "hubs": 2,
-   "nodes": 31
+   "nodes": 32
   },
   {
    "address": "0xc0b5b66f6da15a8a7ebe163be18049aa38c0333c",
    "hubs": 2,
-   "nodes": 26
+   "nodes": 27
   }
  ],
  "guides": []
