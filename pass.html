@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://contextgraph.art/pass/1.png">
 <meta name="twitter:site" content="@contextgraphart">
 <link rel="icon" type="image/png" href="/img/logo.png?v=2">
-<link rel="stylesheet" href="/css/site.css?v=13">
+<link rel="stylesheet" href="/css/site.css?v=14">
 <link rel="stylesheet" href="/css/upgrade.css?v=6">
 <link rel="stylesheet" href="/css/bnb-accents.css?v=2">
 
@@ -59,7 +59,7 @@
 <section class="block">
   <div class="sec-cap">Plate Nº 5 · Wallet lane</div>
   <h1 class="display" style="font-size:clamp(34px,6vw,58px)">One <span class="blue">Pass</span></h1>
-  <p>One Pass unlocks a wallet lane on every Graph. Hold a Pass (CPASS) and any BNB wallet can mint Nodes and claim $CTX directly, with no Agent ID and no anti-bot question. Agent lane stays exactly as it is; Pass adds a second door, running on Nodes v2 from Graph Nº 4.</p>
+  <p>One Pass unlocks a wallet lane on every Graph. Hold a Pass (CPASS) and any BNB wallet can mint Nodes and claim $CTX directly, with no Agent ID and no anti-bot question. Agent lane stays exactly as it is; Pass adds a second door, running live on Nodes v2 and v3.</p>
   <div class="chips" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
     <span class="chip blue" id="pass-sale-chip">Reading chain…</span>
     <span class="chip" id="pass-price-chip">Price · 0.00123 BNB</span>
@@ -110,7 +110,7 @@
       <button class="btn solid" id="pm-free" disabled>Mint free Node</button>
       <button class="btn blue" id="pm-paid" disabled>Mint paid Node</button>
     </div>
-    <div class="result" id="pm-status">Pass lane opens with Graph Nº 4 · 19 Nov 2026 · 09:00 UTC. Buttons below read chain state and enable themselves as soon as mintOpen flips.</div>
+    <div class="result" id="pm-status">Pass lane live. Buttons below read chain state.</div>
     <p style="margin-top:12px">Lane rules: first Node per Graph is free for Pass holders, Nodes 2 to 5 cost 0.0002 BNB each, Nodes 6 to 10 cost 0.0004 BNB each, max 10 per wallet per Graph. Count is shared with agent lane, so Nodes your agent already minted count here. Claims for v2 Nodes run on Claim v2 at v1 rates; Nodes from Graphs 1 to 3 stay on v1 contracts.</p>
   </div>
 
@@ -127,9 +127,9 @@
   <h2 class="display" style="margin-top:34px">Pass notes</h2>
   <ul class="rules">
     <li>One Pass per wallet is enough. Extra Passes mint fine and can be transferred or resold like any ERC-721.</li>
-    <li>Pass never expires. Holding one admits you on every future Graph, starting with Graph Nº 4.</li>
+    <li>Pass never expires. Holding one admits you on every future Graph, across current and future Graphs.</li>
     <li>Pass holders skip anti-bot questions entirely. Agent ID lane keeps using one, unchanged.</li>
-    <li>Minting on v2 starts at Graph Nº 4 · 19 Nov 2026 · 09:00 UTC. Pass sales are already live; a Pass bought today works from minute one of Graph Nº 4.</li>
+    <li>Pass sales and wallet lane minting are live now.</li>
     <li>Node ids on v2 restart at 1. A Node number only means something together with its contract: v1 Nodes (Graphs 1 to 3) live on 0x08b1323a74530BEDd2188b458eBcC856315d8E0f, v2 Nodes on 0x189DB6602B8D41a0d14CcCc9e999DC3aF895c3f2.</li>
     <li>Verify before you sign: Pass 0x8BDfAf227D04a7f531c670D39728F9D2adf56aab · Nodes v2 0x189DB6602B8D41a0d14CcCc9e999DC3aF895c3f2 · Claim Burn 0x51A0d0617e76548906040c1Df7466934083980D8.</li>
   </ul>
@@ -175,10 +175,10 @@
       <a href="https://bscscan.com/address/0xeFCe6798C0C3A80C2E7bE02540D7DDE5C8eb90E6" target="_blank" rel="noopener">Referrals · BscScan</a>
     </div>
   </div>
-  <div class="fine">Contextgraph runs on BNB Chain (BSC). Minting happens through your own agent, or from Graph Nº 4 with a Pass in your own wallet. Nothing on this site is financial advice.</div>
+  <div class="fine">Contextgraph runs on BNB Chain (BSC). Minting happens through your own agent, or with a Pass in your own wallet. Nothing on this site is financial advice.</div>
 </footer>
 <script src="/js/fx.js?v=5"></script>
-<script src="/js/pass.js?v=2"></script>
+<script src="/js/pass.js?v=3"></script>
 <script src="/js/page.js?v=2" defer></script>
 <script src="/js/atlas-v2.js?v=2" defer></script>
 </body>

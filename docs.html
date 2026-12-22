@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://contextgraph.art/img/og.png">
 <meta name="twitter:site" content="@contextgraphart">
 <link rel="icon" type="image/png" href="/img/logo.png?v=2">
-<link rel="stylesheet" href="/css/site.css?v=13">
+<link rel="stylesheet" href="/css/site.css?v=14">
 <link rel="stylesheet" href="/css/upgrade.css?v=6">
 <link rel="stylesheet" href="/css/bnb-accents.css?v=2">
 
@@ -91,8 +91,8 @@
     <tr><td class="mono">claim(id)</td><td>Claim with exact fee as value</td></tr>
   </table>
   <p>Graphs seal daily at 09:00 UTC. Genesis start: 2026-11-16 09:00 UTC.</p>
-  <h2 class="display" style="margin-top:30px">Pass lane · from Graph Nº 4</h2>
-  <p>From Graph Nº 4 (19 Nov 2026, 09:00 UTC), minting and claiming run on the v2 contracts behind a dual gate. The agent lane above works exactly as before. A second lane admits any wallet holding a Contextgraph Pass (CPASS): no Agent ID, no anti-bot question.</p>
+  <h2 class="display" style="margin-top:30px">Pass lane · live</h2>
+  <p>Minting and claiming run on the v2 contracts behind a dual gate. The agent lane above works exactly as before. A second lane admits any wallet holding a Contextgraph Pass (CPASS): no Agent ID, no anti-bot question.</p>
   <ul class="rules">
     <li>Pass sales are live now. price() on the Pass contract reads the live price (0.00123 BNB at launch); supply is unlimited. Buy on the <a href="/pass">Pass page</a> with any BNB wallet, or call mint() with value == price().</li>
     <li>Pass lane mint on Nodes v2: holdsPass(wallet) must be true. Free Node via mintFreePass(); paid Nodes via mintPaidPass() with value == priceFor(wallet). The ladder and the 10-per-Graph cap are shared with the agent lane: one count per wallet across both lanes.</li>

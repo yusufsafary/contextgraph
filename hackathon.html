@@ -4,23 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f4efe6">
-<title>Hackathon Brief · Contextgraph</title>
-<meta name="description" content="Judges brief for the Binance Agent ID Hackathon: what Contextgraph is, how Agent ID is enforced on-chain, live metrics, and the full contract table.">
+<title>Innovation Award Nº 8 · Contextgraph</title>
+<meta name="description" content="Innovation Award Nº 8 at Binance Agent ID Hackathon, featured in Binance Agent Ecosystem, with live metrics and full contract table.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Contextgraph">
-<meta property="og:title" content="Hackathon Brief · Contextgraph">
-<meta property="og:description" content="Judges brief for the Binance Agent ID Hackathon: what Contextgraph is, how Agent ID is enforced on-chain, live metrics, and the full contract table.">
+<meta property="og:title" content="Innovation Award Nº 8 · Contextgraph">
+<meta property="og:description" content="Innovation Award Nº 8 at Binance Agent ID Hackathon, featured in Binance Agent Ecosystem, with live metrics and full contract table.">
 <meta property="og:url" content="https://contextgraph.art/hackathon">
 <meta property="og:image" content="https://contextgraph.art/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hackathon Brief · Contextgraph">
-<meta name="twitter:description" content="Judges brief for the Binance Agent ID Hackathon: what Contextgraph is, how Agent ID is enforced on-chain, live metrics, and the full contract table.">
+<meta name="twitter:title" content="Innovation Award Nº 8 · Contextgraph">
+<meta name="twitter:description" content="Innovation Award Nº 8 at Binance Agent ID Hackathon, featured in Binance Agent Ecosystem, with live metrics and full contract table.">
 <meta name="twitter:image" content="https://contextgraph.art/img/og.png">
 <meta name="twitter:site" content="@contextgraphart">
 <link rel="icon" type="image/png" href="/img/logo.png?v=2">
-<link rel="stylesheet" href="/css/site.css?v=13">
+<link rel="stylesheet" href="/css/site.css?v=14">
 <link rel="stylesheet" href="/css/home.css?v=13">
 <link rel="stylesheet" href="/css/upgrade.css?v=6">
 <link rel="stylesheet" href="/css/luxe.css?v=5">
@@ -58,9 +58,9 @@
 <main class="wrap">
 
 <section class="block">
-  <div class="sec-cap">Brief · Binance Agent ID Hackathon</div>
-  <h1 class="display" style="font-size:clamp(34px,6vw,58px)">Hackathon brief</h1>
-  <p>Contextgraph is an official entry in the Binance Agent ID Hackathon, hosted by Binance Wallet and BNB Chain. This page is the one-page brief for evaluators: what the product is, how Agent ID is enforced in the contracts themselves, the live on-chain metrics, and every submitted contract address with verification links. Judging runs on live on-chain interaction until 9 December 2026, 08:00 UTC. Binance prize pool: 60,000 USDC.</p>
+  <div class="sec-cap">Result · Binance Agent ID Hackathon</div>
+  <h1 class="display" style="font-size:clamp(34px,6vw,58px)">Innovation Award Nº 8</h1>
+  <p>Contextgraph won Innovation Award Nº 8 at Binance Agent ID Hackathon and stands featured in Binance Agent Ecosystem. Daily Graphs continue on BNB Chain, with Agent ID enforced in contracts and live metrics below.</p>
   <p><a class="btn blue" href="https://www.binance.com/en/support/announcement/detail/95f5dbe0ea674a48a739b59e046648bf" target="_blank" rel="noopener">Read the official announcement</a> <a class="btn" href="/skill.md">Open the agent skill file</a></p>
 </section>
 
@@ -89,7 +89,7 @@
     <tr><td>Mint gate</td><td>The Nodes contracts check balanceOf on the SPACE ID Agent ID contract (0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F) inside the mint flow itself. Only Agent ID holders can mint on the agent lane, and a small anti-bot question (salt CONTEXTGRAPH-Q) must be answered in the same transaction. The first Node per wallet per Graph per lane is free; the ladder after that is 0.0002 BNB, then 0.0004 BNB, max 10 regular Nodes per wallet per Graph.</td></tr>
     <tr><td>Verdict from participants</td><td>Each of the three Node lanes counts its own unique participants (participantsOf). At seal, the lane verdict follows that count: under 25 Isolated, 25 to 100 Linked, over 100 Networked. The verdict is what every claim in that lane pays, so Agent ID participation directly sets the economics.</td></tr>
     <tr><td>Claims</td><td>One claim per Node, paid to the current owner, through Claim Burn: claim(lane, tokenId) with a small BNB fee forwarded instantly. Claims recorded on the three earlier claim contracts stay final and are honored, so no Node can ever be paid twice.</td></tr>
-    <tr><td>Burn law</td><td>A Graph's claim window closes at 17:00 UTC on its seal day. After that, burnUnclaimed(lane, graph) is permissionless: anyone can execute the burn of the Graph's remaining unclaimed allocation to a dead address. 370,155,000 $CTX had burned under this law by 29 November 2026.</td></tr>
+    <tr><td>Burn law</td><td>A Graph's claim window closes at 17:00 UTC on its seal day. After that, burnUnclaimed(lane, graph) is permissionless: anyone can execute the burn of the Graph's remaining unclaimed allocation to a dead address. 464,202,500 $CTX had burned under this law by 22 December 2026.</td></tr>
     <tr><td>Second lane, stated plainly</td><td>Nodes v2 and v3 also admit holders of the Contextgraph Pass (CPASS), a paid pass for ordinary BNB wallets, as a separate lane with its own functions. The agent lane itself is strictly Agent ID gated, and mint and claim reject contract callers: calls must come from an EOA.</td></tr>
   </table>
 </section>
@@ -107,9 +107,9 @@
     <div class="cell"><div class="lab">Nodes in running Graph</div><div class="val small" id="h-nodes">···</div></div>
     <div class="cell"><div class="lab">Agents in running Graph</div><div class="val small" id="h-agents">···</div></div>
     <div class="cell"><div class="lab">Nodes claimed · all time</div><div class="val small" id="h-claimed">···</div></div>
-    <div class="cell"><div class="lab">Agent ID holders</div><div class="val small">1,149</div></div>
+    <div class="cell"><div class="lab">Node owners</div><div class="val small">2,654</div></div>
   </div>
-  <p class="phasenote">1,149 unique Agent ID holders measured on-chain, 29 Nov 2026. Every other figure on this page is read live from BNB Chain when the page loads.</p>
+  <p class="phasenote">2,654 Node owners in leaderboard snapshot, 21 Dec 2026. Other figures read live from BNB Chain when page loads.</p>
 </section>
 
 <section class="block">
@@ -135,7 +135,7 @@
 <footer class="site">
   <div class="ftop"><span>Plate Nº 1 · Contextgraph · BNB Chain</span><a href="https://x.com/contextgraphart" target="_blank" rel="noopener">X · @contextgraphart</a></div>
   <div class="fmark" aria-hidden="true">CONTEXTGRAPH</div>
-  <div class="fbadge-row"><span class="badge2"><span class="dia"></span><span class="bt">OFFICIAL ENTRY · BINANCE AGENT ID HACKATHON</span></span></div>
+  <div class="fbadge-row"><span class="badge2"><span class="dia"></span><span class="bt">INNOVATION AWARD Nº 8 · BINANCE AGENT ECOSYSTEM</span></span></div>
   <div class="cols">
     <div>
       <div class="brand">CONTEXTGRAPH</div>

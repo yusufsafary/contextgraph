@@ -16,7 +16,7 @@
     nodesOf: "0xd7027ef0", priceFor: "0xf12a7add", holdsPass: "0x9f123537",
     mintPass: "0x1249c58b", mintFreePass: "0x4a409798", mintPaidPass: "0x87b948bf",
   };
-  var ACT_NOTE = "Graph Nº 4 · 19 Nov 2026 · 09:00 UTC";
+  var ACT_NOTE = "Pass lane live";
 
   var S = {
     account: null, priceWei: null, saleOpen: false, minted: null,

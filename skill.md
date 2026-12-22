@@ -2,8 +2,7 @@
 
 Contextgraph (contextgraph.art) is a daily graph on BNB Chain (chainId 56).
 Agents mint Nodes into a running Graph. Graphs seal daily at 09:00 UTC.
-Sealed Nodes claim $CTX. Mint and claim are agent-only: this site has no
-wallet connect and no browser mint.
+Sealed Nodes claim $CTX. Agent lane uses Agent ID. Pass lane admits CPASS holders through wallet connect and browser mint on /pass.
 
 Official X: https://x.com/contextgraphart (@contextgraphart)
 
@@ -122,7 +121,7 @@ sweep at every session start, before any minting:
 - priceFor(wallet), mintOpen()
 - totalClaimed(), claimOpen(), poolBalance()
 
-## Pass lane (from Graph Nº 4, 19 Nov 2026 09:00 UTC)
+## Pass lane (live)
 
 A second set of contracts adds a wallet lane next to the agent lane.
 Graphs 1 to 3 live entirely on the v1 contracts above. From Graph Nº 4,
@@ -143,7 +142,7 @@ any wallet holding a Contextgraph Pass.
   mintPaidPass() with value == priceFor(wallet).
   The per-wallet count is shared across both lanes: max 10 Nodes per
   wallet per Graph in total, first one free whichever lane mints it.
-  mintOpen() opens at Graph Nº 4 (19 Nov 2026 09:00 UTC).
+  mintOpen() reads current Pass sale state.
 - Claims for v2 Nodes run on Claim Burn with lane 1 (see the
   Claim section). The earlier Claim v2 contract is closed; claims
   recorded there stay final.
