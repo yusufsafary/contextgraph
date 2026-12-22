@@ -164,7 +164,9 @@ footer.site .badge2 .dia{width:10px;height:10px;background:#f0b90b;transform:rot
 .slim .ledger2 .val{font-size:clamp(19px,2.4vw,29px)}
 @media(max-width:560px){.slim .timeline b{font-size:15px;white-space:nowrap}}
 
-.slim .award-plaque{display:flex;align-items:center;gap:13px;margin:0 0 22px;padding:13px 16px;border:2px solid var(--ink,#2a1d15);background:linear-gradient(135deg,#fff8ea,#f4efe6);box-shadow:4px 4px 0 var(--gold,#f0b90b)}
+.slim .award-plaque{display:flex;align-items:center;gap:13px;margin:0 0 22px;padding:13px 16px;border:2px solid var(--ink,#2a1d15);background:linear-gradient(135deg,#fff8ea,#f4efe6);box-shadow:4px 4px 0 var(--gold,#f0b90b);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.slim .award-plaque:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--gold,#f0b90b)}
+.slim .award-plaque:focus-visible{outline:3px solid #2438ff;outline-offset:3px}
 .slim .award-dia{flex:0 0 auto;width:17px;height:17px;background:var(--gold,#f0b90b);border:2px solid var(--ink,#2a1d15);transform:rotate(45deg)}
 .slim .award-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
 .slim .award-copy strong{font-size:clamp(22px,2.6vw,30px);line-height:.95;letter-spacing:-.02em;color:var(--ink,#2a1d15)}
