@@ -249,34 +249,27 @@ let plateRunning = false;
 
 function genPoints(count, graph) {
   const cv = $("plate-canvas");
-  const W = cv.width, H = cv.height;
-  let state = BigInt(graph * 1000003 + 77);
-  const rnd = () => {
-    state = (state * 6364136223846793005n + 1442695040888963407n) % (1n << 64n);
-    return Number(state >> 32n) / 4294967296;
-  };
-  const n = Math.min(count, 240);
+  const W = cv.width, H = cv.height, cx = W/2, cy = H/2;
+  const n = Math.max(0, Math.min(count, 260));
   const pts = [];
-  let guard = 0;
-  while (pts.length < n && guard++ < 6000) {
-    const x = 30 + rnd() * (W - 60), y = 26 + rnd() * (H - 52);
-    if (pts.every((p) => (p.x - x) ** 2 + (p.y - y) ** 2 > 34 ** 2))
-      pts.push({ x, y, hub: (pts.length * 2654435761) % 1000 >= 970 });
-  }
-  // nearest-neighbour link per node (besides predecessor)
-  pts.forEach((p, i) => {
-    p.near = -1;
-    if (i === 0) return;
-    let bd = 1e12;
-    for (let j = 0; j < i; j++) {
-      const dd = (pts[j].x - p.x) ** 2 + (pts[j].y - p.y) ** 2;
-      if (dd < bd) { bd = dd; p.near = j; }
+  const rings = 7, R = Math.min(W,H)*0.44;
+  const weights = [0.04,0.08,0.12,0.16,0.19,0.20,0.21];
+  let placed = 0;
+  for (let r=0;r<rings && placed<n;r++){
+    const want = r===rings-1 ? n-placed : Math.max(1, Math.round(n*weights[r]));
+    const take = Math.min(want, n-placed);
+    const rad = R*(0.16+0.84*r/(rings-1));
+    const off = (graph*0.618 + r*0.37) % (Math.PI*2);
+    for (let i=0;i<take;i++){
+      const a = off + (i/take)*Math.PI*2 + Math.sin(i*12.9898+graph)*0.012;
+      pts.push({x:cx+Math.cos(a)*rad, y:cy+Math.sin(a)*rad, hub:(pts.length*2654435761)%1000>=965, ring:r, ang:a});
+      placed++;
     }
-  });
-  const cum = [0];
-  for (let i = 1; i < pts.length; i++)
-    cum.push(cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
-  return { pts, cum, total: cum[cum.length - 1] || 0 };
+  }
+  pts.forEach((p,i)=>{ p.near = i>0 ? i-1 : -1; });
+  const cum=[0];
+  for(let i=1;i<pts.length;i++) cum.push(cum[i-1]+Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y));
+  return {pts,cum,total:cum[cum.length-1]||0,cx,cy,R,rings};
 }
 
 function plateShow(count, graph) {
@@ -312,13 +305,21 @@ function plateLoop(ts) {
     ctx.fillText("AWAITING FIRST NODE · GRAPH OPENS SOON", W / 2, H / 2);
     ctx.textAlign = "left";
   }
+  if (plate.R) {
+    ctx.strokeStyle="rgba(20,22,26,.16)"; ctx.lineWidth=1;
+    for(let r=0;r<plate.rings;r++){ctx.beginPath();ctx.arc(plate.cx,plate.cy,plate.R*(0.16+0.84*r/(plate.rings-1)),0,Math.PI*2);ctx.stroke();}
+    ctx.strokeStyle="#2438ff"; ctx.lineWidth=5;
+    ctx.beginPath(); ctx.arc(plate.cx,plate.cy,plate.R,Math.PI*0.08,Math.PI*0.46); ctx.stroke();
+    ctx.fillStyle="#14161a"; ctx.fillRect(plate.cx-13,plate.cy-13,26,26);
+    ctx.fillStyle="#f0b90b"; ctx.fillRect(plate.cx-6,plate.cy-6,12,12);
+  }
   const age = (p) => Math.max(0, Math.min(1, (now - p.birth) / 280));
   // edges
   pts.forEach((p, i) => {
     if (i === 0) return;
     const a = Math.min(age(p), age(pts[i - 1]));
     if (a <= 0) return;
-    ctx.strokeStyle = `rgba(20,22,26,${0.85 * a})`;
+    ctx.strokeStyle = `rgba(20,22,26,${0.45 * a})`;
     ctx.lineWidth = 1.6;
     ctx.beginPath(); ctx.moveTo(pts[i - 1].x, pts[i - 1].y); ctx.lineTo(p.x, p.y); ctx.stroke();
     if (p.near >= 0 && p.near !== i - 1) {
@@ -357,7 +358,7 @@ function plateLoop(ts) {
     if (a <= 0) return;
     const ease = 1 - Math.pow(1 - a, 3);
     const breathe = p.hub && !REDUCED ? 1.7 * Math.sin(ts / 420 + i * 1.7) : 0;
-    const r = (p.hub ? 9 : 6) * ease + (p.hub ? breathe * ease : 0);
+    const r = (p.hub ? 13 : 9) * ease + (p.hub ? breathe * ease : 0);
     if (r <= 0.4) return;
     ctx.fillStyle = p.hub ? "#2438ff" : "#f4efe6";
     ctx.strokeStyle = p.hub ? "#2438ff" : "#14161a";
@@ -633,6 +634,7 @@ async function showSpecimen(id, btn) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  if ($("plate-canvas")) plateShow(52, 36);
   refresh();
   setInterval(refresh, 30000);
   const btn = $("claim-check");
