@@ -180,3 +180,31 @@ footer.site .badge2 .dia{width:10px;height:10px;background:#f0b90b;transform:rot
 .slim .explore-strip a:active{transform:scale(.97)}
 @media(hover:hover){.slim .explore-strip a:hover{background:var(--ink);color:var(--paper);text-decoration:none}}
 @media(max-width:860px){.slim .explore-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.slim .explore-strip a{padding:14px 4px}.slim .explore-strip a:nth-child(4){border-left:0}.slim .explore-strip a:nth-child(n+4){border-top:1px solid var(--line)}}
+
+/* studio max 2026-12-22: circular atlas plate, dark live strip, proof row */
+.slim .hero-grid{gap:48px}
+.slim .plate2{box-shadow:10px 10px 0 #2438ff,20px 20px 0 rgba(240,185,11,.85);background:radial-gradient(circle at 50% 42%,#fffdf6,#f4efe6 68%)}
+.slim .plate2 canvas{height:auto;aspect-ratio:1}
+.slim .proof-row{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-family:"Space Mono",monospace;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--mut)}
+.slim .proof-row b{font-family:"Archivo Black",sans-serif;font-size:17px;letter-spacing:0;color:var(--ink)}
+.slim .live-strip{background:var(--ink);color:var(--paper);margin-top:44px}
+.slim .live-strip .lab{color:#b9bdc6}
+.slim .live-strip .cell+.cell{border-left-color:rgba(244,239,230,.25)}
+.slim .live-strip .cell:nth-child(4) .val{color:var(--gold)}
+.slim .timeline{background:var(--ink);color:var(--paper)}
+.slim .timeline span{color:#b9bdc6}
+.slim .timeline div+div{border-left-color:rgba(244,239,230,.25)}
+.slim .checker{box-shadow:6px 6px 0 var(--gold)}
+.slim .ledger2{background:#fffdf6}
+.slim .explore-strip a{padding:17px 8px}
+@media(max-width:860px){
+ .slim .hero-grid{gap:30px}
+ .slim .plate2{box-shadow:6px 6px 0 #2438ff,12px 12px 0 rgba(240,185,11,.85);margin-right:12px}
+ .slim .live-strip{margin-top:36px}
+ .slim .live-strip .cell:nth-child(n+3){border-top-color:rgba(244,239,230,.25)}
+ .slim .proof-row{gap:8px 16px}
+}
+.slim .hero-grid>*{min-width:0}
+.slim .plate2{max-width:100%;overflow:hidden}
+.slim .plate2 canvas{max-width:100%}
+.slim .lede{overflow-wrap:break-word}
