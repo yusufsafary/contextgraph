@@ -163,3 +163,10 @@ footer.site .badge2{display:inline-flex;align-items:center;gap:10px;border:1px s
 footer.site .badge2 .dia{width:10px;height:10px;background:#f0b90b;transform:rotate(45deg);flex:none}
 .slim .ledger2 .val{font-size:clamp(19px,2.4vw,29px)}
 @media(max-width:560px){.slim .timeline b{font-size:15px;white-space:nowrap}}
+
+.slim .award-plaque{display:flex;align-items:center;gap:16px;margin:0 0 26px;padding:18px 20px;border:2px solid var(--ink,#2a1d15);background:linear-gradient(135deg,#fff8ea,#f4efe6);box-shadow:6px 6px 0 var(--gold,#f0b90b)}
+.slim .award-dia{flex:0 0 auto;width:26px;height:26px;background:var(--gold,#f0b90b);border:2px solid var(--ink,#2a1d15);transform:rotate(45deg)}
+.slim .award-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.slim .award-copy strong{font-size:clamp(28px,4.2vw,44px);line-height:.95;letter-spacing:-.02em;color:var(--ink,#2a1d15)}
+.slim .award-copy small{font-family:"Space Mono",monospace;font-size:12px;line-height:1.45;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+@media(max-width:560px){.slim .award-plaque{gap:13px;padding:15px 16px;margin-bottom:22px;box-shadow:4px 4px 0 var(--gold,#f0b90b)}.slim .award-dia{width:20px;height:20px}.slim .award-copy strong{font-size:30px}.slim .award-copy small{font-size:10.5px}}
