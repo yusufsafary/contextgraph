@@ -1,23 +1,23 @@
 {
- "generatedAt": 1798071456,
- "totalNodes": 10269,
- "totalOwners": 2665,
+ "generatedAt": 1798157834,
+ "totalNodes": 10344,
+ "totalOwners": 2666,
  "topAgents": [
   {
    "address": "0x31fe678ea6a7404eacc0b3ea663b29fdd52bab77",
-   "nodes": 91,
+   "nodes": 94,
    "hubs": 2,
    "triLane": true
   },
   {
    "address": "0x6b18c654d9ec9343f1a38e2a6680baaf1e42bde6",
-   "nodes": 91,
+   "nodes": 94,
    "hubs": 4,
    "triLane": true
   },
   {
    "address": "0x78f5093745aaa4f71b30e4d87a16e63e51a25ef4",
-   "nodes": 91,
+   "nodes": 94,
    "hubs": 4,
    "triLane": true
   },
@@ -29,13 +29,13 @@
   },
   {
    "address": "0x0635c3252c229541cb7fb5101fa53ab4e39bf597",
-   "nodes": 58,
+   "nodes": 59,
    "hubs": 2,
    "triLane": true
   },
   {
    "address": "0x6e5786f958126835b8ffd6c5b1d69d82d2cf127d",
-   "nodes": 56,
+   "nodes": 57,
    "hubs": 0,
    "triLane": true
   },
@@ -65,13 +65,13 @@
   },
   {
    "address": "0x75b576320816522a0728f7a962becf5ab5dcda26",
-   "nodes": 44,
+   "nodes": 45,
    "hubs": 3,
    "triLane": false
   },
   {
    "address": "0xc10b7abdf297e0aeb890c8652dc190232138f978",
-   "nodes": 42,
+   "nodes": 44,
    "hubs": 2,
    "triLane": false
   },
@@ -83,43 +83,43 @@
   },
   {
    "address": "0x4db2c2288812de1992d6bc983d51549d6e91ef76",
-   "nodes": 38,
+   "nodes": 39,
    "hubs": 0,
    "triLane": false
   },
   {
    "address": "0x08e1309b0a4ad2dc5b9717168ceaccdc97192527",
-   "nodes": 37,
+   "nodes": 38,
    "hubs": 1,
    "triLane": false
   },
   {
    "address": "0x7c87f1a9e539dc79e1354121a64b8cf31d04cb4e",
-   "nodes": 37,
+   "nodes": 38,
    "hubs": 1,
    "triLane": false
   },
   {
    "address": "0xa20f7876332cb4eed3dd2b8401eca8ade1446b0d",
-   "nodes": 37,
+   "nodes": 38,
    "hubs": 1,
    "triLane": false
   },
   {
    "address": "0xb0c47a5fc7a18e800cd491fcefd126f131ae8c33",
-   "nodes": 37,
-   "hubs": 1,
+   "nodes": 38,
+   "hubs": 2,
    "triLane": false
   },
   {
    "address": "0xf1c911368c87b9eea625dbe563758da89396f4f1",
-   "nodes": 37,
+   "nodes": 38,
    "hubs": 0,
    "triLane": false
   },
   {
    "address": "0x5d3f9ae12aa15895d8f81a81c54f02f0eab58448",
-   "nodes": 36,
+   "nodes": 37,
    "hubs": 0,
    "triLane": false
   }
@@ -127,18 +127,18 @@
  "triLane": [
   {
    "address": "0x31fe678ea6a7404eacc0b3ea663b29fdd52bab77",
-   "graphs": 27,
-   "nodes": 91
+   "graphs": 28,
+   "nodes": 94
   },
   {
    "address": "0x6b18c654d9ec9343f1a38e2a6680baaf1e42bde6",
-   "graphs": 27,
-   "nodes": 91
+   "graphs": 28,
+   "nodes": 94
   },
   {
    "address": "0x78f5093745aaa4f71b30e4d87a16e63e51a25ef4",
-   "graphs": 27,
-   "nodes": 91
+   "graphs": 28,
+   "nodes": 94
   },
   {
    "address": "0x90a55b663170557b73fafab572a46d7e0230df18",
@@ -158,12 +158,12 @@
   {
    "address": "0x0635c3252c229541cb7fb5101fa53ab4e39bf597",
    "graphs": 9,
-   "nodes": 58
+   "nodes": 59
   },
   {
    "address": "0x6e5786f958126835b8ffd6c5b1d69d82d2cf127d",
    "graphs": 8,
-   "nodes": 56
+   "nodes": 57
   },
   {
    "address": "0xef0a12ca0209d309a51087afc1632a8d6aac0961",
@@ -420,12 +420,12 @@
   {
    "address": "0x6b18c654d9ec9343f1a38e2a6680baaf1e42bde6",
    "hubs": 4,
-   "nodes": 91
+   "nodes": 94
   },
   {
    "address": "0x78f5093745aaa4f71b30e4d87a16e63e51a25ef4",
    "hubs": 4,
-   "nodes": 91
+   "nodes": 94
   },
   {
    "address": "0x933516451ae18ec3da1222685a5598c0deab2293",
@@ -445,7 +445,7 @@
   {
    "address": "0x75b576320816522a0728f7a962becf5ab5dcda26",
    "hubs": 3,
-   "nodes": 44
+   "nodes": 45
   },
   {
    "address": "0x90727b028430c7c31bbf1d19efe17f2f586f308b",
@@ -478,6 +478,11 @@
    "nodes": 17
   },
   {
+   "address": "0x752eb86d695973ef5180d46501679878d2be765f",
+   "hubs": 3,
+   "nodes": 12
+  },
+  {
    "address": "0xcde6bff6a117576ca3cf6d4c2f8dce0a0f431ff6",
    "hubs": 3,
    "nodes": 4
@@ -485,12 +490,12 @@
   {
    "address": "0x31fe678ea6a7404eacc0b3ea663b29fdd52bab77",
    "hubs": 2,
-   "nodes": 91
+   "nodes": 94
   },
   {
    "address": "0x0635c3252c229541cb7fb5101fa53ab4e39bf597",
    "hubs": 2,
-   "nodes": 58
+   "nodes": 59
   },
   {
    "address": "0x11583defb8ddaa9d58624a470890b450ebc59ad3",
@@ -505,12 +510,7 @@
   {
    "address": "0xc10b7abdf297e0aeb890c8652dc190232138f978",
    "hubs": 2,
-   "nodes": 42
-  },
-  {
-   "address": "0x90a55b663170557b73fafab572a46d7e0230df18",
-   "hubs": 2,
-   "nodes": 36
+   "nodes": 44
   }
  ],
  "guides": []
